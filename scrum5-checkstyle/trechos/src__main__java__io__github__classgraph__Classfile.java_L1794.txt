@@ -1,0 +1,55 @@
+Arquivo: src/main/java/io/github/classgraph/Classfile.java
+Escopo: Classfile.<anonymous>
+Metodo: decorate
+Assinatura: public void decorate(final MethodTypeSignature methodTypeSignature)
+Declaracao: linha 1794; fim: linha 1872; total: 79 linhas
+Referencias no XML:
+  - linha 1800 [NestedIfDepth]: Nested if-else depth is 4 (max allowed is 3).
+  - linha 1812 [NestedIfDepth]: Nested if-else depth is 4 (max allowed is 3).
+  - linha 1817 [NestedIfDepth]: Nested if-else depth is 5 (max allowed is 3).
+  - linha 1820 [NestedIfDepth]: Nested if-else depth is 6 (max allowed is 3).
+  - linha 1826 [NestedIfDepth]: Nested if-else depth is 6 (max allowed is 3).
+  - linha 1858 [NestedIfDepth]: Nested if-else depth is 4 (max allowed is 3).
+  - linha 1866 [NestedIfDepth]: Nested if-else depth is 4 (max allowed is 3).
+Trecho: primeiras 40 linhas do metodo (metodo tem 79 linhas).
+
+                                    @Override
+                                    public void decorate(final MethodTypeSignature methodTypeSignature) {
+                                        if (targetType == 0x01) {
+                                            // Type parameter declaration of generic method or constructor
+                                            final List<TypeParameter> typeParameters = methodTypeSignature
+                                                    .getTypeParameters();
+                                            if (typeParameters != null
+                                                    && typeParameterIndex < typeParameters.size()) {
+                                                typeParameters.get(typeParameterIndex).addTypeAnnotation(typePath,
+                                                        annotationInfo);
+                                            }
+                                            // else this is a method type descriptor, not a method type signature,
+                                            // so there are no type parameters
+                                        } else if (targetType == 0x12) {
+                                            // Type in bound of type parameter declaration of generic method or
+                                            // constructor
+                                            final List<TypeParameter> typeParameters = methodTypeSignature
+                                                    .getTypeParameters();
+                                            if (typeParameters != null
+                                                    && typeParameterIndex < typeParameters.size()) {
+                                                final TypeParameter typeParameter = typeParameters
+                                                        .get(typeParameterIndex);
+                                                // boundIndex == 0 => class bound; boundIndex > 0 => interface bound
+                                                if (boundIndex == 0) {
+                                                    final ReferenceTypeSignature classBound = typeParameter
+                                                            .getClassBound();
+                                                    if (classBound != null) {
+                                                        classBound.addTypeAnnotation(typePath, annotationInfo);
+                                                    }
+                                                } else {
+                                                    final List<ReferenceTypeSignature> interfaceBounds = //
+                                                            typeParameter.getInterfaceBounds();
+                                                    if (interfaceBounds != null
+                                                            && boundIndex - 1 < interfaceBounds.size()) {
+                                                        interfaceBounds.get(boundIndex - 1)
+                                                                .addTypeAnnotation(typePath, annotationInfo);
+                                                    }
+                                                }
+                                            }
+                                            // else this is a method type descriptor, not a method type signature,

@@ -1,0 +1,50 @@
+Arquivo: src/main/java/io/github/classgraph/Scanner.java
+Escopo: Scanner
+Metodo: Scanner
+Assinatura: Scanner(final boolean performScan, final CallStackInfo callStackInfo, final ScanSpec scanSpec, final ExecutorService executorService, final int numParallelTasks, final long workerTimeoutNanos, final ScanResultProcessor scanResultProcessor, final FailureHandler failureHandler, final ReflectionUtils reflectionUtils, final LogNode topLevelLog) throws InterruptedException
+Declaracao: linha 157; fim: linha 266; total: 110 linhas
+Referencias no XML:
+  - linha 157 [MethodLength]: Method Scanner length is 107 lines (max allowed is 100).
+  - linha 157 [ParameterNumber]: More than 8 parameters (found 10).
+Trecho: primeiras 40 linhas do metodo (metodo tem 110 linhas).
+
+    Scanner(final boolean performScan, final CallStackInfo callStackInfo, final ScanSpec scanSpec,
+            final ExecutorService executorService, final int numParallelTasks, final long workerTimeoutNanos,
+            final ScanResultProcessor scanResultProcessor, final FailureHandler failureHandler,
+            final ReflectionUtils reflectionUtils, final LogNode topLevelLog) throws InterruptedException {
+        this.scanSpec = scanSpec;
+        this.performScan = performScan;
+        scanSpec.sortPrefixes();
+        scanSpec.log(topLevelLog);
+        if (topLevelLog != null) {
+            if (scanSpec.pathAcceptReject != null
+                    && scanSpec.packagePrefixAcceptReject.isSpecificallyAccepted("")) {
+                topLevelLog.log("Note: There is no need to accept the root package (\"\") -- not accepting "
+                        + "anything will have the same effect of causing all packages to be scanned");
+            }
+            topLevelLog.log("Number of worker threads: " + numParallelTasks);
+        }
+
+        this.executorService = executorService;
+        this.interruptionChecker = executorService instanceof AutoCloseableExecutorService
+                ? ((AutoCloseableExecutorService) executorService).interruptionChecker
+                : new InterruptionChecker();
+        this.nestedJarHandler = new NestedJarHandler(scanSpec, interruptionChecker, reflectionUtils);
+        this.numParallelTasks = numParallelTasks;
+        this.workerTimeoutNanos = workerTimeoutNanos;
+        this.scanResultProcessor = scanResultProcessor;
+        this.failureHandler = failureHandler;
+        this.topLevelLog = topLevelLog;
+
+        final LogNode classpathFinderLog = topLevelLog == null ? null : topLevelLog.log("Finding classpath");
+
+        // Nothing closes the nested jar handler if the constructor does not return, since the caller is never
+        // handed the Scanner, so anything opened before the failure has to be released here. Caller-supplied code
+        // runs during construction -- a ClassLoaderHandler, a classpath element filter -- so the failure can be of
+        // any type, not just InterruptedException
+        try {
+            this.classpathFinder = new ClasspathFinder(scanSpec, callStackInfo, reflectionUtils,
+                    classpathFinderLog);
+
+            this.moduleOrder = new ArrayList<>();
+

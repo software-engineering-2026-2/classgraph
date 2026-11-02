@@ -1,0 +1,50 @@
+Arquivo: src/main/java/nonapi/io/github/classgraph/json/JSONDeserializer.java
+Escopo: JSONDeserializer
+Metodo: jsonBasicValueToObject
+Assinatura: private static Object jsonBasicValueToObject(final Object jsonVal, final Type expectedType, final boolean convertStringToNumber)
+Declaracao: linha 70; fim: linha 212; total: 143 linhas
+Referencias no XML:
+  - linha 70 [CyclomaticComplexity]: Cyclomatic Complexity is 64 (max allowed is 15).
+  - linha 70 [MethodLength]: Method jsonBasicValueToObject length is 142 lines (max allowed is 100).
+Trecho: primeiras 40 linhas do metodo (metodo tem 143 linhas).
+
+    private static Object jsonBasicValueToObject(final Object jsonVal, final Type expectedType,
+            final boolean convertStringToNumber) {
+        if (jsonVal == null) {
+            return null;
+        } else if (jsonVal instanceof JSONArray || jsonVal instanceof JSONObject) {
+            throw new RuntimeException("Expected a basic value type");
+        }
+        if (expectedType instanceof ParameterizedType) {
+            if (((ParameterizedType) expectedType).getRawType().getClass() == Class.class) {
+                final String str = jsonVal.toString();
+                final int idx = str.indexOf('<');
+                final String className = str.substring(0, idx < 0 ? str.length() : idx);
+                try {
+                    return Class.forName(className);
+                } catch (final ClassNotFoundException e) {
+                    throw new IllegalArgumentException("Could not deserialize class reference " + jsonVal, e);
+                }
+            } else {
+                throw new IllegalArgumentException("Got illegal ParameterizedType: " + expectedType);
+            }
+        } else if (!(expectedType instanceof Class<?>)) {
+            throw new IllegalArgumentException("Got illegal basic value type: " + expectedType);
+        }
+
+        final Class<?> rawType = (Class<?>) expectedType;
+        if (rawType == String.class) {
+            if (!(jsonVal instanceof CharSequence)) {
+                throw new IllegalArgumentException("Expected string; got " + jsonVal.getClass().getName());
+            }
+            return jsonVal.toString();
+
+        } else if (rawType == CharSequence.class) {
+            if (!(jsonVal instanceof CharSequence)) {
+                throw new IllegalArgumentException("Expected CharSequence; got " + jsonVal.getClass().getName());
+            }
+            return jsonVal;
+
+        } else if (rawType == Integer.class || rawType == Integer.TYPE) {
+            if (convertStringToNumber && jsonVal instanceof CharSequence) {
+                return Integer.parseInt(jsonVal.toString());

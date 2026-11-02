@@ -1,0 +1,50 @@
+Arquivo: src/main/java/io/github/classgraph/GraphvizDotfileGenerator.java
+Escopo: GraphvizDotfileGenerator
+Metodo: generateGraphVizDotFile
+Assinatura: static String generateGraphVizDotFile(final ClassInfoList classInfoList, final float sizeX, final float sizeY, final boolean showFields, final boolean showFieldTypeDependencyEdges, final boolean showMethods, final boolean showMethodTypeDependencyEdges, final boolean showAnnotations, final boolean useSimpleNames, final ScanSpec scanSpec)
+Declaracao: linha 590; fim: linha 716; total: 127 linhas
+Referencias no XML:
+  - linha 590 [MethodLength]: Method generateGraphVizDotFile length is 124 lines (max allowed is 100).
+  - linha 590 [ParameterNumber]: More than 8 parameters (found 10).
+Trecho: primeiras 40 linhas do metodo (metodo tem 127 linhas).
+
+    static String generateGraphVizDotFile(final ClassInfoList classInfoList, final float sizeX, final float sizeY,
+            final boolean showFields, final boolean showFieldTypeDependencyEdges, final boolean showMethods,
+            final boolean showMethodTypeDependencyEdges, final boolean showAnnotations,
+            final boolean useSimpleNames, final ScanSpec scanSpec) {
+        final StringBuilder buf = new StringBuilder(1024 * 1024);
+        buf.append("digraph {\n");
+        buf.append("size=\"").append(sizeX).append(',').append(sizeY).append("\";\n");
+        buf.append("layout=dot;\n");
+        buf.append("rankdir=\"BT\";\n");
+        buf.append("overlap=false;\n");
+        buf.append("splines=true;\n");
+        buf.append("pack=true;\n");
+        buf.append("graph [fontname = \"Courier, Regular\"]\n");
+        buf.append("node [fontname = \"Courier, Regular\"]\n");
+        buf.append("edge [fontname = \"Courier, Regular\"]\n");
+
+        final ClassInfoList standardClassNodes = classInfoList.getStandardClasses();
+        final ClassInfoList interfaceNodes = classInfoList.getInterfaces();
+        final ClassInfoList annotationNodes = classInfoList.getAnnotations();
+
+        for (final ClassInfo node : standardClassNodes) {
+            appendQuotedIdentifier(node.getName(), buf);
+            labelClassNodeHTML(node, "box", STANDARD_CLASS_COLOR, showFields, showMethods, useSimpleNames, scanSpec,
+                    buf);
+            buf.append(";\n");
+        }
+
+        for (final ClassInfo node : interfaceNodes) {
+            appendQuotedIdentifier(node.getName(), buf);
+            labelClassNodeHTML(node, "diamond", INTERFACE_COLOR, showFields, showMethods, useSimpleNames, scanSpec,
+                    buf);
+            buf.append(";\n");
+        }
+
+        for (final ClassInfo node : annotationNodes) {
+            appendQuotedIdentifier(node.getName(), buf);
+            labelClassNodeHTML(node, "oval", ANNOTATION_COLOR, showFields, showMethods, useSimpleNames, scanSpec,
+                    buf);
+            buf.append(";\n");
+        }

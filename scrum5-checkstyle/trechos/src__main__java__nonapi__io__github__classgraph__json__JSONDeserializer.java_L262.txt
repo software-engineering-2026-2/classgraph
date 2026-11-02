@@ -1,0 +1,51 @@
+Arquivo: src/main/java/nonapi/io/github/classgraph/json/JSONDeserializer.java
+Escopo: JSONDeserializer
+Metodo: populateObjectFromJsonObject
+Assinatura: private static void populateObjectFromJsonObject(final Object objectInstance, final Type objectResolvedType, final Object jsonVal, final ClassFieldCache classFieldCache, final Map<CharSequence, Object> idToObjectInstance, final List<Runnable> collectionElementAdders)
+Declaracao: linha 262; fim: linha 606; total: 345 linhas
+Referencias no XML:
+  - linha 262 [NPathComplexity]: NPath Complexity is 60,047,202,355,200 (max allowed is 200).
+  - linha 262 [CyclomaticComplexity]: Cyclomatic Complexity is 86 (max allowed is 15).
+  - linha 262 [MethodLength]: Method populateObjectFromJsonObject length is 343 lines (max allowed is 100).
+Trecho: primeiras 40 linhas do metodo (metodo tem 345 linhas).
+
+    private static void populateObjectFromJsonObject(final Object objectInstance, final Type objectResolvedType,
+            final Object jsonVal, final ClassFieldCache classFieldCache,
+            final Map<CharSequence, Object> idToObjectInstance, final List<Runnable> collectionElementAdders) {
+
+        // Leave objectInstance empty (or leave fields null) if jsonVal is null
+        if (jsonVal == null) {
+            return;
+        }
+
+        // Check jsonVal is JSONObject or JSONArray
+        final boolean isJsonObject = jsonVal instanceof JSONObject;
+        final boolean isJsonArray = jsonVal instanceof JSONArray;
+        if (!(isJsonArray || isJsonObject)) {
+            throw new IllegalArgumentException(
+                    "Expected JSONObject or JSONArray, got " + jsonVal.getClass().getSimpleName());
+        }
+        final JSONObject jsonObject = isJsonObject ? (JSONObject) jsonVal : null;
+        final JSONArray jsonArray = isJsonArray ? (JSONArray) jsonVal : null;
+
+        // Check concrete type of object instance
+        final Class<?> rawType = objectInstance.getClass();
+        final boolean isMap = Map.class.isAssignableFrom(rawType);
+        @SuppressWarnings("unchecked")
+        final Map<Object, Object> mapInstance = isMap ? (Map<Object, Object>) objectInstance : null;
+        final boolean isCollection = Collection.class.isAssignableFrom(rawType);
+        @SuppressWarnings("unchecked")
+        final Collection<Object> collectionInstance = isCollection ? (Collection<Object>) objectInstance : null;
+        final boolean isArray = rawType.isArray();
+        final boolean isObj = !(isMap || isCollection || isArray);
+        if ((isMap || isObj) != isJsonObject || (isCollection || isArray) != isJsonArray) {
+            throw new IllegalArgumentException("Wrong JSON type for class " + objectInstance.getClass().getName());
+        }
+
+        // Handle concrete subclasses of generic classes, e.g. ClassInfoList extends List<ClassInfo>
+        Type objectResolvedTypeGeneric = objectResolvedType;
+        if (objectResolvedType instanceof Class<?>) {
+            final Class<?> objectResolvedCls = (Class<?>) objectResolvedType;
+            if (Map.class.isAssignableFrom(objectResolvedCls)) {
+                if (!isMap) {
+                    throw new IllegalArgumentException("Got an unexpected map type");

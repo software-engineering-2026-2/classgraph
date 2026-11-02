@@ -1,0 +1,49 @@
+Arquivo: src/main/java/io/github/classgraph/Classfile.java
+Escopo: Classfile
+Metodo: link
+Assinatura: void link(final Map<String, ClassInfo> classNameToClassInfo, final Map<String, PackageInfo> packageNameToPackageInfo, final Map<String, ModuleInfo> moduleNameToModuleInfo)
+Declaracao: linha 485; fim: linha 592; total: 108 linhas
+Referencias no XML:
+  - linha 485 [MethodLength]: Method link length is 106 lines (max allowed is 100).
+Trecho: primeiras 40 linhas do metodo (metodo tem 108 linhas).
+
+    void link(final Map<String, ClassInfo> classNameToClassInfo,
+            final Map<String, PackageInfo> packageNameToPackageInfo,
+            final Map<String, ModuleInfo> moduleNameToModuleInfo) {
+        boolean isModuleDescriptor = false;
+        boolean isPackageDescriptor = false;
+        ClassInfo classInfo = null;
+        if (className.equals("module-info")) {
+            isModuleDescriptor = true;
+
+        } else if (className.equals("package-info") || className.endsWith(".package-info")) {
+            isPackageDescriptor = true;
+
+        } else {
+            // Handle regular classfile
+            classInfo = ClassInfo.addScannedClass(className, classModifiers, isExternalClass, classNameToClassInfo,
+                    classpathElement, classfileResource);
+            classInfo.setClassfileVersion(minorVersion, majorVersion);
+            classInfo.setModifiers(classModifiers);
+            classInfo.setIsInterface(isInterface);
+            classInfo.setIsAnnotation(isAnnotation);
+            classInfo.setIsRecord(isRecord);
+            classInfo.setSourceFile(sourceFile);
+            if (superclassName != null) {
+                classInfo.addSuperclass(superclassName, classNameToClassInfo);
+            }
+            if (implementedInterfaces != null) {
+                for (final String interfaceName : implementedInterfaces) {
+                    classInfo.addImplementedInterface(interfaceName, classNameToClassInfo);
+                }
+            }
+            if (classAnnotations != null) {
+                for (final AnnotationInfo classAnnotation : classAnnotations) {
+                    classInfo.addClassAnnotation(classAnnotation, classNameToClassInfo);
+                }
+            }
+            if (classContainmentEntries != null) {
+                ClassInfo.addClassContainment(classContainmentEntries, classNameToClassInfo);
+            }
+            if (annotationParamDefaultValues != null) {
+                classInfo.addAnnotationParamDefaultValues(annotationParamDefaultValues);

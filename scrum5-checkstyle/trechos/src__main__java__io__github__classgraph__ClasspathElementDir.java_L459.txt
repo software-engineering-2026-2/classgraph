@@ -1,0 +1,49 @@
+Arquivo: src/main/java/io/github/classgraph/ClasspathElementDir.java
+Escopo: ClasspathElementDir
+Metodo: scanPathRecursively
+Assinatura: private void scanPathRecursively(final Path path, final LogNode log)
+Declaracao: linha 459; fim: linha 652; total: 194 linhas
+Referencias no XML:
+  - linha 459 [MethodLength]: Method scanPathRecursively length is 194 lines (max allowed is 100).
+Trecho: primeiras 40 linhas do metodo (metodo tem 194 linhas).
+
+    private void scanPathRecursively(final Path path, final LogNode log) {
+        // See if this canonical path has been scanned before, so that recursive scanning doesn't get stuck in an
+        // infinite loop due to symlinks
+        Path canonicalPath;
+        try {
+            canonicalPath = path.toRealPath();
+            if (!scannedCanonicalPaths.add(canonicalPath)) {
+                if (log != null) {
+                    log.log("Reached symlink cycle, stopping recursion: " + path);
+                }
+                return;
+            }
+        } catch (final IOException | SecurityException e) {
+            if (log != null) {
+                log.log("Could not canonicalize path: " + path, e);
+            }
+            return;
+        }
+
+        String dirRelativePathStr = FastPathResolver.resolve(classpathEltPath.relativize(path).toString());
+        while (dirRelativePathStr.startsWith("/")) {
+            dirRelativePathStr = dirRelativePathStr.substring(1);
+        }
+        if (!dirRelativePathStr.endsWith("/")) {
+            dirRelativePathStr += "/";
+        }
+        final boolean isDefaultPackage = dirRelativePathStr.equals("/");
+
+        if (nestedClasspathRootPrefixes != null && nestedClasspathRootPrefixes.contains(dirRelativePathStr)) {
+            if (log != null) {
+                log.log("Reached nested classpath root, stopping recursion to avoid duplicate scanning: "
+                        + dirRelativePathStr);
+            }
+            return;
+        }
+
+        // Ignore versioned sections in exploded jars -- they are only supposed to be used in jars.
+        // TODO: is it necessary to support multi-versioned exploded jars anyway? If so, all the paths in a
+        // directory classpath entry will have to be pre-scanned and masked, as happens in ClasspathElementZip.
+        if (!scanSpec.enableMultiReleaseVersions

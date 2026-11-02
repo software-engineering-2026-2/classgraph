@@ -1,0 +1,50 @@
+Arquivo: src/main/java/io/github/classgraph/GraphvizDotfileGenerator.java
+Escopo: GraphvizDotfileGenerator
+Metodo: labelClassNodeHTML
+Assinatura: private static void labelClassNodeHTML(final ClassInfo ci, final String shape, final String boxBgColor, final boolean showFields, final boolean showMethods, final boolean useSimpleNames, final ScanSpec scanSpec, final StringBuilder buf)
+Declaracao: linha 321; fim: linha 561; total: 241 linhas
+Referencias no XML:
+  - linha 321 [MethodLength]: Method labelClassNodeHTML length is 239 lines (max allowed is 100).
+  - linha 522 [NestedIfDepth]: Nested if-else depth is 4 (max allowed is 3).
+Trecho: primeiras 40 linhas do metodo (metodo tem 241 linhas).
+
+    private static void labelClassNodeHTML(final ClassInfo ci, final String shape, final String boxBgColor,
+            final boolean showFields, final boolean showMethods, final boolean useSimpleNames,
+            final ScanSpec scanSpec, final StringBuilder buf) {
+        buf.append("[shape=").append(shape).append(",style=filled,fillcolor=\"#").append(boxBgColor)
+                .append("\",label=");
+        buf.append('<');
+        buf.append("<table border='0' cellborder='0' cellspacing='1'>");
+
+        // Class modifiers
+        buf.append("<tr><td><font point-size='12'>").append(ci.getModifiersStr()).append(' ')
+                .append(ci.isEnum() ? "enum"
+                        : ci.isAnnotation() ? "@interface" : ci.isInterface() ? "interface" : "class")
+                .append("</font></td></tr>");
+
+        if (ci.getName().contains(".")) {
+            buf.append("<tr><td><font point-size='14'><b>");
+            htmlEncode(ci.getPackageName() + ".", buf);
+            buf.append("</b></font></td></tr>");
+        }
+
+        // Class name
+        buf.append("<tr><td><font point-size='20'><b>");
+        htmlEncode(ci.getSimpleName(), buf);
+        buf.append("</b></font></td></tr>");
+
+        // Create a color that matches the box background color, but is darker
+        final float darkness = 0.8f;
+        final int r = (int) (Integer.parseInt(boxBgColor.substring(0, 2), 16) * darkness);
+        final int g = (int) (Integer.parseInt(boxBgColor.substring(2, 4), 16) * darkness);
+        final int b = (int) (Integer.parseInt(boxBgColor.substring(4, 6), 16) * darkness);
+        final String darkerColor = String.format("#%s%s%s%s%s%s", Integer.toString(r >> 4, 16),
+                Integer.toString(r & 0xf, 16), Integer.toString(g >> 4, 16), Integer.toString(g & 0xf, 16),
+                Integer.toString(b >> 4, 16), Integer.toString(b & 0xf, 16));
+
+        // Class annotations
+        final AnnotationInfoList annotationInfo = ci.annotationInfo;
+        if (annotationInfo != null) {
+            // Meta-annotations are not listed, so the annotations are filtered before the section header is
+            // written -- otherwise an annotation class, whose only annotations are meta-annotations, would get a
+            // section header with nothing under it

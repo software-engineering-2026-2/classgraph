@@ -1,0 +1,49 @@
+Arquivo: src/main/java/io/github/classgraph/ClasspathElementModule.java
+Escopo: ClasspathElementModule
+Metodo: scanPaths
+Assinatura: void scanPaths(final LogNode log)
+Declaracao: linha 313; fim: linha 446; total: 134 linhas
+Referencias no XML:
+  - linha 313 [MethodLength]: Method scanPaths length is 133 lines (max allowed is 100).
+Trecho: primeiras 40 linhas do metodo (metodo tem 134 linhas).
+
+    @Override
+    void scanPaths(final LogNode log) {
+        if (skipClasspathElement) {
+            return;
+        }
+        if (scanned.getAndSet(true)) {
+            // Should not happen
+            throw new IllegalArgumentException("Already scanned classpath element " + this);
+        }
+
+        final LogNode subLog = log == null ? null
+                : log(classpathElementIdx, "Scanning module " + moduleRef.getName(), log);
+
+        // Determine whether this is a modular jar running under JRE 9+
+        final boolean isModularJar = VersionFinder.JAVA_MAJOR_VERSION >= 9 && getModuleName() != null;
+
+        try (RecycleOnClose<ModuleReaderProxy, IOException> moduleReaderProxyRecycleOnClose //
+                = moduleReaderProxyRecycler.acquireRecycleOnClose()) {
+            // Look for accepted files in the module.
+            List<String> resourceRelativePaths;
+            try {
+                resourceRelativePaths = moduleReaderProxyRecycleOnClose.get().list(subLog);
+            } catch (final SecurityException | IllegalArgumentException e) {
+                // A module whose contents cannot be listed is skipped, rather than aborting the whole scan.
+                // (A ModuleReader that returns null from list(), in violation of its contract, is handled by
+                // ModuleReaderProxy#list(LogNode) instead, which treats the module as empty -- see #887)
+                if (subLog != null) {
+                    subLog.log("Could not get resource list for module " + moduleRef.getName()
+                            + " -- skipping this module", e);
+                }
+                return;
+            }
+            CollectionUtils.sortIfNotEmpty(resourceRelativePaths);
+
+            String prevParentRelativePath = null;
+            ScanSpecPathMatch prevParentMatchStatus = null;
+            for (final String relativePath : resourceRelativePaths) {
+                // From ModuleReader#find(): "If the module reader can determine that the name locates a
+                // directory then the resulting URI will end with a slash ('/')."  But from the documentation
+                // for ModuleReader#list(): "Whether the stream of elements includes names corresponding to

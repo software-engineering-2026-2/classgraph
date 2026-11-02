@@ -1,0 +1,49 @@
+Arquivo: src/main/java/io/github/classgraph/AnnotationInfo.java
+Escopo: AnnotationInfo.AnnotationInvocationHandler
+Metodo: invoke
+Assinatura: public Object invoke(final Object proxy, final Method method, final Object[] args)
+Declaracao: linha 349; fim: linha 482; total: 134 linhas
+Referencias no XML:
+  - linha 349 [MethodLength]: Method invoke length is 133 lines (max allowed is 100).
+Trecho: primeiras 40 linhas do metodo (metodo tem 134 linhas).
+
+        @Override
+        public Object invoke(final Object proxy, final Method method, final Object[] args) {
+            final String methodName = method.getName();
+            final Class<?>[] paramTypes = method.getParameterTypes();
+            if ((args == null ? 0 : args.length) != paramTypes.length) {
+                throw new IllegalArgumentException(
+                        "Wrong number of arguments for " + annotationClass.getName() + "." + methodName + ": got "
+                                + (args == null ? 0 : args.length) + ", expected " + paramTypes.length);
+            }
+            if (args != null && paramTypes.length == 1) {
+                if ("equals".equals(methodName) && paramTypes[0] == Object.class) {
+                    // equals() needs to function the same as the JDK implementation
+                    // (see src/share/classes/sun/reflect/annotation/AnnotationInvocationHandler.java in the JDK)
+                    // N.B. compare against the proxy, not against this InvocationHandler, which is never
+                    // the object that equals() was called with
+                    if (proxy == args[0]) {
+                        return true;
+                    } else if (!annotationClass.isInstance(args[0])) {
+                        return false;
+                    }
+                    final ReflectionUtils reflectionUtils = ScanResult
+                            .getReflectionUtils(annotationInfo.scanResult);
+                    for (final Entry<String, Object> ent : annotationParameterValuesInstantiated.entrySet()) {
+                        final String paramName = ent.getKey();
+                        final Object paramVal = ent.getValue();
+                        final Object otherParamVal = reflectionUtils.invokeMethod(/* throwException = */ false,
+                                args[0], paramName);
+                        // Annotation values should never be null, but just to be safe
+                        if (paramVal == null || otherParamVal == null) {
+                            if (paramVal != otherParamVal) {
+                                return false;
+                            }
+                        } else if (!paramVal.equals(otherParamVal)) {
+                            return false;
+                        }
+                    }
+                    return true;
+                } else {
+                    // .equals(Object) is the only method of an enum that can take one parameter
+                    throw new IllegalArgumentException();

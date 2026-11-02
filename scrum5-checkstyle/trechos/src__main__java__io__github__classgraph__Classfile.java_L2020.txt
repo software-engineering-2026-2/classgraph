@@ -1,0 +1,53 @@
+Arquivo: src/main/java/io/github/classgraph/Classfile.java
+Escopo: Classfile.<anonymous>
+Metodo: decorate
+Assinatura: public void decorate(final ClassTypeSignature classTypeSignature)
+Declaracao: linha 2020; fim: linha 2074; total: 55 linhas
+Referencias no XML:
+  - linha 2038 [NestedIfDepth]: Nested if-else depth is 4 (max allowed is 3).
+  - linha 2046 [NestedIfDepth]: Nested if-else depth is 4 (max allowed is 3).
+  - linha 2058 [NestedIfDepth]: Nested if-else depth is 4 (max allowed is 3).
+  - linha 2060 [NestedIfDepth]: Nested if-else depth is 5 (max allowed is 3).
+  - linha 2066 [NestedIfDepth]: Nested if-else depth is 5 (max allowed is 3).
+Trecho: primeiras 40 linhas do metodo (metodo tem 55 linhas).
+
+                            @Override
+                            public void decorate(final ClassTypeSignature classTypeSignature) {
+                                if (targetType == 0x00) {
+                                    // Type parameter declaration of generic class or interface
+                                    final List<TypeParameter> typeParameters = classTypeSignature
+                                            .getTypeParameters();
+                                    if (typeParameters != null && typeParameterIndex < typeParameters.size()) {
+                                        typeParameters.get(typeParameterIndex).addTypeAnnotation(typePath,
+                                                annotationInfo);
+                                    }
+                                } else if (targetType == 0x10) {
+                                    // Type in extends or implements clause of class declaration (including
+                                    // the direct superclass or direct superinterface of an anonymous class
+                                    // declaration), or in extends clause of interface declaration
+                                    if (supertypeIndex == 65535) {
+                                        // Type in extends clause of class declaration
+                                        final ClassRefTypeSignature superclassSignature = classTypeSignature
+                                                .getSuperclassSignature();
+                                        if (superclassSignature != null) {
+                                            superclassSignature.addTypeAnnotation(typePath, annotationInfo);
+                                        }
+                                    } else {
+                                        // Type in implements clause of class declaration, or in extends
+                                        // clause of interface declaration
+                                        final List<ClassRefTypeSignature> superinterfaceSignatures = classTypeSignature
+                                                .getSuperinterfaceSignatures();
+                                        if (supertypeIndex < superinterfaceSignatures.size()) {
+                                            superinterfaceSignatures.get(supertypeIndex)
+                                                    .addTypeAnnotation(typePath, annotationInfo);
+                                        }
+                                    }
+                                } else if (targetType == 0x11) {
+                                    // Type in bound of type parameter declaration of generic class or interface
+                                    final List<TypeParameter> typeParameters = classTypeSignature
+                                            .getTypeParameters();
+                                    if (typeParameters != null && typeParameterIndex < typeParameters.size()) {
+                                        final TypeParameter typeParameter = typeParameters.get(typeParameterIndex);
+                                        // boundIndex == 0 => class bound; boundIndex > 0 => interface bound
+                                        if (boundIndex == 0) {
+                                            final ReferenceTypeSignature classBound = typeParameter.getClassBound();

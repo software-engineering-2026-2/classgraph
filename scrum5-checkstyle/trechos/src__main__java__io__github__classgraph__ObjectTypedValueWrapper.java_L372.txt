@@ -1,0 +1,49 @@
+Arquivo: src/main/java/io/github/classgraph/ObjectTypedValueWrapper.java
+Escopo: ObjectTypedValueWrapper
+Metodo: convertWrapperArraysToPrimitiveArrays
+Assinatura: void convertWrapperArraysToPrimitiveArrays(final ClassInfo annotationClassInfo, final String paramName)
+Declaracao: linha 372; fim: linha 520; total: 149 linhas
+Referencias no XML:
+  - linha 372 [MethodLength]: Method convertWrapperArraysToPrimitiveArrays length is 149 lines (max allowed is 100).
+Trecho: primeiras 40 linhas do metodo (metodo tem 149 linhas).
+
+    void convertWrapperArraysToPrimitiveArrays(final ClassInfo annotationClassInfo, final String paramName) {
+        if (annotationInfo != null) {
+            // Recursively convert primitive arrays in nested annotations
+            annotationInfo.convertWrapperArraysToPrimitiveArrays();
+        } else if (objectArrayValue != null) {
+            for (final ObjectTypedValueWrapper elt : objectArrayValue) {
+                if (elt.annotationInfo != null) {
+                    // Recurse
+                    elt.annotationInfo.convertWrapperArraysToPrimitiveArrays();
+                }
+            }
+
+            if (objectArrayValue.getClass().getComponentType().isArray()) {
+                // More than one array dimension -- not possible for annotation parameter values => skip
+                return;
+            }
+
+            // Find the method in the annotation class with the same name as the annotation parameter.
+            final String targetElementTypeName = (String) getArrayValueClassOrName(annotationClassInfo, paramName,
+                    /* getClass = */ false);
+
+            // Get array element type for 1D non-primitive arrays, and convert to a primitive array
+            switch (targetElementTypeName) {
+            case "java.lang.String":
+                // Convert Object[] array containing String objects to String[] array
+                stringArrayValue = new String[objectArrayValue.length];
+                for (int j = 0; j < objectArrayValue.length; j++) {
+                    stringArrayValue[j] = objectArrayValue[j].stringValue;
+                }
+                objectArrayValue = null;
+                break;
+            case "int":
+                intArrayValue = new int[objectArrayValue.length];
+                for (int j = 0; j < objectArrayValue.length; j++) {
+                    final ObjectTypedValueWrapper elt = objectArrayValue[j];
+                    if (elt == null) {
+                        throw new IllegalArgumentException("Illegal null value for array of element type "
+                                + targetElementTypeName + " in parameter " + paramName + " of annotation class "
+                                + (annotationClassInfo == null ? "<class outside accept>"
+                                        : annotationClassInfo.getName()));

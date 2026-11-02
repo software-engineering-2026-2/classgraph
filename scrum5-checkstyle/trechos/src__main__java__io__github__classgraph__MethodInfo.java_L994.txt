@@ -1,0 +1,49 @@
+Arquivo: src/main/java/io/github/classgraph/MethodInfo.java
+Escopo: MethodInfo
+Metodo: toString
+Assinatura: protected void toString(final boolean useSimpleNames, final StringBuilder buf)
+Declaracao: linha 994; fim: linha 1155; total: 162 linhas
+Referencias no XML:
+  - linha 994 [MethodLength]: Method toString length is 161 lines (max allowed is 100).
+Trecho: primeiras 40 linhas do metodo (metodo tem 162 linhas).
+
+    @Override
+    protected void toString(final boolean useSimpleNames, final StringBuilder buf) {
+        final MethodTypeSignature methodType = getTypeSignatureOrTypeDescriptor();
+
+        if (annotationInfo != null) {
+            for (final AnnotationInfo annotation : annotationInfo) {
+                if (buf.length() > 0) {
+                    buf.append(' ');
+                }
+                annotation.toString(useSimpleNames, buf);
+            }
+        }
+
+        if (modifiers != 0) {
+            if (buf.length() > 0) {
+                buf.append(' ');
+            }
+            TypeUtils.modifiersToString(modifiers, ModifierType.METHOD, isDefault(), buf);
+        }
+
+        final List<TypeParameter> typeParameters = methodType.getTypeParameters();
+        if (!typeParameters.isEmpty()) {
+            if (buf.length() > 0) {
+                buf.append(' ');
+            }
+            buf.append('<');
+            for (int i = 0; i < typeParameters.size(); i++) {
+                if (i > 0) {
+                    buf.append(", ");
+                }
+                typeParameters.get(i).toString(useSimpleNames, buf);
+            }
+            buf.append('>');
+        }
+
+        if (!isConstructor()) {
+            if (buf.length() > 0) {
+                buf.append(' ');
+            }
+            methodType.getResultType().toStringInternal(useSimpleNames, /* annotationsToExclude = */ annotationInfo,

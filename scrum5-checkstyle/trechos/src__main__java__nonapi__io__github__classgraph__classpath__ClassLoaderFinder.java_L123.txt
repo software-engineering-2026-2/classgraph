@@ -1,0 +1,49 @@
+Arquivo: src/main/java/nonapi/io/github/classgraph/classpath/ClassLoaderFinder.java
+Escopo: ClassLoaderFinder
+Metodo: ClassLoaderFinder
+Assinatura: ClassLoaderFinder(final ScanSpec scanSpec, final CallStackInfo callStackInfo, final LogNode log)
+Declaracao: linha 123; fim: linha 225; total: 103 linhas
+Referencias no XML:
+  - linha 123 [MethodLength]: Method ClassLoaderFinder length is 103 lines (max allowed is 100).
+Trecho: primeiras 40 linhas do metodo (metodo tem 103 linhas).
+
+    ClassLoaderFinder(final ScanSpec scanSpec, final CallStackInfo callStackInfo, final LogNode log) {
+        LinkedIdentitySet<ClassLoader> classLoadersUnique;
+        LogNode classLoadersFoundLog;
+        if (scanSpec.overrideClassLoaders == null) {
+            // ClassLoaders were not overridden
+
+            // Get the context classloader of the thread that asked for the search (this is the first classloader
+            // to try, since a context classloader can be set as an override on a per-thread basis). It is the
+            // calling thread's context classloader that is wanted, not that of the thread this code happens to
+            // run on, which for an asynchronous scan is a worker thread of the ExecutorService.
+            // Deduplicated by reference rather than by equals(), since a classloader can claim to be equal to
+            // another classloader that loads a different set of classes -- see LinkedIdentitySet
+            classLoadersUnique = new LinkedIdentitySet<>();
+            final ClassLoader threadClassLoader = callStackInfo.getContextClassLoader();
+            if (threadClassLoader != null) {
+                classLoadersUnique.add(threadClassLoader);
+            }
+
+            // Get the classloader of ClassGraph itself. This is the classloader that can resolve every class
+            // that ClassGraph can resolve by name, so anything it can see is worth scanning. (It is not
+            // necessarily the classloader of the caller -- when ClassGraph is deployed in a container's shared
+            // library directory, the caller is loaded by a descendant of this classloader. The caller's own
+            // classloader is found from the call stack, below.)
+            final ClassLoader currClassClassLoader = getClass().getClassLoader();
+            if (currClassClassLoader != null) {
+                classLoadersUnique.add(currClassClassLoader);
+            }
+
+            // Get system classloader (this is a fallback if one of the above do not work)
+            final ClassLoader systemClassLoader = ClassLoader.getSystemClassLoader();
+            if (systemClassLoader != null) {
+                classLoadersUnique.add(systemClassLoader);
+            }
+
+            // There is one more classloader in JDK9+, the platform classloader (used for handling extensions),
+            // see: http://openjdk.java.net/jeps/261#Class-loaders
+            // The method call to get it is ClassLoader.getPlatformClassLoader()
+            // However, since it's not possible to get URLs from this classloader, and it is the parent of
+            // the application classloader returned by ClassLoader.getSystemClassLoader() (so is delegated to
+            // by the application classloader), there is no point adding it here. Modules are scanned

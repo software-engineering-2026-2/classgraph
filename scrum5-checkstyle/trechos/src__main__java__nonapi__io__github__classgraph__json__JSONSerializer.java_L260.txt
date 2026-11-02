@@ -1,0 +1,49 @@
+Arquivo: src/main/java/nonapi/io/github/classgraph/json/JSONSerializer.java
+Escopo: JSONSerializer
+Metodo: toJSONGraph
+Assinatura: private static Object toJSONGraph(final Object obj, final Set<ReferenceEqualityKey<Object>> visitedOnPath, final Set<ReferenceEqualityKey<Object>> standardObjectVisited, final ClassFieldCache classFieldCache, final Map<ReferenceEqualityKey<Object>, JSONObject> objToJSONVal, final boolean onlySerializePublicFields)
+Declaracao: linha 260; fim: linha 421; total: 162 linhas
+Referencias no XML:
+  - linha 260 [MethodLength]: Method toJSONGraph length is 158 lines (max allowed is 100).
+Trecho: primeiras 40 linhas do metodo (metodo tem 162 linhas).
+
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    private static Object toJSONGraph(final Object obj, final Set<ReferenceEqualityKey<Object>> visitedOnPath,
+            final Set<ReferenceEqualityKey<Object>> standardObjectVisited, final ClassFieldCache classFieldCache,
+            final Map<ReferenceEqualityKey<Object>, JSONObject> objToJSONVal,
+            final boolean onlySerializePublicFields) {
+
+        // For class references, return class name as a string
+        if (obj instanceof Class) {
+            return ((Class<?>) obj).getName();
+        }
+
+        // For null and basic value types, just return value
+        if (JSONUtils.isBasicValueType(obj)) {
+            return obj;
+        }
+
+        // Check for cycles
+        final ReferenceEqualityKey<Object> objKey = new ReferenceEqualityKey<>(obj);
+        if (!visitedOnPath.add(objKey)) {
+            // Reached cycle in graph
+            if (JSONUtils.isCollectionOrArray(obj)) {
+                // If we reached a collection that has already been visited, then there is a cycle
+                // terminating at this collection. We don't support collection cycles, since collections
+                // do not have object ids.
+                throw new IllegalArgumentException(
+                        "Cycles involving collections cannot be serialized, since collections are not "
+                                + "assigned object ids. Reached cycle at: " + obj);
+            } else {
+                // Object is its own ancestor -- output object reference instead of object to break cycle
+                return new JSONReference(obj);
+            }
+        }
+
+        Object jsonVal;
+        final Class<?> cls = obj.getClass();
+        final boolean isArray = cls.isArray();
+
+        if (Map.class.isAssignableFrom(cls)) {
+            final Map<Object, Object> map = (Map<Object, Object>) obj;
+

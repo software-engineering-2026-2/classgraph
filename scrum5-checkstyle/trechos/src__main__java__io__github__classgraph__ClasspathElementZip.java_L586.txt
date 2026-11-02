@@ -1,0 +1,50 @@
+Arquivo: src/main/java/io/github/classgraph/ClasspathElementZip.java
+Escopo: ClasspathElementZip
+Metodo: scanPaths
+Assinatura: void scanPaths(final LogNode log)
+Declaracao: linha 586; fim: linha 759; total: 174 linhas
+Referencias no XML:
+  - linha 586 [NPathComplexity]: NPath Complexity is 2,216,161,824 (max allowed is 200).
+  - linha 586 [MethodLength]: Method scanPaths length is 173 lines (max allowed is 100).
+Trecho: primeiras 40 linhas do metodo (metodo tem 174 linhas).
+
+    @Override
+    void scanPaths(final LogNode log) {
+        if (logicalZipFile == null) {
+            skipClasspathElement = true;
+        }
+        if (skipClasspathElement) {
+            return;
+        }
+        if (scanned.getAndSet(true)) {
+            // Should not happen
+            throw new IllegalArgumentException("Already scanned classpath element " + getZipFilePath());
+        }
+
+        final LogNode subLog = log == null ? null
+                : log(classpathElementIdx, "Scanning jarfile classpath element " + getZipFilePath(), log);
+
+        boolean isModularJar = false;
+        if (VersionFinder.JAVA_MAJOR_VERSION >= 9) {
+            // Determine whether this is a modular jar running under JRE 9+
+            String moduleName = moduleNameFromModuleDescriptor;
+            if (moduleName == null || moduleName.isEmpty()) {
+                moduleName = moduleNameFromManifestFile;
+            }
+            if (moduleName != null && moduleName.isEmpty()) {
+                moduleName = null;
+            }
+            if (moduleName != null) {
+                isModularJar = true;
+            }
+        }
+
+        // "classes/" and "test-classes/" are legal package names, so only strip a package root prefix from the
+        // relative path of an entry if the prefix is not simply a package with the same name (#929)
+        final String[] verifiedPackageRootPrefixes = packageRootPrefix.isEmpty() && packageRootPrefixes.length > 0
+                ? getVerifiedPackageRootPrefixes(subLog)
+                : packageRootPrefixes;
+
+        Set<String> loggedNestedClasspathRootPrefixes = null;
+        String prevParentRelativePath = null;
+        ScanSpecPathMatch prevParentMatchStatus = null;

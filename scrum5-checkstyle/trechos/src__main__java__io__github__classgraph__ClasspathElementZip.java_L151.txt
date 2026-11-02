@@ -1,0 +1,49 @@
+Arquivo: src/main/java/io/github/classgraph/ClasspathElementZip.java
+Escopo: ClasspathElementZip
+Metodo: open
+Assinatura: void open(final WorkQueue<ClasspathEntryWorkUnit> workQueue, final LogNode log) throws InterruptedException
+Declaracao: linha 151; fim: linha 320; total: 170 linhas
+Referencias no XML:
+  - linha 151 [MethodLength]: Method open length is 169 lines (max allowed is 100).
+Trecho: primeiras 40 linhas do metodo (metodo tem 170 linhas).
+
+    @Override
+    void open(final WorkQueue<ClasspathEntryWorkUnit> workQueue, final LogNode log) throws InterruptedException {
+        if (!scanSpec.scanJars) {
+            if (log != null) {
+                log(classpathElementIdx, "Skipping classpath element, since jar scanning is disabled: " + rawPath,
+                        log);
+            }
+            skipClasspathElement = true;
+            return;
+        }
+        final LogNode subLog = log == null ? null : log(classpathElementIdx, "Opening jar: " + rawPath, log);
+        if (!scanSpec.jarAcceptReject.isAcceptedAndNotRejected(outermostZipFilePathResolved())) {
+            if (subLog != null) {
+                subLog.log("Skipping jarfile that is rejected or not accepted: " + rawPath);
+            }
+            skipClasspathElement = true;
+            return;
+        }
+
+        try {
+            // Get LogicalZipFile for innermost nested jarfile
+            Entry<LogicalZipFile, String> logicalZipFileAndPackageRoot;
+            try {
+                logicalZipFileAndPackageRoot = nestedJarHandler.nestedPathToLogicalZipFileAndPackageRootMap
+                        .get(rawPath, subLog);
+            } catch (final NullSingletonException | NewInstanceException e) {
+                // Generally thrown on the second and subsequent attempt to call .get(), after the first failed,
+                // or newInstance() threw an exception
+                throw new IOException("Could not get logical zipfile " + rawPath + " : "
+                        + (e.getCause() == null ? e : e.getCause()));
+            }
+            logicalZipFile = logicalZipFileAndPackageRoot.getKey();
+            if (logicalZipFile == null) {
+                // Should not happen, but this keeps lgtm static analysis happy
+                throw new IOException("Logical zipfile was null");
+            }
+
+            // Get the normalized path of the logical zipfile
+            zipFilePath = FastPathResolver.resolve(FileUtils.currDirPath(), logicalZipFile.getPath());
+

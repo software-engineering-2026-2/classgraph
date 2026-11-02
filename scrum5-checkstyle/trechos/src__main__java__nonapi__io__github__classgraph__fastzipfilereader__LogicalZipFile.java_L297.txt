@@ -1,0 +1,49 @@
+Arquivo: src/main/java/nonapi/io/github/classgraph/fastzipfilereader/LogicalZipFile.java
+Escopo: LogicalZipFile
+Metodo: parseManifest
+Assinatura: private void parseManifest(final FastZipEntry manifestZipEntry, final LogNode log) throws IOException, InterruptedException
+Declaracao: linha 297; fim: linha 433; total: 137 linhas
+Referencias no XML:
+  - linha 297 [MethodLength]: Method parseManifest length is 136 lines (max allowed is 100).
+Trecho: primeiras 40 linhas do metodo (metodo tem 137 linhas).
+
+    private void parseManifest(final FastZipEntry manifestZipEntry, final LogNode log)
+            throws IOException, InterruptedException {
+        // Load contents of manifest entry as a byte array
+        final byte[] manifest = manifestZipEntry.getSlice().load();
+
+        // Find field keys (separated by newlines)
+        for (int i = 0; i < manifest.length;) {
+            // There cannot be any space after a newline before the manifest key, so key starts immediately
+            boolean skip = false;
+            if (manifest[i] == (byte) '\n' || manifest[i] == (byte) '\r') {
+                // Skip blank lines
+                skip = true;
+
+            } else if (keyMatchesAtPosition(manifest, IMPLEMENTATION_TITLE_KEY, i)) {
+                final Entry<String, Integer> manifestValueAndEndIdx = getManifestValue(manifest,
+                        i + IMPLEMENTATION_TITLE_KEY.length + 1);
+                if (manifestValueAndEndIdx.getKey().equalsIgnoreCase("Java Runtime Environment")) {
+                    isJREJar = true;
+                }
+                i = manifestValueAndEndIdx.getValue();
+
+            } else if (keyMatchesAtPosition(manifest, SPECIFICATION_TITLE_KEY, i)) {
+                final Entry<String, Integer> manifestValueAndEndIdx = getManifestValue(manifest,
+                        i + SPECIFICATION_TITLE_KEY.length + 1);
+                if (manifestValueAndEndIdx.getKey().equalsIgnoreCase("Java Platform API Specification")) {
+                    isJREJar = true;
+                }
+                i = manifestValueAndEndIdx.getValue();
+
+            } else if (keyMatchesAtPosition(manifest, CLASS_PATH_KEY, i)) {
+                final Entry<String, Integer> manifestValueAndEndIdx = getManifestValue(manifest,
+                        i + CLASS_PATH_KEY.length + 1);
+                // Add Class-Path manifest entry values to classpath
+                classPathManifestEntryValue = manifestValueAndEndIdx.getKey();
+                if (log != null) {
+                    log.log("Found Class-Path entry in manifest file: " + classPathManifestEntryValue);
+                }
+                i = manifestValueAndEndIdx.getValue();
+
+            } else if (keyMatchesAtPosition(manifest, BUNDLE_CLASSPATH_KEY, i)) {

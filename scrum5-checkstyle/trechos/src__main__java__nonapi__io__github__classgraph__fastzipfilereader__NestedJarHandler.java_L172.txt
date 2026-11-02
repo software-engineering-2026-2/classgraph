@@ -1,0 +1,49 @@
+Arquivo: src/main/java/nonapi/io/github/classgraph/fastzipfilereader/NestedJarHandler.java
+Escopo: NestedJarHandler.<anonymous>
+Metodo: newInstance
+Assinatura: public Entry<LogicalZipFile, String> newInstance(final String nestedJarPathRaw, final LogNode log) throws IOException, InterruptedException
+Declaracao: linha 172; fim: linha 394; total: 223 linhas
+Referencias no XML:
+  - linha 172 [MethodLength]: Method newInstance length is 221 lines (max allowed is 100).
+Trecho: primeiras 40 linhas do metodo (metodo tem 223 linhas).
+
+                @Override
+                public Entry<LogicalZipFile, String> newInstance(final String nestedJarPathRaw, final LogNode log)
+                        throws IOException, InterruptedException {
+                    final String nestedJarPath = FastPathResolver.resolve(nestedJarPathRaw);
+                    // A '!' is only a nested jar separator if the outermost path component names an existing
+                    // jarfile -- it is otherwise a legal filename character (#903)
+                    final int lastPlingIdx = JarUtils.lastIndexOfNestedJarSeparator(nestedJarPath);
+                    if (lastPlingIdx < 0) {
+                        // nestedJarPath is a simple file path or URL (i.e. doesn't have any '!'
+                        // sections).
+                        // This is also the last frame of recursion for the 'else' clause below.
+
+                        // If the path starts with "http://" or "https://" or any other URI/URL scheme,
+                        // read the jar into RAM, or into a temporary file if it is too large for RAM.
+                        // ("jar:" and "file:" have already been stripped from any URL/URI.)
+                        final boolean isURL = JarUtils.hasURLScheme(nestedJarPath);
+                        PhysicalZipFile physicalZipFile;
+                        if (isURL) {
+                            // URL schemes are case-insensitive, and are registered in lowercase, so the scheme
+                            // has to be lowercased before it is looked up -- otherwise "S3://bucket/x.jar" is
+                            // rejected as not enabled even though the "s3" scheme was enabled
+                            final String scheme = nestedJarPath.substring(0, nestedJarPath.indexOf(':'))
+                                    .toLowerCase(Locale.ROOT);
+                            if (scanSpec.allowedURLSchemes == null
+                                    || !scanSpec.allowedURLSchemes.contains(scheme)) {
+                                // No URL schemes other than "file:" (with optional "jar:" prefix) allowed
+                                // (these
+                                // schemes were already stripped by FastPathResolver.resolve(nestedJarPathRaw))
+                                throw new IOException("Scanning of URL scheme \"" + scheme
+                                        + "\" has not been enabled -- cannot scan classpath element: "
+                                        + nestedJarPath);
+                            }
+
+                            // Read the jar into RAM, or into a temporary file if it is too large for RAM
+                            physicalZipFile = downloadJarFromURL(nestedJarPath, log);
+
+                        } else {
+                            // Jarfile should be a local file -- wrap in a PhysicalZipFile instance
+                            try {
+                                // Get canonical file, so that the same jarfile reached through two

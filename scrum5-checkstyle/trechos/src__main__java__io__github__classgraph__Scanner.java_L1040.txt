@@ -1,0 +1,49 @@
+Arquivo: src/main/java/io/github/classgraph/Scanner.java
+Escopo: Scanner
+Metodo: performScan
+Assinatura: private ScanResult performScan(final List<ClasspathElement> finalClasspathEltOrder, final List<String> finalClasspathEltOrderStrs, final ClasspathFinder classpathFinder) throws InterruptedException, ExecutionException
+Declaracao: linha 1040; fim: linha 1151; total: 112 linhas
+Referencias no XML:
+  - linha 1040 [MethodLength]: Method performScan length is 110 lines (max allowed is 100).
+Trecho: primeiras 40 linhas do metodo (metodo tem 112 linhas).
+
+    private ScanResult performScan(final List<ClasspathElement> finalClasspathEltOrder,
+            final List<String> finalClasspathEltOrderStrs, final ClasspathFinder classpathFinder)
+            throws InterruptedException, ExecutionException {
+        // Mask duplicate resources (remove any resource that is the same file as a resource that was already
+        // found in an earlier classpath element)
+        maskDuplicateResources(finalClasspathEltOrder,
+                topLevelLog == null ? null : topLevelLog.log("Masking duplicate resources"));
+
+        // Mask classfiles (remove any classfile resources that are shadowed by an earlier definition
+        // of the same class)
+        if (scanSpec.enableClassInfo) {
+            maskClassfiles(finalClasspathEltOrder,
+                    topLevelLog == null ? null : topLevelLog.log("Masking classfiles"));
+        }
+
+        // Merge the file-to-timestamp maps across all classpath elements
+        final Map<File, Long> fileToLastModified = new HashMap<>();
+        for (final ClasspathElement classpathElement : finalClasspathEltOrder) {
+            fileToLastModified.putAll(classpathElement.fileToLastModified);
+        }
+
+        // Scan classfiles, if scanSpec.enableClassInfo is true.
+        // (classNameToClassInfo is only written from one thread, while the classfiles are linked and the
+        // ScanResult is built, and is only read after that)
+        final Map<String, ClassInfo> classNameToClassInfo = new HashMap<>();
+        final Map<String, PackageInfo> packageNameToPackageInfo = new HashMap<>();
+        final Map<String, ModuleInfo> moduleNameToModuleInfo = new HashMap<>();
+        if (scanSpec.enableClassInfo) {
+            // Get accepted classfile order
+            final List<ClassfileScanWorkUnit> classfileScanWorkItems = new ArrayList<>();
+            final Set<String> acceptedClassNamesFound = new HashSet<>();
+            for (final ClasspathElement classpathElement : finalClasspathEltOrder) {
+                // Get classfile scan order across all classpath elements
+                for (final Resource resource : classpathElement.acceptedClassfileResources) {
+                    // Create a set of names of all accepted classes found in classpath element paths,
+                    // and double-check that a class is not going to be scanned twice
+                    final String className = JarUtils.classfilePathToClassName(resource.getPath());
+                    if (!acceptedClassNamesFound.add(className) && !className.equals("module-info")
+                            && !className.equals("package-info") && !className.endsWith(".package-info")) {
+                        // The class should not be scheduled more than once for scanning, since classpath

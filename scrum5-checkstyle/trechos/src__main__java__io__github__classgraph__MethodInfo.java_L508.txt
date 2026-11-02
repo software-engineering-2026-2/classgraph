@@ -1,0 +1,49 @@
+Arquivo: src/main/java/io/github/classgraph/MethodInfo.java
+Escopo: MethodInfo
+Metodo: getParameterInfo
+Assinatura: public MethodParameterInfo[] getParameterInfo()
+Declaracao: linha 508; fim: linha 657; total: 150 linhas
+Referencias no XML:
+  - linha 508 [MethodLength]: Method getParameterInfo length is 150 lines (max allowed is 100).
+Trecho: primeiras 40 linhas do metodo (metodo tem 150 linhas).
+
+    public MethodParameterInfo[] getParameterInfo() {
+        // Kotlin is very inconsistent about the arity of each of the parameter metadata types, see:
+        // https://github.com/classgraph/classgraph/issues/175#issuecomment-363031510
+        // As a workaround, we assume that any synthetic / mandated parameters must come first in the
+        // parameter list, when the arities don't match, and we right-align the metadata fields.
+        // This is probably the safest assumption across JVM languages, even though this convention
+        // is by no means the only possibility. (Unfortunately we can't just rely on the modifier
+        // bits to find synthetic / mandated parameters, because these bits are not always available,
+        // and even when they are, they don't always give the right alignment, at least for Kotlin-
+        // generated code).
+
+        // Actually the Java spec says specifically: "The signature and descriptor of a given method
+        // or constructor may not correspond exactly, due to compiler-generated artifacts. In particular,
+        // the number of TypeSignatures that encode formal arguments in MethodTypeSignature may be less
+        // than the number of ParameterDescriptors in MethodDescriptor."
+
+        // This was also triggered by an implicit param in Guava 28.2 (#660).
+
+        synchronized (this) {
+            if (parameterInfo == null) {
+                // Get param type signatures from the type signature of the method
+                List<TypeSignature> paramTypeSignatures = null;
+                final MethodTypeSignature typeSig = getTypeSignature();
+                if (typeSig != null) {
+                    paramTypeSignatures = typeSig.getParameterTypeSignatures();
+                }
+
+                // If there is no type signature (i.e. if this is not a generic method), fall back to the type
+                // descriptor (N.B. the type descriptor is basically junk, because the compiler may prepend
+                // `synthetic` and/or `bridge` parameters automatically, without providing any modifiers for
+                // the method, so that it is impossible to know how many parameters have been prepended --
+                // see #660.)
+                List<TypeSignature> paramTypeDescriptors = null;
+                try {
+                    final MethodTypeSignature typeDesc = getTypeDescriptor();
+                    if (typeDesc != null) {
+                        paramTypeDescriptors = typeDesc.getParameterTypeSignatures();
+                    }
+                } catch (final Exception e) {
+                    // Ignore any IllegalArgumentExceptions triggered when type annotations are not able to be

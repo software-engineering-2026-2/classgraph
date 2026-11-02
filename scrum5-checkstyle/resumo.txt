@@ -1,0 +1,424 @@
+SCRUM 5 - CHECKSTYLE - CLASSGRAPH
+========================================================================
+Versao do repositorio: classgraph-4.8.196
+Commit: 8f16afe2a8483bd8e5f020da31e9b870fb267f4c
+XML analisado: scrum5-checkstyle/reports/checkstyle/checkstyle-result.xml
+Versao do Checkstyle no XML: 14.3.0
+
+1. TOTAIS
+------------------------------------------------------------------------
+Total de avisos (warning): 418
+Total de erros (error): 0
+Total de informacoes (info): 0
+Total geral de violacoes: 418
+
+2. ARQUIVOS E FONTES
+------------------------------------------------------------------------
+Entradas <file> no XML: 141
+Arquivos com pelo menos um aviso: 93
+Arquivos .java em src/main/java: 141
+module-info.java no escopo src/main/java: 0
+Fontes efetivamente analisadas: 141
+module-info.java fora do escopo: 1
+  - src/module-info/io.github.classgraph/module-info.java
+
+LOC DE SRC/MAIN
+------------------------------------------------------------------------
+Linhas nao vazias em arquivos .java: 52.492
+Linhas fisicas em arquivos .java: 56.559
+Metodo: contagem de linhas com conteudo (linha.strip() nao vazia) em todos os arquivos .java de src/main/java. cloc nao esta instalado.
+
+3. AVISOS POR DIRETORIO DE PACOTE (NAO RECURSIVO)
+------------------------------------------------------------------------
+Diretorio                                                  Arquivos   Linhas nao vazias  Avisos  Avisos/1k
+io/github/classgraph                                             54              28.247     231       8.18
+nonapi/io/github/classgraph/classloaderhandler                   22               3.184       9       2.83
+nonapi/io/github/classgraph/classpath                             7               2.368      28      11.82
+nonapi/io/github/classgraph/concurrency                           5               1.111       2       1.80
+nonapi/io/github/classgraph/fastzipfilereader                     6               3.209      41      12.78
+nonapi/io/github/classgraph/fileslice                             4               1.312       3       2.29
+nonapi/io/github/classgraph/fileslice/reader                      6               1.417       7       4.94
+nonapi/io/github/classgraph/json                                 14               3.761      46      12.23
+nonapi/io/github/classgraph/recycler                              3                 306       2       6.54
+nonapi/io/github/classgraph/reflection                            4               1.482       3       2.02
+nonapi/io/github/classgraph/scanspec                              2               1.431       6       4.19
+nonapi/io/github/classgraph/types                                 3                 492       5      10.16
+nonapi/io/github/classgraph/utils                                11               4.172      35       8.39
+TOTAL                                                           141              52.492     418       7.96
+
+4. AVISOS POR REGRA
+------------------------------------------------------------------------
+CyclomaticComplexity                    84
+NPathComplexity                         83
+MethodLength                            45
+NewlineAtEndOfFile                      37
+LineLength                              35
+FileLength                              24
+NestedIfDepth                           24
+BooleanExpressionComplexity             20
+JavaNCSS                                20
+ConstantName                            13
+AnonInnerLength                         11
+ExecutableStatementCount                 6
+ParameterNumber                          6
+ClassDataAbstractionCoupling             3
+ClassFanOutComplexity                    3
+UnusedImports                            3
+StaticVariableName                       1
+
+Regras configuradas com zero avisos:
+FileTabCharacter, NestedTryDepth, AvoidStarImport, RedundantImport, NeedBraces, EmptyStatement, EqualsHashCode, StringLiteralEquality, MultipleVariableDeclarations, OneStatementPerLine, FallThrough, PackageName, TypeName, MethodName, MemberName, LocalVariableName, ParameterName
+
+5. TOP 12 ARQUIVOS COM MAIS AVISOS
+------------------------------------------------------------------------
+    50  src/main/java/io/github/classgraph/Classfile.java
+    20  src/main/java/io/github/classgraph/Scanner.java
+    18  src/main/java/nonapi/io/github/classgraph/fastzipfilereader/NestedJarHandler.java
+    17  src/main/java/io/github/classgraph/ClassInfo.java
+    16  src/main/java/io/github/classgraph/GraphvizDotfileGenerator.java
+    14  src/main/java/nonapi/io/github/classgraph/fastzipfilereader/LogicalZipFile.java
+    12  src/main/java/io/github/classgraph/MethodInfo.java
+    12  src/main/java/io/github/classgraph/ObjectTypedValueWrapper.java
+    11  src/main/java/io/github/classgraph/ClasspathElementZip.java
+    11  src/main/java/nonapi/io/github/classgraph/classpath/ClasspathOrder.java
+    10  src/main/java/io/github/classgraph/ScanResult.java
+    10  src/main/java/nonapi/io/github/classgraph/json/JSONDeserializer.java
+
+6. TOP 5 NPATHCOMPLEXITY E CYCLOMATICCOMPLEXITY
+------------------------------------------------------------------------
+NPathComplexity: 83 violacoes acima do limite configurado
+  src/main/java/nonapi/io/github/classgraph/fastzipfilereader/LogicalZipFile.java:449  valor=101.782.379.098.385.496.192
+    metodo: readCentralDirectory
+    assinatura: private void readCentralDirectory(final NestedJarHandler nestedJarHandler, final LogNode log) throws IOException, InterruptedException
+    mensagem: NPath Complexity is 101,782,379,098,385,496,192 (max allowed is 200).
+  src/main/java/nonapi/io/github/classgraph/json/JSONDeserializer.java:262  valor=60.047.202.355.200
+    metodo: populateObjectFromJsonObject
+    assinatura: private static void populateObjectFromJsonObject(final Object objectInstance, final Type objectResolvedType, final Object jsonVal, final ClassFieldCache classFieldCache, final Map<CharSequence, Object> idToObjectInstance, final List<Runnable> collectionElementAdders)
+    mensagem: NPath Complexity is 60,047,202,355,200 (max allowed is 200).
+  src/main/java/nonapi/io/github/classgraph/classpath/ClasspathFinder.java:142  valor=2.634.159.528
+    metodo: ClasspathFinder
+    assinatura: public ClasspathFinder(final ScanSpec scanSpec, final CallStackInfo callStackInfo, final ReflectionUtils reflectionUtils, final LogNode log)
+    mensagem: NPath Complexity is 2,634,159,528 (max allowed is 200).
+  src/main/java/io/github/classgraph/ClasspathElementZip.java:586  valor=2.216.161.824
+    metodo: scanPaths
+    assinatura: void scanPaths(final LogNode log)
+    mensagem: NPath Complexity is 2,216,161,824 (max allowed is 200).
+  src/main/java/nonapi/io/github/classgraph/classpath/ClasspathOrder.java:377  valor=817.240.320
+    metodo: addClasspathEntry
+    assinatura: public boolean addClasspathEntry(final Object pathElement, final ClassLoader classLoader, final ScanSpec scanSpec, final LogNode log)
+    mensagem: NPath Complexity is 817,240,320 (max allowed is 200).
+
+CyclomaticComplexity: 84 violacoes acima do limite configurado
+  src/main/java/nonapi/io/github/classgraph/fastzipfilereader/LogicalZipFile.java:449  valor=113
+    metodo: readCentralDirectory
+    assinatura: private void readCentralDirectory(final NestedJarHandler nestedJarHandler, final LogNode log) throws IOException, InterruptedException
+    mensagem: Cyclomatic Complexity is 113 (max allowed is 15).
+  src/main/java/nonapi/io/github/classgraph/json/JSONDeserializer.java:262  valor=86
+    metodo: populateObjectFromJsonObject
+    assinatura: private static void populateObjectFromJsonObject(final Object objectInstance, final Type objectResolvedType, final Object jsonVal, final ClassFieldCache classFieldCache, final Map<CharSequence, Object> idToObjectInstance, final List<Runnable> collectionElementAdders)
+    mensagem: Cyclomatic Complexity is 86 (max allowed is 15).
+  src/main/java/nonapi/io/github/classgraph/classpath/ClasspathOrder.java:377  valor=72
+    metodo: addClasspathEntry
+    assinatura: public boolean addClasspathEntry(final Object pathElement, final ClassLoader classLoader, final ScanSpec scanSpec, final LogNode log)
+    mensagem: Cyclomatic Complexity is 72 (max allowed is 15).
+  src/main/java/nonapi/io/github/classgraph/json/JSONDeserializer.java:70  valor=64
+    metodo: jsonBasicValueToObject
+    assinatura: private static Object jsonBasicValueToObject(final Object jsonVal, final Type expectedType, final boolean convertStringToNumber)
+    mensagem: Cyclomatic Complexity is 64 (max allowed is 15).
+  src/main/java/io/github/classgraph/Classfile.java:1609  valor=58
+    metodo: readMethods
+    assinatura: private void readMethods() throws IOException, ClassfileFormatException
+    mensagem: Cyclomatic Complexity is 58 (max allowed is 15).
+
+7. METHODLENGTH, PARAMETERNUMBER E NESTEDIFDEPTH (TODOS OS AVISOS)
+------------------------------------------------------------------------
+MethodLength: 45 avisos
+  src/main/java/io/github/classgraph/AnnotationInfo.java:349  Method invoke length is 133 lines (max allowed is 100).
+    metodo: invoke
+    assinatura: public Object invoke(final Object proxy, final Method method, final Object[] args)
+  src/main/java/io/github/classgraph/ClassGraphClassLoader.java:139  Method findClass length is 168 lines (max allowed is 100).
+    metodo: findClass
+    assinatura: protected Class<?> findClass(final String className) throws ClassNotFoundException, LinkageError, SecurityException
+  src/main/java/io/github/classgraph/Classfile.java:485  Method link length is 106 lines (max allowed is 100).
+    metodo: link
+    assinatura: void link(final Map<String, ClassInfo> classNameToClassInfo, final Map<String, PackageInfo> packageNameToPackageInfo, final Map<String, ModuleInfo> moduleNameToModuleInfo)
+  src/main/java/io/github/classgraph/Classfile.java:1226  Method readConstantPoolEntries length is 171 lines (max allowed is 100).
+    metodo: readConstantPoolEntries
+    assinatura: private void readConstantPoolEntries(final LogNode log) throws IOException
+  src/main/java/io/github/classgraph/Classfile.java:1484  Method readFields length is 114 lines (max allowed is 100).
+    metodo: readFields
+    assinatura: private void readFields() throws IOException, ClassfileFormatException
+  src/main/java/io/github/classgraph/Classfile.java:1609  Method readMethods length is 336 lines (max allowed is 100).
+    metodo: readMethods
+    assinatura: private void readMethods() throws IOException, ClassfileFormatException
+  src/main/java/io/github/classgraph/Classfile.java:1956  Method readClassAttributes length is 204 lines (max allowed is 100).
+    metodo: readClassAttributes
+    assinatura: private void readClassAttributes() throws IOException, ClassfileFormatException
+  src/main/java/io/github/classgraph/Classfile.java:2200  Method Classfile length is 101 lines (max allowed is 100).
+    metodo: Classfile
+    assinatura: Classfile(final ClasspathElement classpathElement, final List<ClasspathElement> classpathOrder, final Set<String> acceptedClassNamesFound, final Set<String> classNamesScheduledForExtendedScanning, final String relativePath, final Resource classfileResource, final boolean isExternalClass, final ConcurrentHashMap<String, String> stringInternMap, final WorkQueue<ClassfileScanWorkUnit> workQueue, final ScanSpec scanSpec, final LogNode log) throws IOException, ClassfileFormatException, SkipClassException
+  src/main/java/io/github/classgraph/ClasspathElementDir.java:295  Method newResource length is 140 lines (max allowed is 100).
+    metodo: newResource
+    assinatura: private Resource newResource(final Path resourcePath, final String resourcePathRelativeStr, final BasicFileAttributes attributes)
+  src/main/java/io/github/classgraph/ClasspathElementDir.java:459  Method scanPathRecursively length is 194 lines (max allowed is 100).
+    metodo: scanPathRecursively
+    assinatura: private void scanPathRecursively(final Path path, final LogNode log)
+  src/main/java/io/github/classgraph/ClasspathElementModule.java:135  Method newResource length is 158 lines (max allowed is 100).
+    metodo: newResource
+    assinatura: private Resource newResource(final String resourcePath)
+  src/main/java/io/github/classgraph/ClasspathElementModule.java:313  Method scanPaths length is 133 lines (max allowed is 100).
+    metodo: scanPaths
+    assinatura: void scanPaths(final LogNode log)
+  src/main/java/io/github/classgraph/ClasspathElementZip.java:151  Method open length is 169 lines (max allowed is 100).
+    metodo: open
+    assinatura: void open(final WorkQueue<ClasspathEntryWorkUnit> workQueue, final LogNode log) throws InterruptedException
+  src/main/java/io/github/classgraph/ClasspathElementZip.java:359  Method newResource length is 156 lines (max allowed is 100).
+    metodo: newResource
+    assinatura: private Resource newResource(final FastZipEntry zipEntry, final String pathRelativeToPackageRoot)
+  src/main/java/io/github/classgraph/ClasspathElementZip.java:586  Method scanPaths length is 173 lines (max allowed is 100).
+    metodo: scanPaths
+    assinatura: void scanPaths(final LogNode log)
+  src/main/java/io/github/classgraph/GraphvizDotfileGenerator.java:321  Method labelClassNodeHTML length is 239 lines (max allowed is 100).
+    metodo: labelClassNodeHTML
+    assinatura: private static void labelClassNodeHTML(final ClassInfo ci, final String shape, final String boxBgColor, final boolean showFields, final boolean showMethods, final boolean useSimpleNames, final ScanSpec scanSpec, final StringBuilder buf)
+  src/main/java/io/github/classgraph/GraphvizDotfileGenerator.java:590  Method generateGraphVizDotFile length is 124 lines (max allowed is 100).
+    metodo: generateGraphVizDotFile
+    assinatura: static String generateGraphVizDotFile(final ClassInfoList classInfoList, final float sizeX, final float sizeY, final boolean showFields, final boolean showFieldTypeDependencyEdges, final boolean showMethods, final boolean showMethodTypeDependencyEdges, final boolean showAnnotations, final boolean useSimpleNames, final ScanSpec scanSpec)
+  src/main/java/io/github/classgraph/MethodInfo.java:508  Method getParameterInfo length is 150 lines (max allowed is 100).
+    metodo: getParameterInfo
+    assinatura: public MethodParameterInfo[] getParameterInfo()
+  src/main/java/io/github/classgraph/MethodInfo.java:994  Method toString length is 161 lines (max allowed is 100).
+    metodo: toString
+    assinatura: protected void toString(final boolean useSimpleNames, final StringBuilder buf)
+  src/main/java/io/github/classgraph/ObjectTypedValueWrapper.java:372  Method convertWrapperArraysToPrimitiveArrays length is 149 lines (max allowed is 100).
+    metodo: convertWrapperArraysToPrimitiveArrays
+    assinatura: void convertWrapperArraysToPrimitiveArrays(final ClassInfo annotationClassInfo, final String paramName)
+  src/main/java/io/github/classgraph/Scanner.java:157  Method Scanner length is 107 lines (max allowed is 100).
+    metodo: Scanner
+    assinatura: Scanner(final boolean performScan, final CallStackInfo callStackInfo, final ScanSpec scanSpec, final ExecutorService executorService, final int numParallelTasks, final long workerTimeoutNanos, final ScanResultProcessor scanResultProcessor, final FailureHandler failureHandler, final ReflectionUtils reflectionUtils, final LogNode topLevelLog) throws InterruptedException
+  src/main/java/io/github/classgraph/Scanner.java:420  Method normalizeClasspathEntry length is 127 lines (max allowed is 100).
+    metodo: normalizeClasspathEntry
+    assinatura: private static Object normalizeClasspathEntry(final Object classpathEntryObj) throws IOException
+  src/main/java/io/github/classgraph/Scanner.java:579  Method newClasspathEntryWorkUnitProcessor length is 109 lines (max allowed is 100).
+    metodo: newClasspathEntryWorkUnitProcessor
+    assinatura: private WorkUnitProcessor<ClasspathEntryWorkUnit> newClasspathEntryWorkUnitProcessor( final Set<ClasspathElement> allClasspathEltsOut, final Set<ClasspathElement> toplevelClasspathEltsOut)
+  src/main/java/io/github/classgraph/Scanner.java:582  Method processWorkUnit length is 102 lines (max allowed is 100).
+    metodo: processWorkUnit
+    assinatura: public void processWorkUnit(final ClasspathEntryWorkUnit workUnit, final WorkQueue<ClasspathEntryWorkUnit> workQueue, final LogNode log) throws InterruptedException
+  src/main/java/io/github/classgraph/Scanner.java:1040  Method performScan length is 110 lines (max allowed is 100).
+    metodo: performScan
+    assinatura: private ScanResult performScan(final List<ClasspathElement> finalClasspathEltOrder, final List<String> finalClasspathEltOrderStrs, final ClasspathFinder classpathFinder) throws InterruptedException, ExecutionException
+  src/main/java/io/github/classgraph/Scanner.java:1166  Method openClasspathElementsThenScan length is 119 lines (max allowed is 100).
+    metodo: openClasspathElementsThenScan
+    assinatura: private ScanResult openClasspathElementsThenScan() throws InterruptedException, ExecutionException
+  src/main/java/nonapi/io/github/classgraph/classloaderhandler/FallbackClassLoaderHandler.java:63  Method findClasspathOrder length is 118 lines (max allowed is 100).
+    metodo: findClasspathOrder
+    assinatura: public void findClasspathOrder(final ClassLoader classLoader, final ClasspathOrder classpathOrder, final ScanSpec scanSpec, final LogNode log)
+  src/main/java/nonapi/io/github/classgraph/classpath/CallStackInfo.java:299  Method read length is 102 lines (max allowed is 100).
+    metodo: read
+    assinatura: public static CallStackInfo read(final ReflectionUtils reflectionUtils, final LogNode log)
+  src/main/java/nonapi/io/github/classgraph/classpath/ClassLoaderFinder.java:123  Method ClassLoaderFinder length is 103 lines (max allowed is 100).
+    metodo: ClassLoaderFinder
+    assinatura: ClassLoaderFinder(final ScanSpec scanSpec, final CallStackInfo callStackInfo, final LogNode log)
+  src/main/java/nonapi/io/github/classgraph/classpath/ClasspathFinder.java:142  Method ClasspathFinder length is 218 lines (max allowed is 100).
+    metodo: ClasspathFinder
+    assinatura: public ClasspathFinder(final ScanSpec scanSpec, final CallStackInfo callStackInfo, final ReflectionUtils reflectionUtils, final LogNode log)
+  src/main/java/nonapi/io/github/classgraph/classpath/ClasspathOrder.java:377  Method addClasspathEntry length is 229 lines (max allowed is 100).
+    metodo: addClasspathEntry
+    assinatura: public boolean addClasspathEntry(final Object pathElement, final ClassLoader classLoader, final ScanSpec scanSpec, final LogNode log)
+  src/main/java/nonapi/io/github/classgraph/fastzipfilereader/LogicalZipFile.java:297  Method parseManifest length is 136 lines (max allowed is 100).
+    metodo: parseManifest
+    assinatura: private void parseManifest(final FastZipEntry manifestZipEntry, final LogNode log) throws IOException, InterruptedException
+  src/main/java/nonapi/io/github/classgraph/fastzipfilereader/LogicalZipFile.java:449  Method readCentralDirectory length is 540 lines (max allowed is 100).
+    metodo: readCentralDirectory
+    assinatura: private void readCentralDirectory(final NestedJarHandler nestedJarHandler, final LogNode log) throws IOException, InterruptedException
+  src/main/java/nonapi/io/github/classgraph/fastzipfilereader/NestedJarHandler.java:172  Method newInstance length is 221 lines (max allowed is 100).
+    metodo: newInstance
+    assinatura: public Entry<LogicalZipFile, String> newInstance(final String nestedJarPathRaw, final LogNode log) throws IOException, InterruptedException
+  src/main/java/nonapi/io/github/classgraph/fastzipfilereader/NestedJarHandler.java:693  Method downloadJarFromURL length is 101 lines (max allowed is 100).
+    metodo: downloadJarFromURL
+    assinatura: PhysicalZipFile downloadJarFromURL(final String jarURL, final LogNode log) throws IOException, InterruptedException
+  src/main/java/nonapi/io/github/classgraph/fastzipfilereader/NestedJarHandler.java:949  Method openInflaterInputStream length is 176 lines (max allowed is 100).
+    metodo: openInflaterInputStream
+    assinatura: public InputStream openInflaterInputStream(final InputStream rawInputStream) throws IOException
+  src/main/java/nonapi/io/github/classgraph/fastzipfilereader/NestedJarHandler.java:1341  Method close length is 129 lines (max allowed is 100).
+    metodo: close
+    assinatura: public void close(final LogNode log)
+  src/main/java/nonapi/io/github/classgraph/fileslice/Slice.java:175  Method open length is 108 lines (max allowed is 100).
+    metodo: open
+    assinatura: public InputStream open(final Resource resourceToClose) throws IOException
+  src/main/java/nonapi/io/github/classgraph/json/ClassFields.java:112  Method ClassFields length is 114 lines (max allowed is 100).
+    metodo: ClassFields
+    assinatura: public ClassFields(final Class<?> cls, final boolean resolveTypes, final boolean onlySerializePublicFields, final ClassFieldCache classFieldCache, final ReflectionUtils reflectionUtils)
+  src/main/java/nonapi/io/github/classgraph/json/JSONDeserializer.java:70  Method jsonBasicValueToObject length is 142 lines (max allowed is 100).
+    metodo: jsonBasicValueToObject
+    assinatura: private static Object jsonBasicValueToObject(final Object jsonVal, final Type expectedType, final boolean convertStringToNumber)
+  src/main/java/nonapi/io/github/classgraph/json/JSONDeserializer.java:262  Method populateObjectFromJsonObject length is 343 lines (max allowed is 100).
+    metodo: populateObjectFromJsonObject
+    assinatura: private static void populateObjectFromJsonObject(final Object objectInstance, final Type objectResolvedType, final Object jsonVal, final ClassFieldCache classFieldCache, final Map<CharSequence, Object> idToObjectInstance, final List<Runnable> collectionElementAdders)
+  src/main/java/nonapi/io/github/classgraph/json/JSONParser.java:98  Method parseString length is 105 lines (max allowed is 100).
+    metodo: parseString
+    assinatura: private CharSequence parseString() throws ParseException
+  src/main/java/nonapi/io/github/classgraph/json/JSONSerializer.java:260  Method toJSONGraph length is 158 lines (max allowed is 100).
+    metodo: toJSONGraph
+    assinatura: private static Object toJSONGraph(final Object obj, final Set<ReferenceEqualityKey<Object>> visitedOnPath, final Set<ReferenceEqualityKey<Object>> standardObjectVisited, final ClassFieldCache classFieldCache, final Map<ReferenceEqualityKey<Object>, JSONObject> objToJSONVal, final boolean onlySerializePublicFields)
+  src/main/java/nonapi/io/github/classgraph/utils/FastPathResolver.java:478  Method resolve length is 139 lines (max allowed is 100).
+    metodo: resolve
+    assinatura: private static String resolve(final String resolveBasePath, final String relativePathRaw, final boolean namesFileOnDisk)
+  src/main/java/nonapi/io/github/classgraph/utils/FileUtils.java:189  Method sanitizeEntryPath length is 130 lines (max allowed is 100).
+    metodo: sanitizeEntryPath
+    assinatura: public static String sanitizeEntryPath(final String path, final boolean removeInitialSlash, final boolean removeFinalSlash, final boolean collapseParentSegmentsInFirstSection)
+
+ParameterNumber: 6 avisos
+  src/main/java/io/github/classgraph/Classfile.java:2200  More than 8 parameters (found 11).
+    metodo: Classfile
+    assinatura: Classfile(final ClasspathElement classpathElement, final List<ClasspathElement> classpathOrder, final Set<String> acceptedClassNamesFound, final Set<String> classNamesScheduledForExtendedScanning, final String relativePath, final Resource classfileResource, final boolean isExternalClass, final ConcurrentHashMap<String, String> stringInternMap, final WorkQueue<ClassfileScanWorkUnit> workQueue, final ScanSpec scanSpec, final LogNode log) throws IOException, ClassfileFormatException, SkipClassException
+  src/main/java/io/github/classgraph/GraphvizDotfileGenerator.java:590  More than 8 parameters (found 10).
+    metodo: generateGraphVizDotFile
+    assinatura: static String generateGraphVizDotFile(final ClassInfoList classInfoList, final float sizeX, final float sizeY, final boolean showFields, final boolean showFieldTypeDependencyEdges, final boolean showMethods, final boolean showMethodTypeDependencyEdges, final boolean showAnnotations, final boolean useSimpleNames, final ScanSpec scanSpec)
+  src/main/java/io/github/classgraph/MethodInfo.java:136  More than 8 parameters (found 14).
+    metodo: MethodInfo
+    assinatura: MethodInfo(final String definingClassName, final String methodName, final AnnotationInfoList methodAnnotationInfo, final int modifiers, final String typeDescriptorStr, final String typeSignatureStr, final String[] parameterNames, final int[] parameterModifiers, final AnnotationInfo[][] parameterAnnotationInfo, final boolean hasBody, final int minLineNum, final int maxLineNum, final List<MethodTypeAnnotationDecorator> methodTypeAnnotationDecorators, final String[] thrownExceptionNames)
+  src/main/java/io/github/classgraph/ScanResult.java:311  More than 8 parameters (found 10).
+    metodo: ScanResult
+    assinatura: ScanResult(final ScanSpec scanSpec, final List<ClasspathElement> classpathOrder, final List<String> rawClasspathEltOrderStrs, final ClasspathFinder classpathFinder, final Map<String, ClassInfo> classNameToClassInfo, final Map<String, PackageInfo> packageNameToPackageInfo, final Map<String, ModuleInfo> moduleNameToModuleInfo, final Map<File, Long> fileToLastModified, final NestedJarHandler nestedJarHandler, final LogNode topLevelLog)
+  src/main/java/io/github/classgraph/Scanner.java:157  More than 8 parameters (found 10).
+    metodo: Scanner
+    assinatura: Scanner(final boolean performScan, final CallStackInfo callStackInfo, final ScanSpec scanSpec, final ExecutorService executorService, final int numParallelTasks, final long workerTimeoutNanos, final ScanResultProcessor scanResultProcessor, final FailureHandler failureHandler, final ReflectionUtils reflectionUtils, final LogNode topLevelLog) throws InterruptedException
+  src/main/java/nonapi/io/github/classgraph/fastzipfilereader/FastZipEntry.java:131  More than 8 parameters (found 11).
+    metodo: FastZipEntry
+    assinatura: FastZipEntry(final LogicalZipFile parentLogicalZipFile, final long locHeaderPos, final String entryName, final boolean isDeflated, final long compressedSize, final long uncompressedSize, final long lastModifiedTimeMillis, final int lastModifiedTimeMSDOS, final int lastModifiedDateMSDOS, final int fileAttributes, final boolean enableMultiReleaseVersions)
+
+NestedIfDepth: 24 avisos
+  src/main/java/io/github/classgraph/AnnotationInfoList.java:224  Nested if-else depth is 4 (max allowed is 3).
+    metodo: handleRepeatableAnnotations
+    assinatura: void handleRepeatableAnnotations(final Set<String> allRepeatableAnnotationNames, final ClassInfo containingClassInfo, final RelType forwardRelType, final RelType reverseRelType0, final RelType reverseRelType1)
+  src/main/java/io/github/classgraph/AnnotationInfoList.java:229  Nested if-else depth is 5 (max allowed is 3).
+    metodo: handleRepeatableAnnotations
+    assinatura: void handleRepeatableAnnotations(final Set<String> allRepeatableAnnotationNames, final ClassInfo containingClassInfo, final RelType forwardRelType, final RelType reverseRelType0, final RelType reverseRelType1)
+  src/main/java/io/github/classgraph/AnnotationInfoList.java:232  Nested if-else depth is 6 (max allowed is 3).
+    metodo: handleRepeatableAnnotations
+    assinatura: void handleRepeatableAnnotations(final Set<String> allRepeatableAnnotationNames, final ClassInfo containingClassInfo, final RelType forwardRelType, final RelType reverseRelType0, final RelType reverseRelType1)
+  src/main/java/io/github/classgraph/AnnotationInfoList.java:234  Nested if-else depth is 7 (max allowed is 3).
+    metodo: handleRepeatableAnnotations
+    assinatura: void handleRepeatableAnnotations(final Set<String> allRepeatableAnnotationNames, final ClassInfo containingClassInfo, final RelType forwardRelType, final RelType reverseRelType0, final RelType reverseRelType1)
+  src/main/java/io/github/classgraph/AnnotationInfoList.java:238  Nested if-else depth is 7 (max allowed is 3).
+    metodo: handleRepeatableAnnotations
+    assinatura: void handleRepeatableAnnotations(final Set<String> allRepeatableAnnotationNames, final ClassInfo containingClassInfo, final RelType forwardRelType, final RelType reverseRelType0, final RelType reverseRelType1)
+  src/main/java/io/github/classgraph/ClassGraphClassLoader.java:295  Nested if-else depth is 4 (max allowed is 3).
+    metodo: findClass
+    assinatura: protected Class<?> findClass(final String className) throws ClassNotFoundException, LinkageError, SecurityException
+  src/main/java/io/github/classgraph/Classfile.java:326  Nested if-else depth is 4 (max allowed is 3).
+    metodo: scheduleScanningIfExternalClass
+    assinatura: private void scheduleScanningIfExternalClass(final String className, final String relationship, final LogNode log)
+  src/main/java/io/github/classgraph/Classfile.java:1800  Nested if-else depth is 4 (max allowed is 3).
+    metodo: decorate
+    assinatura: public void decorate(final MethodTypeSignature methodTypeSignature)
+  src/main/java/io/github/classgraph/Classfile.java:1812  Nested if-else depth is 4 (max allowed is 3).
+    metodo: decorate
+    assinatura: public void decorate(final MethodTypeSignature methodTypeSignature)
+  src/main/java/io/github/classgraph/Classfile.java:1817  Nested if-else depth is 5 (max allowed is 3).
+    metodo: decorate
+    assinatura: public void decorate(final MethodTypeSignature methodTypeSignature)
+  src/main/java/io/github/classgraph/Classfile.java:1820  Nested if-else depth is 6 (max allowed is 3).
+    metodo: decorate
+    assinatura: public void decorate(final MethodTypeSignature methodTypeSignature)
+  src/main/java/io/github/classgraph/Classfile.java:1826  Nested if-else depth is 6 (max allowed is 3).
+    metodo: decorate
+    assinatura: public void decorate(final MethodTypeSignature methodTypeSignature)
+  src/main/java/io/github/classgraph/Classfile.java:1858  Nested if-else depth is 4 (max allowed is 3).
+    metodo: decorate
+    assinatura: public void decorate(final MethodTypeSignature methodTypeSignature)
+  src/main/java/io/github/classgraph/Classfile.java:1866  Nested if-else depth is 4 (max allowed is 3).
+    metodo: decorate
+    assinatura: public void decorate(final MethodTypeSignature methodTypeSignature)
+  src/main/java/io/github/classgraph/Classfile.java:2038  Nested if-else depth is 4 (max allowed is 3).
+    metodo: decorate
+    assinatura: public void decorate(final ClassTypeSignature classTypeSignature)
+  src/main/java/io/github/classgraph/Classfile.java:2046  Nested if-else depth is 4 (max allowed is 3).
+    metodo: decorate
+    assinatura: public void decorate(final ClassTypeSignature classTypeSignature)
+  src/main/java/io/github/classgraph/Classfile.java:2058  Nested if-else depth is 4 (max allowed is 3).
+    metodo: decorate
+    assinatura: public void decorate(final ClassTypeSignature classTypeSignature)
+  src/main/java/io/github/classgraph/Classfile.java:2060  Nested if-else depth is 5 (max allowed is 3).
+    metodo: decorate
+    assinatura: public void decorate(final ClassTypeSignature classTypeSignature)
+  src/main/java/io/github/classgraph/Classfile.java:2066  Nested if-else depth is 5 (max allowed is 3).
+    metodo: decorate
+    assinatura: public void decorate(final ClassTypeSignature classTypeSignature)
+  src/main/java/io/github/classgraph/GraphvizDotfileGenerator.java:522  Nested if-else depth is 4 (max allowed is 3).
+    metodo: labelClassNodeHTML
+    assinatura: private static void labelClassNodeHTML(final ClassInfo ci, final String shape, final String boxBgColor, final boolean showFields, final boolean showMethods, final boolean useSimpleNames, final ScanSpec scanSpec, final StringBuilder buf)
+  src/main/java/io/github/classgraph/ScanResult.java:344  Nested if-else depth is 4 (max allowed is 3).
+    metodo: ScanResult
+    assinatura: ScanResult(final ScanSpec scanSpec, final List<ClasspathElement> classpathOrder, final List<String> rawClasspathEltOrderStrs, final ClasspathFinder classpathFinder, final Map<String, ClassInfo> classNameToClassInfo, final Map<String, PackageInfo> packageNameToPackageInfo, final Map<String, ModuleInfo> moduleNameToModuleInfo, final Map<File, Long> fileToLastModified, final NestedJarHandler nestedJarHandler, final LogNode topLevelLog)
+  src/main/java/io/github/classgraph/ScanResult.java:347  Nested if-else depth is 5 (max allowed is 3).
+    metodo: ScanResult
+    assinatura: ScanResult(final ScanSpec scanSpec, final List<ClasspathElement> classpathOrder, final List<String> rawClasspathEltOrderStrs, final ClasspathFinder classpathFinder, final Map<String, ClassInfo> classNameToClassInfo, final Map<String, PackageInfo> packageNameToPackageInfo, final Map<String, ModuleInfo> moduleNameToModuleInfo, final Map<File, Long> fileToLastModified, final NestedJarHandler nestedJarHandler, final LogNode topLevelLog)
+  src/main/java/nonapi/io/github/classgraph/classloaderhandler/EquinoxClassLoaderHandler.java:104  Nested if-else depth is 4 (max allowed is 3).
+    metodo: addBundleFile
+    assinatura: static void addBundleFile(final Object bundlefile, final Set<Object> path, final ClassLoader classLoader, final ClasspathOrder classpathOrderOut, final ScanSpec scanSpec, final LogNode log)
+  src/main/java/nonapi/io/github/classgraph/classpath/ClasspathOrder.java:530  Nested if-else depth is 4 (max allowed is 3).
+    metodo: addClasspathEntry
+    assinatura: public boolean addClasspathEntry(final Object pathElement, final ClassLoader classLoader, final ScanSpec scanSpec, final LogNode log)
+
+8. CLASSFANOUTCOMPLEXITY, CLASSDATAABSTRACTIONCOUPLING E CONSTANTNAME
+------------------------------------------------------------------------
+ClassFanOutComplexity: 3 avisos
+  src/main/java/io/github/classgraph/ClassInfo.java:67  Class Fan-Out Complexity is 45 (max allowed is 40).
+  src/main/java/io/github/classgraph/Scanner.java:86  Class Fan-Out Complexity is 48 (max allowed is 40).
+  src/main/java/nonapi/io/github/classgraph/fastzipfilereader/NestedJarHandler.java:90  Class Fan-Out Complexity is 44 (max allowed is 40).
+
+ClassDataAbstractionCoupling: 3 avisos
+  src/main/java/io/github/classgraph/Scanner.java:86  Class Data Abstraction Coupling is 23 (max allowed is 20) classes [ClassfileScanWorkUnit, ClassfileScannerWorkUnitProcessor, ClasspathElement.ChildClasspathElement, ClasspathElementDir, ClasspathElementModule, ClasspathElementZip, ClasspathEntryWorkUnit, ClasspathFinder, Comparator, ConcurrentHashMap, ConcurrentLinkedQueue, ExecutionException, File, IOException, InterruptionChecker, NestedJarHandler, NewInstanceFactory, ScanResult, SimpleEntry, SingletonMap, URI, URL, WorkUnitProcessor].
+  src/main/java/nonapi/io/github/classgraph/classloaderhandler/ClassLoaderHandlerRegistry.java:41  Class Data Abstraction Coupling is 21 (max allowed is 20) classes [AntClassLoaderHandler, ClassGraphClassLoaderHandler, ClassLoaderHandlerRegistryEntry, CxfContainerClassLoaderHandler, EquinoxClassLoaderHandler, EquinoxContextFinderClassLoaderHandler, FallbackClassLoaderHandler, FelixClassLoaderHandler, JBossClassLoaderHandler, JPMSClassLoaderHandler, OSGiDefaultClassLoaderHandler, ParentLastDelegationOrderTestClassLoaderHandler, PlexusClassWorldsClassRealmClassLoaderHandler, QuarkusClassLoaderHandler, SpringBootRestartClassLoaderHandler, TomcatWebappClassLoaderBaseHandler, URLClassLoaderHandler, UnoOneJarClassLoaderHandler, WeblogicClassLoaderHandler, WebsphereLibertyClassLoaderHandler, WebsphereTraditionalClassLoaderHandler].
+  src/main/java/nonapi/io/github/classgraph/fastzipfilereader/NestedJarHandler.java:90  Class Data Abstraction Coupling is 22 (max allowed is 20) classes [ArraySlice, AtomicBoolean, BufferedOutputStream, CloseableUrlConnection, ConcurrentHashMap, EOFException, File, FileOutputStream, FileSlice, IOException, InputStream, LogicalZipFile, PhysicalZipFile, RecyclableInflater, Recycler, Runnable, SimpleEntry, SingletonMap, URI, URL, ZipException, ZipFileSlice].
+
+ConstantName: 13 avisos
+  src/main/java/io/github/classgraph/ModulePathInfo.java:111  Name 'argSwitches' must match pattern '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.
+  src/main/java/io/github/classgraph/ModulePathInfo.java:121  Name 'argPartSeparatorChars' must match pattern '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.
+  src/main/java/io/github/classgraph/ScanResult.java:177  Name 'collectedScanResults' must match pattern '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.
+  src/main/java/io/github/classgraph/ScanResult.java:180  Name 'initialized' must match pattern '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.
+  src/main/java/nonapi/io/github/classgraph/classpath/ClasspathOrder.java:74  Name 'schemeMatcher' must match pattern '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.
+  src/main/java/nonapi/io/github/classgraph/concurrency/SimpleThreadFactory.java:44  Name 'threadIdx' must match pattern '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.
+  src/main/java/nonapi/io/github/classgraph/fastzipfilereader/LogicalZipFile.java:137  Name 'toLowerCase' must match pattern '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.
+  src/main/java/nonapi/io/github/classgraph/utils/FastPathResolver.java:45  Name 'percentMatcher' must match pattern '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.
+  src/main/java/nonapi/io/github/classgraph/utils/FastPathResolver.java:56  Name 'schemeOneOrTwoSlashMatcher' must match pattern '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.
+  src/main/java/nonapi/io/github/classgraph/utils/FastPathResolver.java:64  Name 'customWarSeparator' must match pattern '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.
+  src/main/java/nonapi/io/github/classgraph/utils/LogNode.java:64  Name 'log' must match pattern '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.
+  src/main/java/nonapi/io/github/classgraph/utils/LogNode.java:96  Name 'dateTimeFormatter' must match pattern '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.
+  src/main/java/nonapi/io/github/classgraph/utils/LogNode.java:100  Name 'nanoFormatter' must match pattern '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.
+
+9. FILELENGTH
+------------------------------------------------------------------------
+FileLength: 24 avisos
+  src/main/java/io/github/classgraph/ClassGraph.java:1  File length is 1,988 lines (max allowed is 600).
+  src/main/java/io/github/classgraph/ClassInfo.java:1  File length is 3,988 lines (max allowed is 600).
+  src/main/java/io/github/classgraph/ClassInfoList.java:1  File length is 886 lines (max allowed is 600).
+  src/main/java/io/github/classgraph/Classfile.java:1  File length is 2,306 lines (max allowed is 600).
+  src/main/java/io/github/classgraph/ClasspathElement.java:1  File length is 763 lines (max allowed is 600).
+  src/main/java/io/github/classgraph/ClasspathElementDir.java:1  File length is 759 lines (max allowed is 600).
+  src/main/java/io/github/classgraph/ClasspathElementZip.java:1  File length is 892 lines (max allowed is 600).
+  src/main/java/io/github/classgraph/GraphvizDotfileGenerator.java:1  File length is 801 lines (max allowed is 600).
+  src/main/java/io/github/classgraph/MethodInfo.java:1  File length is 1,156 lines (max allowed is 600).
+  src/main/java/io/github/classgraph/ObjectTypedValueWrapper.java:1  File length is 687 lines (max allowed is 600).
+  src/main/java/io/github/classgraph/ResourceList.java:1  File length is 696 lines (max allowed is 600).
+  src/main/java/io/github/classgraph/ScanResult.java:1  File length is 1,887 lines (max allowed is 600).
+  src/main/java/io/github/classgraph/Scanner.java:1  File length is 1,391 lines (max allowed is 600).
+  src/main/java/nonapi/io/github/classgraph/classpath/ClasspathOrder.java:1  File length is 707 lines (max allowed is 600).
+  src/main/java/nonapi/io/github/classgraph/fastzipfilereader/LogicalZipFile.java:1  File length is 1,001 lines (max allowed is 600).
+  src/main/java/nonapi/io/github/classgraph/fastzipfilereader/NestedJarHandler.java:1  File length is 1,495 lines (max allowed is 600).
+  src/main/java/nonapi/io/github/classgraph/json/JSONDeserializer.java:1  File length is 818 lines (max allowed is 600).
+  src/main/java/nonapi/io/github/classgraph/json/JSONSerializer.java:1  File length is 667 lines (max allowed is 600).
+  src/main/java/nonapi/io/github/classgraph/reflection/ReflectionDriver.java:1  File length is 635 lines (max allowed is 600).
+  src/main/java/nonapi/io/github/classgraph/scanspec/AcceptReject.java:1  File length is 962 lines (max allowed is 600).
+  src/main/java/nonapi/io/github/classgraph/scanspec/ScanSpec.java:1  File length is 601 lines (max allowed is 600).
+  src/main/java/nonapi/io/github/classgraph/utils/FastPathResolver.java:1  File length is 630 lines (max allowed is 600).
+  src/main/java/nonapi/io/github/classgraph/utils/FileUtils.java:1  File length is 1,254 lines (max allowed is 600).
+  src/main/java/nonapi/io/github/classgraph/utils/JarUtils.java:1  File length is 622 lines (max allowed is 600).
+
+10. TRECHOS DE METODOS
+------------------------------------------------------------------------
+Arquivos gerados em scrum5-checkstyle/trechos/: 53
+Cada metodo referenciado por NPath, Cyclomatic, MethodLength, ParameterNumber ou NestedIfDepth foi salvo uma unica vez; metodos com mais de 40 linhas foram truncados nas primeiras 40 linhas a partir da declaracao.

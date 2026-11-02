@@ -1,0 +1,49 @@
+Arquivo: src/main/java/nonapi/io/github/classgraph/utils/FileUtils.java
+Escopo: FileUtils
+Metodo: sanitizeEntryPath
+Assinatura: public static String sanitizeEntryPath(final String path, final boolean removeInitialSlash, final boolean removeFinalSlash, final boolean collapseParentSegmentsInFirstSection)
+Declaracao: linha 189; fim: linha 319; total: 131 linhas
+Referencias no XML:
+  - linha 189 [MethodLength]: Method sanitizeEntryPath length is 130 lines (max allowed is 100).
+Trecho: primeiras 40 linhas do metodo (metodo tem 131 linhas).
+
+    public static String sanitizeEntryPath(final String path, final boolean removeInitialSlash,
+            final boolean removeFinalSlash, final boolean collapseParentSegmentsInFirstSection) {
+        if (path.isEmpty()) {
+            return "";
+        }
+
+        // A '!' is only a nested jar separator if the path before it names an existing jarfile -- it is
+        // otherwise a legal filename character, and must not be treated as a path hierarchy root (#903)
+        final int nestedJarSepIdx = JarUtils.indexOfNestedJarSeparator(path);
+
+        // Find all '/' and nested jar separator '!' character positions, which split a path into segments.
+        // This scan reads the path via charAt() rather than copying it into a char[], since the common case is
+        // that nothing needs sanitizing, and the copy would then be pure overhead.
+        boolean foundSegmentToSanitize = false;
+        final int pathLen = path.length();
+        {
+            int lastSepIdx = -1;
+            char prevC = '\0';
+            boolean inFirstSection = true;
+            for (int i = 0, ii = pathLen + 1; i < ii; i++) {
+                final char c = i == pathLen ? '\0' : path.charAt(i);
+                final boolean isSectionMarker = c == '!'
+                        && JarUtils.isNestedJarSeparatorAt(path, i, nestedJarSepIdx);
+                if (c == '/' || isSectionMarker || c == '\0') {
+                    final int segmentLength = i - (lastSepIdx + 1);
+                    if (
+                    // Found empty segment "//" or "!!"
+                    (segmentLength == 0 && prevC == c)
+                            // Found segment "."
+                            || (segmentLength == 1 && path.charAt(i - 1) == '.')
+                            // Found segment ".." that has to be collapsed
+                            || (segmentLength == 2 && path.charAt(i - 2) == '.' && path.charAt(i - 1) == '.'
+                                    && (collapseParentSegmentsInFirstSection || !inFirstSection))) {
+                        foundSegmentToSanitize = true;
+                    }
+                    if (isSectionMarker) {
+                        inFirstSection = false;
+                    }
+                    lastSepIdx = i;
+                }

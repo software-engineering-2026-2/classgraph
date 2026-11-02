@@ -1,0 +1,49 @@
+Arquivo: src/main/java/io/github/classgraph/ClasspathElementZip.java
+Escopo: ClasspathElementZip
+Metodo: newResource
+Assinatura: private Resource newResource(final FastZipEntry zipEntry, final String pathRelativeToPackageRoot)
+Declaracao: linha 359; fim: linha 514; total: 156 linhas
+Referencias no XML:
+  - linha 359 [MethodLength]: Method newResource length is 156 lines (max allowed is 100).
+Trecho: primeiras 40 linhas do metodo (metodo tem 156 linhas).
+
+    private Resource newResource(final FastZipEntry zipEntry, final String pathRelativeToPackageRoot) {
+        return new Resource(this, zipEntry.uncompressedSize) {
+            /** True if the resource is open. */
+            private final AtomicBoolean isOpen = new AtomicBoolean();
+
+            /**
+             * Path with package root prefix and/or any Spring Boot prefix ("BOOT-INF/classes/" or
+             * "WEB-INF/classes/") removed.
+             */
+            @Override
+            public String getPath() {
+                return pathRelativeToPackageRoot;
+            }
+
+            @Override
+            public String getPathRelativeToClasspathElement() {
+                if (zipEntry.entryName.startsWith(packageRootPrefix)) {
+                    return zipEntry.entryName.substring(packageRootPrefix.length());
+                } else {
+                    return zipEntry.entryName;
+                }
+            }
+
+            @Override
+            public long getLastModified() {
+                return zipEntry.getLastModifiedTimeMillis();
+            }
+
+            @Override
+            public Set<PosixFilePermission> getPosixFilePermissions() {
+                final int fileAttributes = zipEntry.fileAttributes;
+                Set<PosixFilePermission> perms;
+                if (fileAttributes == 0) {
+                    perms = null;
+                } else {
+                    perms = new HashSet<>();
+                    if ((fileAttributes & 0400) > 0) {
+                        perms.add(PosixFilePermission.OWNER_READ);
+                    }
+                    if ((fileAttributes & 0200) > 0) {

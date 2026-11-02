@@ -1,0 +1,49 @@
+Arquivo: src/main/java/io/github/classgraph/Scanner.java
+Escopo: Scanner
+Metodo: normalizeClasspathEntry
+Assinatura: private static Object normalizeClasspathEntry(final Object classpathEntryObj) throws IOException
+Declaracao: linha 420; fim: linha 546; total: 127 linhas
+Referencias no XML:
+  - linha 420 [MethodLength]: Method normalizeClasspathEntry length is 127 lines (max allowed is 100).
+Trecho: primeiras 40 linhas do metodo (metodo tem 127 linhas).
+
+    private static Object normalizeClasspathEntry(final Object classpathEntryObj) throws IOException {
+        if (classpathEntryObj == null) {
+            // Should not happen
+            throw new IOException("Got null classpath entry object");
+        }
+        Object classpathEntryObjNormalized = classpathEntryObj;
+
+        // Convert URL/URI (or anything other than URL/URI, or Path) into a String.
+        // Paths.get fails with "IllegalArgumentException: URI is not hierarchical"
+        // for paths like "jar:file:myjar.jar!/" (#625) -- need to strip the "!/" off the end.
+        // Also strip any "jar:file:" or "file:" off the beginning.
+        // This normalizes "file:x.jar" and "x.jar" to the same string, for example.
+        if (!(classpathEntryObjNormalized instanceof Path)) {
+            classpathEntryObjNormalized = FastPathResolver.resolveFilePath(FileUtils.currDirPath(),
+                    classpathEntryObjNormalized.toString());
+        }
+
+        // If classpath entry object is a URL-formatted string, convert to (or back to) a URL instance.
+        if (classpathEntryObjNormalized instanceof String) {
+            String classpathEntStr = (String) classpathEntryObjNormalized;
+            final boolean isURL = JarUtils.hasURLScheme(classpathEntStr);
+            // A '!' is only a nested jar separator if the path before it names an existing jarfile -- it is
+            // otherwise a legal filename character, and must not be treated as a separator (#903)
+            final boolean isMultiSection = JarUtils.indexOfNestedJarSeparator(classpathEntStr) >= 0;
+            if (isURL || isMultiSection) {
+                if (isMultiSection) {
+                    // A "jar:" URL needs every separator spelled "!/". ClassGraph accepts a bare '!' as well, so
+                    // put back any '/' that is missing before the string is turned into a URL -- but only after
+                    // a '!' that really is a separator, since '!' is also a legal character in a file or entry
+                    // name
+                    // #903
+                    classpathEntStr = JarUtils.toJarUrlSeparators(classpathEntStr);
+                }
+                // Encode spaces and hash symbols in classpath entry as they potentially can be invalid when
+                // converted to a URL/URI
+                classpathEntStr = classpathEntStr.replace(" ", "%20").replace("#", "%23");
+                // Convert back to URL (or URI) if this has a URL scheme or if this is a multi-section
+                // path (which needs the "jar:file:" scheme)
+                if (!isURL) {
+                    // Add "file:" scheme if there is no scheme

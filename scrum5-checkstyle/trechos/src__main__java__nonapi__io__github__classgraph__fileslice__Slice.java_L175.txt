@@ -1,0 +1,49 @@
+Arquivo: src/main/java/nonapi/io/github/classgraph/fileslice/Slice.java
+Escopo: Slice
+Metodo: open
+Assinatura: public InputStream open(final Resource resourceToClose) throws IOException
+Declaracao: linha 175; fim: linha 282; total: 108 linhas
+Referencias no XML:
+  - linha 175 [MethodLength]: Method open length is 108 lines (max allowed is 100).
+Trecho: primeiras 40 linhas do metodo (metodo tem 108 linhas).
+
+    public InputStream open(final Resource resourceToClose) throws IOException {
+        final InputStream rawInputStream = new InputStream() {
+            /**
+             * The reader that the bytes are read through, or null once this stream has been closed. A reader of a
+             * memory-mapped file holds a duplicate of the mapped buffer, so this reference is dropped as the
+             * stream closes rather than being kept for as long as anything still refers to the stream -- below
+             * JDK 22 the file is unmapped by freeing its address range, so a duplicate that outlived the
+             * unmapping would be a view of memory that is no longer there.
+             */
+            // #939
+            private volatile RandomAccessReader randomAccessReader = randomAccessReader();
+            private long currOff;
+            private long markOff;
+            private final byte[] byteBuf = new byte[1];
+            private final AtomicBoolean closed = new AtomicBoolean();
+
+            @Override
+            public int read() throws IOException {
+                if (closed.get()) {
+                    throw new IOException("Already closed");
+                }
+                // Return the byte value, not the number of bytes read (read() returns 1 when a byte
+                // was read)
+                return read(byteBuf, 0, 1) < 1 ? -1 : byteBuf[0] & 0xff;
+            }
+
+            // InputStream's default implementation of this method is very slow -- it calls read()
+            // for every byte. This method reads the maximum number of bytes possible in one call.
+            @Override
+            public int read(final byte[] buf, final int off, final int len) throws IOException {
+                // Read the field into a local, so that a close running concurrently cannot null it between the
+                // check and the use
+                final RandomAccessReader reader = randomAccessReader;
+                if (closed.get() || reader == null) {
+                    throw new IOException("Already closed");
+                } else if (len == 0) {
+                    return 0;
+                }
+                final int numBytesToRead = Math.min(len, available());
+                if (numBytesToRead < 1) {

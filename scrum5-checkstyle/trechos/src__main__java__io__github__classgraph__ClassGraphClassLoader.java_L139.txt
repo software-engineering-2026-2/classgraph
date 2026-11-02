@@ -1,0 +1,50 @@
+Arquivo: src/main/java/io/github/classgraph/ClassGraphClassLoader.java
+Escopo: ClassGraphClassLoader
+Metodo: findClass
+Assinatura: protected Class<?> findClass(final String className) throws ClassNotFoundException, LinkageError, SecurityException
+Declaracao: linha 139; fim: linha 308; total: 170 linhas
+Referencias no XML:
+  - linha 139 [MethodLength]: Method findClass length is 168 lines (max allowed is 100).
+  - linha 295 [NestedIfDepth]: Nested if-else depth is 4 (max allowed is 3).
+Trecho: primeiras 40 linhas do metodo (metodo tem 170 linhas).
+
+    @Override
+    protected Class<?> findClass(final String className)
+            throws ClassNotFoundException, LinkageError, SecurityException {
+        // First delegate to outer nested ClassGraphClassLoader, if any (#485)
+        final ClassGraphClassLoader delegateClassGraphClassLoader = scanResult.classpathFinder
+                .getDelegateClassGraphClassLoader();
+        LinkageError linkageError = null;
+        if (delegateClassGraphClassLoader != null) {
+            try {
+                return Class.forName(className, initializeLoadedClasses, delegateClassGraphClassLoader);
+            } catch (final ClassNotFoundException e) {
+                // Ignore
+            } catch (final LinkageError e) {
+                linkageError = e;
+            }
+        }
+
+        // If overrideClassLoaders is set, only use the override loaders
+        if (overrideClassLoaders != null) {
+            for (final ClassLoader overrideClassLoader : overrideClassLoaders) {
+                try {
+                    return Class.forName(className, initializeLoadedClasses, overrideClassLoader);
+                } catch (final ClassNotFoundException e) {
+                    // Ignore
+                } catch (final LinkageError e) {
+                    if (linkageError == null) {
+                        linkageError = e;
+                    }
+                }
+            }
+        }
+
+        // Try environment classloader(s) first, since this is the usual default
+        if (overrideClassLoaders == null && environmentClassLoaderDelegationOrder != null
+                && !environmentClassLoaderDelegationOrder.isEmpty()) {
+            for (final ClassLoader envClassLoader : environmentClassLoaderDelegationOrder) {
+                try {
+                    return Class.forName(className, initializeLoadedClasses, envClassLoader);
+                } catch (final ClassNotFoundException e) {
+                    // Ignore

@@ -1,0 +1,51 @@
+Arquivo: src/main/java/nonapi/io/github/classgraph/fastzipfilereader/LogicalZipFile.java
+Escopo: LogicalZipFile
+Metodo: readCentralDirectory
+Assinatura: private void readCentralDirectory(final NestedJarHandler nestedJarHandler, final LogNode log) throws IOException, InterruptedException
+Declaracao: linha 449; fim: linha 990; total: 542 linhas
+Referencias no XML:
+  - linha 449 [NPathComplexity]: NPath Complexity is 101,782,379,098,385,496,192 (max allowed is 200).
+  - linha 449 [CyclomaticComplexity]: Cyclomatic Complexity is 113 (max allowed is 15).
+  - linha 449 [MethodLength]: Method readCentralDirectory length is 540 lines (max allowed is 100).
+Trecho: primeiras 40 linhas do metodo (metodo tem 542 linhas).
+
+    @SuppressWarnings("resource")
+    private void readCentralDirectory(final NestedJarHandler nestedJarHandler, final LogNode log)
+            throws IOException, InterruptedException {
+        if (slice.sliceLength < 22) {
+            throw new IOException("Zipfile too short to have a central directory");
+        }
+
+        final RandomAccessReader reader = slice.randomAccessReader();
+
+        // The zipfile comment is arbitrary bytes, and the entry data before it is arbitrary bytes too, so a
+        // position that merely holds the EOCD signature is not necessarily the EOCD record. The real record is the
+        // one whose 22-byte header plus its declared comment length reaches exactly the end of the slice, so
+        // require that, and only fall back to the last signature in the slice if no record satisfies it
+        long fallbackEocdPos = -1L;
+
+        // Scan for End Of Central Directory (EOCD) signature. Final comment can be up to 64kB in length,
+        // so need to scan back that far to determine if this is a valid zipfile. However for speed,
+        // initially just try reading back a maximum of 32 characters.
+        long eocdPos = -1;
+        for (long i = slice.sliceLength - 22, iMin = slice.sliceLength - 22 - 32; i >= iMin && i >= 0L; --i) {
+            if (reader.readUnsignedInt(i) == 0x06054b50L) {
+                if (i + 22 + reader.readUnsignedShort(i + 20) == slice.sliceLength) {
+                    eocdPos = i;
+                    break;
+                }
+                if (fallbackEocdPos < 0L) {
+                    fallbackEocdPos = i;
+                }
+            }
+        }
+        if (eocdPos < 0 && slice.sliceLength > 22 + 32) {
+            // If EOCD signature was not found, read the last 64kB of file to RAM in a single chunk
+            // so that we can scan back through it at higher speed to locate the EOCD signature.
+            // (The comment can be up to 65535 bytes long, and the EOCD record itself is 22 bytes
+            // long, so the record can start as far back as 65557 bytes from the end of the zipfile.)
+            final int bytesToRead = (int) Math.min(slice.sliceLength, 22 + 65535);
+            final byte[] eocdBytes = new byte[bytesToRead];
+            final long readStartOff = slice.sliceLength - bytesToRead;
+            if (reader.read(readStartOff, eocdBytes, 0, bytesToRead) < bytesToRead) {
+                // Should not happen

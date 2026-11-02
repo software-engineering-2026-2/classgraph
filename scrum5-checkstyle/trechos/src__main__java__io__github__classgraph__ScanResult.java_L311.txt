@@ -1,0 +1,51 @@
+Arquivo: src/main/java/io/github/classgraph/ScanResult.java
+Escopo: ScanResult
+Metodo: ScanResult
+Assinatura: ScanResult(final ScanSpec scanSpec, final List<ClasspathElement> classpathOrder, final List<String> rawClasspathEltOrderStrs, final ClasspathFinder classpathFinder, final Map<String, ClassInfo> classNameToClassInfo, final Map<String, PackageInfo> packageNameToPackageInfo, final Map<String, ModuleInfo> moduleNameToModuleInfo, final Map<File, Long> fileToLastModified, final NestedJarHandler nestedJarHandler, final LogNode topLevelLog)
+Declaracao: linha 311; fim: linha 374; total: 64 linhas
+Referencias no XML:
+  - linha 311 [ParameterNumber]: More than 8 parameters (found 10).
+  - linha 344 [NestedIfDepth]: Nested if-else depth is 4 (max allowed is 3).
+  - linha 347 [NestedIfDepth]: Nested if-else depth is 5 (max allowed is 3).
+Trecho: primeiras 40 linhas do metodo (metodo tem 64 linhas).
+
+    ScanResult(final ScanSpec scanSpec, final List<ClasspathElement> classpathOrder,
+            final List<String> rawClasspathEltOrderStrs, final ClasspathFinder classpathFinder,
+            final Map<String, ClassInfo> classNameToClassInfo,
+            final Map<String, PackageInfo> packageNameToPackageInfo,
+            final Map<String, ModuleInfo> moduleNameToModuleInfo, final Map<File, Long> fileToLastModified,
+            final NestedJarHandler nestedJarHandler, final LogNode topLevelLog) {
+        this.scanSpec = scanSpec;
+        this.rawClasspathEltOrderStrs = rawClasspathEltOrderStrs;
+        this.classpathOrder = classpathOrder;
+        this.classpathFinder = classpathFinder;
+        this.fileToLastModified = fileToLastModified;
+        this.classNameToClassInfo = classNameToClassInfo;
+        this.packageNameToPackageInfo = packageNameToPackageInfo;
+        this.moduleNameToModuleInfo = moduleNameToModuleInfo;
+        this.nestedJarHandler = nestedJarHandler;
+        this.reflectionUtils = nestedJarHandler.reflectionUtils;
+        this.topLevelLog = topLevelLog;
+
+        if (classNameToClassInfo != null) {
+            indexResourcesAndClassInfo(topLevelLog);
+        }
+
+        if (classNameToClassInfo != null) {
+            // Handle @Repeatable annotations
+            final Set<String> allRepeatableAnnotationNames = new HashSet<>();
+            for (final ClassInfo classInfo : classNameToClassInfo.values()) {
+                if (classInfo.isAnnotation() && classInfo.annotationInfo != null) {
+                    final AnnotationInfo repeatableMetaAnnotation = classInfo.annotationInfo
+                            .get("java.lang.annotation.Repeatable");
+                    if (repeatableMetaAnnotation != null) {
+                        final AnnotationParameterValueList vals = repeatableMetaAnnotation.getParameterValues();
+                        if (!vals.isEmpty()) {
+                            final Object val = vals.getValue("value");
+                            if (val instanceof AnnotationClassRef) {
+                                final AnnotationClassRef classRef = (AnnotationClassRef) val;
+                                final String repeatableAnnotationName = classRef.getName();
+                                if (repeatableAnnotationName != null) {
+                                    allRepeatableAnnotationNames.add(repeatableAnnotationName);
+                                }
+                            }

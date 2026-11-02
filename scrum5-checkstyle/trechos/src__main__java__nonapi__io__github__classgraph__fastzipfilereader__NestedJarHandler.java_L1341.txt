@@ -1,0 +1,49 @@
+Arquivo: src/main/java/nonapi/io/github/classgraph/fastzipfilereader/NestedJarHandler.java
+Escopo: NestedJarHandler
+Metodo: close
+Assinatura: public void close(final LogNode log)
+Declaracao: linha 1341; fim: linha 1469; total: 129 linhas
+Referencias no XML:
+  - linha 1341 [MethodLength]: Method close length is 129 lines (max allowed is 100).
+Trecho: primeiras 40 linhas do metodo (metodo tem 129 linhas).
+
+    public void close(final LogNode log) {
+        if (!closed.getAndSet(true)) {
+            boolean interrupted = false;
+            if (moduleRefToModuleReaderProxyRecyclerMap != null) {
+                boolean completedWithoutInterruption = false;
+                while (!completedWithoutInterruption) {
+                    try {
+                        for (final Recycler<ModuleReaderProxy, IOException> recycler : //
+                        moduleRefToModuleReaderProxyRecyclerMap.values()) {
+                            recycler.forceClose();
+                        }
+                        completedWithoutInterruption = true;
+                    } catch (final InterruptedException e) {
+                        // Try again if interrupted
+                        interrupted = true;
+                    }
+                }
+                moduleRefToModuleReaderProxyRecyclerMap.clear();
+                moduleRefToModuleReaderProxyRecyclerMap = null;
+            }
+            if (zipFileSliceToLogicalZipFileMap != null) {
+                zipFileSliceToLogicalZipFileMap.clear();
+                zipFileSliceToLogicalZipFileMap = null;
+            }
+            if (nestedPathToLogicalZipFileAndPackageRootMap != null) {
+                nestedPathToLogicalZipFileAndPackageRootMap.clear();
+                nestedPathToLogicalZipFileAndPackageRootMap = null;
+            }
+            if (canonicalFileToPhysicalZipFileMap != null) {
+                canonicalFileToPhysicalZipFileMap.clear();
+                canonicalFileToPhysicalZipFileMap = null;
+            }
+            if (fastZipEntryToZipFileSliceMap != null) {
+                fastZipEntryToZipFileSliceMap.clear();
+                fastZipEntryToZipFileSliceMap = null;
+            }
+            if (openSlices != null) {
+                while (!openSlices.isEmpty()) {
+                    for (final Slice slice : new ArrayList<>(openSlices)) {
+                        try {

@@ -1,0 +1,50 @@
+Arquivo: src/main/java/io/github/classgraph/Classfile.java
+Escopo: Classfile
+Metodo: Classfile
+Assinatura: Classfile(final ClasspathElement classpathElement, final List<ClasspathElement> classpathOrder, final Set<String> acceptedClassNamesFound, final Set<String> classNamesScheduledForExtendedScanning, final String relativePath, final Resource classfileResource, final boolean isExternalClass, final ConcurrentHashMap<String, String> stringInternMap, final WorkQueue<ClassfileScanWorkUnit> workQueue, final ScanSpec scanSpec, final LogNode log) throws IOException, ClassfileFormatException, SkipClassException
+Declaracao: linha 2200; fim: linha 2305; total: 106 linhas
+Referencias no XML:
+  - linha 2200 [MethodLength]: Method Classfile length is 101 lines (max allowed is 100).
+  - linha 2200 [ParameterNumber]: More than 8 parameters (found 11).
+Trecho: primeiras 40 linhas do metodo (metodo tem 106 linhas).
+
+    Classfile(final ClasspathElement classpathElement, final List<ClasspathElement> classpathOrder,
+            final Set<String> acceptedClassNamesFound, final Set<String> classNamesScheduledForExtendedScanning,
+            final String relativePath, final Resource classfileResource, final boolean isExternalClass,
+            final ConcurrentHashMap<String, String> stringInternMap,
+            final WorkQueue<ClassfileScanWorkUnit> workQueue, final ScanSpec scanSpec, final LogNode log)
+            throws IOException, ClassfileFormatException, SkipClassException {
+        this.classpathElement = classpathElement;
+        this.classpathOrder = classpathOrder;
+        this.relativePath = relativePath;
+        this.acceptedClassNamesFound = acceptedClassNamesFound;
+        this.classNamesScheduledForExtendedScanning = classNamesScheduledForExtendedScanning;
+        this.classfileResource = classfileResource;
+        this.isExternalClass = isExternalClass;
+        this.stringInternMap = stringInternMap;
+        this.scanSpec = scanSpec;
+
+        // Open a BufferedSequentialReader for the classfile
+        try (ClassfileReader classfileReader = classfileResource.openClassfile()) {
+            reader = classfileReader;
+
+            // Check magic number
+            if (reader.readInt() != 0xCAFEBABE) {
+                throw new ClassfileFormatException("Classfile does not have correct magic number");
+            }
+
+            // Read classfile minor and major version
+            minorVersion = reader.readUnsignedShort();
+            majorVersion = reader.readUnsignedShort();
+
+            // Read the constant pool
+            readConstantPoolEntries(log);
+
+            // Read basic class info
+            readBasicClassInfo();
+
+            // Read interfaces
+            readInterfaces();
+
+            // Read fields
+            readFields();

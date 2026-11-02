@@ -1,0 +1,49 @@
+Arquivo: src/main/java/nonapi/io/github/classgraph/classloaderhandler/FallbackClassLoaderHandler.java
+Escopo: FallbackClassLoaderHandler
+Metodo: findClasspathOrder
+Assinatura: public void findClasspathOrder(final ClassLoader classLoader, final ClasspathOrder classpathOrder, final ScanSpec scanSpec, final LogNode log)
+Declaracao: linha 63; fim: linha 182; total: 120 linhas
+Referencias no XML:
+  - linha 63 [MethodLength]: Method findClasspathOrder length is 118 lines (max allowed is 100).
+Trecho: primeiras 40 linhas do metodo (metodo tem 120 linhas).
+
+    @Override
+    public void findClasspathOrder(final ClassLoader classLoader, final ClasspathOrder classpathOrder,
+            final ScanSpec scanSpec, final LogNode log) {
+        boolean valid = false;
+        valid |= classpathOrder.addClasspathEntryObject(
+                classpathOrder.reflectionUtils.invokeMethod(false, classLoader, "getClassPath"), classLoader,
+                scanSpec, log);
+        valid |= classpathOrder.addClasspathEntryObject(
+                classpathOrder.reflectionUtils.invokeMethod(false, classLoader, "getClasspath"), classLoader,
+                scanSpec, log);
+        valid |= classpathOrder.addClasspathEntryObject(
+                classpathOrder.reflectionUtils.invokeMethod(false, classLoader, "classpath"), classLoader, scanSpec,
+                log);
+        valid |= classpathOrder.addClasspathEntryObject(
+                classpathOrder.reflectionUtils.invokeMethod(false, classLoader, "classPath"), classLoader, scanSpec,
+                log);
+        valid |= classpathOrder.addClasspathEntryObject(
+                classpathOrder.reflectionUtils.invokeMethod(false, classLoader, "cp"), classLoader, scanSpec, log);
+        valid |= classpathOrder.addClasspathEntryObject(
+                classpathOrder.reflectionUtils.getFieldVal(false, classLoader, "classpath"), classLoader, scanSpec,
+                log);
+        valid |= classpathOrder.addClasspathEntryObject(
+                classpathOrder.reflectionUtils.getFieldVal(false, classLoader, "classPath"), classLoader, scanSpec,
+                log);
+        valid |= classpathOrder.addClasspathEntryObject(
+                classpathOrder.reflectionUtils.getFieldVal(false, classLoader, "cp"), classLoader, scanSpec, log);
+        valid |= classpathOrder.addClasspathEntryObject(
+                classpathOrder.reflectionUtils.invokeMethod(false, classLoader, "getPath"), classLoader, scanSpec,
+                log);
+        valid |= classpathOrder.addClasspathEntryObject(
+                classpathOrder.reflectionUtils.invokeMethod(false, classLoader, "getPaths"), classLoader, scanSpec,
+                log);
+        valid |= classpathOrder.addClasspathEntryObject(
+                classpathOrder.reflectionUtils.invokeMethod(false, classLoader, "path"), classLoader, scanSpec,
+                log);
+        valid |= classpathOrder.addClasspathEntryObject(
+                classpathOrder.reflectionUtils.invokeMethod(false, classLoader, "paths"), classLoader, scanSpec,
+                log);
+        valid |= classpathOrder.addClasspathEntryObject(
+                classpathOrder.reflectionUtils.getFieldVal(false, classLoader, "paths"), classLoader, scanSpec,

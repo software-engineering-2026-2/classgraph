@@ -1,0 +1,49 @@
+Arquivo: src/main/java/nonapi/io/github/classgraph/json/ClassFields.java
+Escopo: ClassFields
+Metodo: ClassFields
+Assinatura: public ClassFields(final Class<?> cls, final boolean resolveTypes, final boolean onlySerializePublicFields, final ClassFieldCache classFieldCache, final ReflectionUtils reflectionUtils)
+Declaracao: linha 112; fim: linha 226; total: 115 linhas
+Referencias no XML:
+  - linha 112 [MethodLength]: Method ClassFields length is 114 lines (max allowed is 100).
+Trecho: primeiras 40 linhas do metodo (metodo tem 115 linhas).
+
+    public ClassFields(final Class<?> cls, final boolean resolveTypes, final boolean onlySerializePublicFields,
+            final ClassFieldCache classFieldCache, final ReflectionUtils reflectionUtils) {
+
+        // Find declared accessible fields in all superclasses, and resolve generic types
+        final Set<String> visibleFieldNames = new HashSet<>();
+        final List<List<FieldTypeInfo>> fieldSuperclassReversedOrder = new ArrayList<>();
+        TypeResolutions currTypeResolutions = null;
+        for (Type currType = cls; currType != Object.class && currType != null;) {
+            Class<?> currRawType;
+            ParameterizedType currParameterizedType;
+            if (currType instanceof ParameterizedType) {
+                currParameterizedType = (ParameterizedType) currType;
+                currRawType = (Class<?>) currParameterizedType.getRawType();
+            } else if (currType instanceof Class<?>) {
+                currRawType = (Class<?>) currType;
+            } else {
+                // Class definitions should not be of type WildcardType or GenericArrayType 
+                throw new IllegalArgumentException("Illegal class type: " + currType);
+            }
+
+            // getDeclaredFields() does not guarantee any given order, so need to sort fields. (#383)
+            final Field[] fields = currRawType.getDeclaredFields();
+            Arrays.sort(fields, cls.getName().equals(SERIALIZATION_FORMAT_CLASS_NAME)
+                    // Special sort order for SerializationFormat class: put "format" field first
+                    ? SERIALIZATION_FORMAT_FIELD_NAME_ORDER_COMPARATOR
+                    // Otherwise just sort by name so that order is deterministic
+                    : FIELD_NAME_ORDER_COMPARATOR);
+
+            // Find any @Id-annotated field, and get Field type info
+            final List<FieldTypeInfo> fieldOrderWithinClass = new ArrayList<>();
+            for (final Field field : fields) {
+                // Mask superclass fields if subclass has a field of the same name
+                if (visibleFieldNames.add(field.getName())) {
+                    // Check for @Id annotation
+                    final boolean isIdField = field.isAnnotationPresent(Id.class);
+                    if (isIdField) {
+                        if (idField != null) {
+                            throw new IllegalArgumentException(
+                                    "More than one @Id annotation: " + idField.getDeclaringClass().getName() + "."
+                                            + idField.getName() + " ; " + currRawType.getName() + "."

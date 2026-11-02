@@ -1,0 +1,52 @@
+Arquivo: src/main/java/nonapi/io/github/classgraph/classpath/ClasspathOrder.java
+Escopo: ClasspathOrder
+Metodo: addClasspathEntry
+Assinatura: public boolean addClasspathEntry(final Object pathElement, final ClassLoader classLoader, final ScanSpec scanSpec, final LogNode log)
+Declaracao: linha 377; fim: linha 606; total: 230 linhas
+Referencias no XML:
+  - linha 377 [NPathComplexity]: NPath Complexity is 817,240,320 (max allowed is 200).
+  - linha 377 [CyclomaticComplexity]: Cyclomatic Complexity is 72 (max allowed is 15).
+  - linha 377 [MethodLength]: Method addClasspathEntry length is 229 lines (max allowed is 100).
+  - linha 530 [NestedIfDepth]: Nested if-else depth is 4 (max allowed is 3).
+Trecho: primeiras 40 linhas do metodo (metodo tem 230 linhas).
+
+    public boolean addClasspathEntry(final Object pathElement, final ClassLoader classLoader,
+            final ScanSpec scanSpec, final LogNode log) {
+        if (pathElement == null) {
+            return false;
+        }
+        String pathElementStr;
+        if (pathElement instanceof Path) {
+            try {
+                // Path objects have to be converted to URIs before calling .toString(), otherwise scheme is dropped 
+                pathElementStr = ((Path) pathElement).toUri().toString();
+                // Windows paths ("C:\x\y") are encoded as "file:///C:/x/y" by Path.toUri().toString(),
+                // but then Paths.get() can't handle paths of the form "///C:/x/y"
+                if (pathElementStr.startsWith("file:///")) {
+                    pathElementStr = ((Path) pathElement).toFile().toString();
+                }
+            } catch (IOError | SecurityException e) {
+                pathElementStr = pathElement.toString();
+            }
+        } else {
+            pathElementStr = pathElement.toString();
+        }
+        if (pathElementStr.isEmpty()) {
+            // Check for an empty path element before resolving it, not after: resolving an empty path against the
+            // current directory yields the current directory, which would silently turn an empty classpath entry
+            // into a scan of the whole directory tree below the current directory
+            return false;
+        }
+        pathElementStr = FastPathResolver.resolveFilePath(FileUtils.currDirPath(), pathElementStr);
+        URL pathElementURL = null;
+        boolean hasWildcardSuffix = false;
+        // Fallback -- call toString() on the path element, then try converting to a URL
+        if (pathElementStr.endsWith("/*") || pathElementStr.endsWith("\\*")) {
+            hasWildcardSuffix = true;
+            pathElementStr = pathElementStr.substring(0, pathElementStr.length() - 2);
+            // Leave pathElementURL null, so that wildcards can be handled below
+        } else if (pathElementStr.equals("*")) {
+            hasWildcardSuffix = true;
+            pathElementStr = "";
+            // Leave pathElementURL null, so that wildcards can be handled below
+        } else {

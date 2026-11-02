@@ -1,0 +1,50 @@
+Arquivo: src/main/java/nonapi/io/github/classgraph/classpath/ClasspathFinder.java
+Escopo: ClasspathFinder
+Metodo: ClasspathFinder
+Assinatura: public ClasspathFinder(final ScanSpec scanSpec, final CallStackInfo callStackInfo, final ReflectionUtils reflectionUtils, final LogNode log)
+Declaracao: linha 142; fim: linha 360; total: 219 linhas
+Referencias no XML:
+  - linha 142 [NPathComplexity]: NPath Complexity is 2,634,159,528 (max allowed is 200).
+  - linha 142 [MethodLength]: Method ClasspathFinder length is 218 lines (max allowed is 100).
+Trecho: primeiras 40 linhas do metodo (metodo tem 219 linhas).
+
+    public ClasspathFinder(final ScanSpec scanSpec, final CallStackInfo callStackInfo,
+            final ReflectionUtils reflectionUtils, final LogNode log) {
+        final LogNode classpathFinderLog = log == null ? null : log.log("Finding classpath and modules");
+
+        // If classloaders are overridden, check if the override classloader(s) is/are JPMS classloaders.
+        // If so, need to enable non-system module scanning.
+        boolean scanNonSystemModules;
+        if (scanSpec.overrideClasspath != null) {
+            // Don't scan non-system modules if classpath is overridden
+            scanNonSystemModules = false;
+        } else if (scanSpec.overrideClassLoaders != null) {
+            // If classloaders are overridden, scan only what the named classloaders can load -- so non-system
+            // modules are scanned only if the JPMS AppClassLoader is one of the override classloaders
+            scanNonSystemModules = false;
+            for (final ClassLoader classLoader : scanSpec.overrideClassLoaders) {
+                final String classLoaderClassName = classLoader.getClass().getName();
+                // It's not possible to instantiate AppClassLoader or PlatformClassLoader, so if these are
+                // passed in as override classloaders, they must have been obtained using
+                // Thread.currentThread().getContextClassLoader() [.getParent()] or similar.
+                // Neither of them exposes the locations it loads classes from, so neither of them can be
+                // scanned as a classloader -- instead scan using the mechanism that can reach the classes
+                // that classloader loads (#639, #795)
+                if (classLoaderClassName.equals("jdk.internal.loader.ClassLoaders$AppClassLoader")) {
+                    // The AppClassLoader loads the classes on the java.class.path classpath, and the
+                    // application's own (non-system) modules. Its own classpath entries are added by its
+                    // ClassLoaderHandler, so only the non-system modules have to be enabled here.
+                    if (classpathFinderLog != null) {
+                        classpathFinderLog.log("overrideClassLoaders() was called with an instance of "
+                                + classLoaderClassName + ", which does not expose the locations it loads from, "
+                                + "so the `java.class.path` classpath and the non-system modules will be "
+                                + "scanned instead, since these are what it loads from");
+                    }
+                    scanNonSystemModules = true;
+                } else if (classLoaderClassName
+                        .equals("jdk.internal.loader.ClassLoaders$PlatformClassLoader")) {
+                    // The PlatformClassLoader loads only system modules
+                    if (!scanSpec.enableSystemJarsAndModules) {
+                        if (classpathFinderLog != null) {
+                            classpathFinderLog.log("overrideClassLoaders() was called with an instance of "
+                                    + classLoaderClassName + ", which does not expose the locations it loads "

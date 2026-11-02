@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>io.github.classgraph.scrum5</groupId>
+  <artifactId>checkstyle-runner</artifactId>
+  <version>1.0.0</version>
+  <packaging>pom</packaging>
+  <name>ClassGraph SCRUM 5 Checkstyle runner</name>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+  </properties>
+
+  <build>
+    <sourceDirectory>${project.basedir}/../src/main/java</sourceDirectory>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-checkstyle-plugin</artifactId>
+        <version>3.6.0</version>
+        <dependencies>
+          <dependency>
+            <groupId>com.puppycrawl.tools</groupId>
+            <artifactId>checkstyle</artifactId>
+            <version>14.3.0</version>
+          </dependency>
+        </dependencies>
+        <configuration>
+          <configLocation>${project.basedir}/config/checkstyle.xml</configLocation>
+          <propertyExpansion>suppressions.file=${project.basedir}/config/suppressions.xml</propertyExpansion>
+          <sourceDirectories>
+            <sourceDirectory>${project.basedir}/../src/main/java</sourceDirectory>
+          </sourceDirectories>
+          <includeTestSourceDirectory>false</includeTestSourceDirectory>
+          <includes>**/*.java</includes>
+          <inputEncoding>UTF-8</inputEncoding>
+          <outputEncoding>UTF-8</outputEncoding>
+          <locale>en</locale>
+          <consoleOutput>false</consoleOutput>
+          <failsOnError>false</failsOnError>
+          <failOnViolation>false</failOnViolation>
+          <violationSeverity>warning</violationSeverity>
+          <outputDirectory>${project.basedir}/reports/checkstyle</outputDirectory>
+          <outputFile>${project.basedir}/reports/checkstyle/checkstyle-result.xml</outputFile>
+          <outputFileFormat>xml</outputFileFormat>
+          <cacheFile>${project.basedir}/target/checkstyle-cachefile</cacheFile>
+          <linkXRef>false</linkXRef>
+          <omitIgnoredModules>false</omitIgnoredModules>
+          <enableRulesSummary>true</enableRulesSummary>
+          <enableSeveritySummary>true</enableSeveritySummary>
+          <enableFilesSummary>true</enableFilesSummary>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

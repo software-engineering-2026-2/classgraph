@@ -1,0 +1,49 @@
+Arquivo: src/main/java/nonapi/io/github/classgraph/json/JSONParser.java
+Escopo: JSONParser
+Metodo: parseString
+Assinatura: private CharSequence parseString() throws ParseException
+Declaracao: linha 98; fim: linha 202; total: 105 linhas
+Referencias no XML:
+  - linha 98 [MethodLength]: Method parseString length is 105 lines (max allowed is 100).
+Trecho: primeiras 40 linhas do metodo (metodo tem 105 linhas).
+
+    private CharSequence parseString() throws ParseException {
+        skipWhitespace();
+        if (peek() != '"') {
+            return null;
+        }
+        next();
+        final int startIdx = getPosition();
+
+        // Fast path
+        boolean hasEscape = false;
+        boolean foundClosingQuote = false;
+        while (hasMore()) {
+            final char c = getc();
+            if (c == '\\') {
+                final char escaped = getc();
+                switch (escaped) {
+                case 'b':
+                case 'f':
+                case 'n':
+                case 'r':
+                case 't':
+                case '\'':
+                case '"':
+                case '/':
+                case '\\':
+                    hasEscape = true;
+                    break;
+                case 'u':
+                    hasEscape = true;
+                    advance(4);
+                    break;
+                default:
+                    throw new ParseException(this, "Invalid escape sequence: \\" + escaped);
+                }
+            } else if (c == '"') {
+                foundClosingQuote = true;
+                break;
+            }
+        }
+        if (!foundClosingQuote) {

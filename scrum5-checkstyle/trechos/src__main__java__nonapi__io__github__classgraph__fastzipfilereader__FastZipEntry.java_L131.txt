@@ -1,0 +1,49 @@
+Arquivo: src/main/java/nonapi/io/github/classgraph/fastzipfilereader/FastZipEntry.java
+Escopo: FastZipEntry
+Metodo: FastZipEntry
+Assinatura: FastZipEntry(final LogicalZipFile parentLogicalZipFile, final long locHeaderPos, final String entryName, final boolean isDeflated, final long compressedSize, final long uncompressedSize, final long lastModifiedTimeMillis, final int lastModifiedTimeMSDOS, final int lastModifiedDateMSDOS, final int fileAttributes, final boolean enableMultiReleaseVersions)
+Declaracao: linha 131; fim: linha 196; total: 66 linhas
+Referencias no XML:
+  - linha 131 [ParameterNumber]: More than 8 parameters (found 11).
+Trecho: primeiras 40 linhas do metodo (metodo tem 66 linhas).
+
+    FastZipEntry(final LogicalZipFile parentLogicalZipFile, final long locHeaderPos, final String entryName,
+            final boolean isDeflated, final long compressedSize, final long uncompressedSize,
+            final long lastModifiedTimeMillis, final int lastModifiedTimeMSDOS, final int lastModifiedDateMSDOS,
+            final int fileAttributes, final boolean enableMultiReleaseVersions) {
+        this.parentLogicalZipFile = parentLogicalZipFile;
+        this.locHeaderPos = locHeaderPos;
+        this.entryName = entryName;
+        this.isDeflated = isDeflated;
+        this.compressedSize = compressedSize;
+        this.uncompressedSize = !isDeflated && uncompressedSize < 0 ? compressedSize : uncompressedSize;
+        this.lastModifiedTimeMillis = lastModifiedTimeMillis;
+        this.lastModifiedTimeMSDOS = lastModifiedTimeMSDOS;
+        this.lastModifiedDateMSDOS = lastModifiedDateMSDOS;
+        this.fileAttributes = fileAttributes;
+
+        // Get multi-release jar version number, and strip any version prefix
+        int entryVersion = 8;
+        String entryNameWithoutVersionPrefix = entryName;
+        if (entryName.startsWith(LogicalZipFile.MULTI_RELEASE_PATH_PREFIX)
+                && entryName.length() > LogicalZipFile.MULTI_RELEASE_PATH_PREFIX.length() + 1) {
+            // This is a multi-release jar path
+            final int nextSlashIdx = entryName.indexOf('/', LogicalZipFile.MULTI_RELEASE_PATH_PREFIX.length());
+            if (nextSlashIdx > 0) {
+                // Get path after version number, i.e. strip "META-INF/versions/{versionInt}/" prefix
+                final String versionStr = entryName.substring(LogicalZipFile.MULTI_RELEASE_PATH_PREFIX.length(),
+                        nextSlashIdx);
+                // For multi-release jars, the version number has to be an int >= 9
+                // Integer.parseInt() is slow, so this is a custom implementation (this is called many times
+                // for large classpaths, and Integer.parseInt() was a bit of a bottleneck, surprisingly).
+                // As in the JDK's own parser, a number with a leading zero is not a version number: the JVM
+                // looks a versioned entry up by the version written without one, so it never reads
+                // "META-INF/versions/09/"
+                int versionInt = 0;
+                if (versionStr.length() < 6 && !versionStr.isEmpty() && versionStr.charAt(0) != '0') {
+                    for (int i = 0; i < versionStr.length(); i++) {
+                        final char c = versionStr.charAt(i);
+                        if (c < '0' || c > '9') {
+                            versionInt = 0;
+                            break;
+                        }

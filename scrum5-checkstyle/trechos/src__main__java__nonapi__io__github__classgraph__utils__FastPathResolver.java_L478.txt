@@ -1,0 +1,49 @@
+Arquivo: src/main/java/nonapi/io/github/classgraph/utils/FastPathResolver.java
+Escopo: FastPathResolver
+Metodo: resolve
+Assinatura: private static String resolve(final String resolveBasePath, final String relativePathRaw, final boolean namesFileOnDisk)
+Declaracao: linha 478; fim: linha 617; total: 140 linhas
+Referencias no XML:
+  - linha 478 [MethodLength]: Method resolve length is 139 lines (max allowed is 100).
+Trecho: primeiras 40 linhas do metodo (metodo tem 140 linhas).
+
+    private static String resolve(final String resolveBasePath, final String relativePathRaw,
+            final boolean namesFileOnDisk) {
+        // See: http://stackoverflow.com/a/17870390/3950982
+        // https://weblogs.java.net/blog/kohsuke/archive/2007/04/how_to_convert.html
+
+        if (relativePathRaw == null || relativePathRaw.isEmpty()) {
+            return resolveBasePath == null ? "" : resolveBasePath;
+        }
+
+        // Convert Tomcat's "war:" URLs (#925) and Spring Boot's "nested:" URLs into the standard "jar:" form
+        // before anything else, so that the rest of this method sees a path it understands
+        final String relativePath = nestedUrlToJarUrl(warUrlToJarUrl(relativePathRaw));
+
+        final ParsedPrefix parsed = stripSchemePrefixes(relativePath);
+        String prefix = parsed.prefix;
+        boolean isAbsolutePath = parsed.isAbsolutePath;
+        boolean remainderIsFilePath = parsed.remainderIsFilePath;
+        int startIdx = parsed.startIdx;
+
+        // A "file:" URL with an empty authority ("file:///path", which is the spelling that Path#toUri()
+        // produces) has two slashes that are not part of the path. Drop them, so that the path itself is what the
+        // checks below see -- otherwise on Windows the empty authority is read as the start of a UNC path, and
+        // "file:///C:/xyz" resolves to "///C:/xyz", which names neither a drive nor a network share
+        if (remainderIsFilePath && relativePath.startsWith("///", startIdx)) {
+            startIdx += 2;
+        }
+
+        // A "file:" URL names the local machine either with an empty authority ("file:///path") or with the
+        // authority "localhost" ("file://localhost/path"), and the two mean the same local path (RFC 8089 section
+        // 2). Outside Windows there is no UNC concept, so the authority would otherwise be folded into the path
+        // and "file://localhost/tmp/a" would resolve to "/localhost/tmp/a", which names a different file. On
+        // Windows the authority is left alone, so that it becomes the UNC path "//localhost/tmp/a" -- that is both
+        // what Path#of(URI) produces there and what RFC 8089 appendix B.3 specifies
+        if (remainderIsFilePath && VersionFinder.OS != OperatingSystem.Windows
+                && relativePath.regionMatches(true, startIdx, "//localhost/", 0, 12)) {
+            startIdx += "//localhost".length();
+        }
+
+        // Handle Windows paths starting with a drive designation as an absolute path
+        if (VersionFinder.OS == OperatingSystem.Windows) {

@@ -1,0 +1,49 @@
+Arquivo: src/main/java/nonapi/io/github/classgraph/classloaderhandler/EquinoxClassLoaderHandler.java
+Escopo: EquinoxClassLoaderHandler
+Metodo: addBundleFile
+Assinatura: static void addBundleFile(final Object bundlefile, final Set<Object> path, final ClassLoader classLoader, final ClasspathOrder classpathOrderOut, final ScanSpec scanSpec, final LogNode log)
+Declaracao: linha 81; fim: linha 131; total: 51 linhas
+Referencias no XML:
+  - linha 104 [NestedIfDepth]: Nested if-else depth is 4 (max allowed is 3).
+Trecho: primeiras 40 linhas do metodo (metodo tem 51 linhas).
+
+    static void addBundleFile(final Object bundlefile, final Set<Object> path, final ClassLoader classLoader,
+            final ClasspathOrder classpathOrderOut, final ScanSpec scanSpec, final LogNode log) {
+        // Don't get stuck in infinite loop
+        if (bundlefile != null && path.add(bundlefile)) {
+            // type File
+            Object baseFile = classpathOrderOut.reflectionUtils.getFieldVal(false, bundlefile, "basefile");
+            if (baseFile == null) {
+                baseFile = classpathOrderOut.reflectionUtils.invokeMethod(false, bundlefile, "getBaseFile");
+            }
+            if (baseFile != null) {
+                boolean foundClassPathElement = false;
+                for (final String fieldName : FIELD_NAMES) {
+                    final Object fieldVal = classpathOrderOut.reflectionUtils.getFieldVal(false, bundlefile,
+                            fieldName);
+                    if (fieldVal != null) {
+                        foundClassPathElement = true;
+                        // We found the base file and a classpath element, e.g. "bin/"
+                        Object base = baseFile;
+                        String sep = "/";
+                        if (isBundleFileClass(bundlefile, "NestedDirBundleFile")) {
+                            // Handle nested ZipBundleFile with "!/" separator
+                            final Object baseBundleFile = classpathOrderOut.reflectionUtils.getFieldVal(false,
+                                    bundlefile, "baseBundleFile");
+                            if (baseBundleFile != null && isBundleFileClass(baseBundleFile, "ZipBundleFile")) {
+                                base = baseBundleFile;
+                                sep = "!/";
+                            }
+                        }
+                        final String pathElement = base + sep + fieldVal;
+                        classpathOrderOut.addClasspathEntry(pathElement, classLoader, scanSpec, log);
+                        break;
+                    }
+                }
+                if (!foundClassPathElement) {
+                    // No classpath element found, just use basefile
+                    classpathOrderOut.addClasspathEntry(baseFile.toString(), classLoader, scanSpec, log);
+                }
+
+            }
+            addBundleFile(classpathOrderOut.reflectionUtils.getFieldVal(false, bundlefile, "wrapped"), path,

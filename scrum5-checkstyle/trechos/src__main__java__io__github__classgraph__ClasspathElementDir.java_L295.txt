@@ -1,0 +1,49 @@
+Arquivo: src/main/java/io/github/classgraph/ClasspathElementDir.java
+Escopo: ClasspathElementDir
+Metodo: newResource
+Assinatura: private Resource newResource(final Path resourcePath, final String resourcePathRelativeStr, final BasicFileAttributes attributes)
+Declaracao: linha 295; fim: linha 435; total: 141 linhas
+Referencias no XML:
+  - linha 295 [MethodLength]: Method newResource length is 140 lines (max allowed is 100).
+Trecho: primeiras 40 linhas do metodo (metodo tem 141 linhas).
+
+    private Resource newResource(final Path resourcePath, final String resourcePathRelativeStr,
+            final BasicFileAttributes attributes) {
+        int startIdx = 0;
+        while (startIdx < resourcePathRelativeStr.length() && resourcePathRelativeStr.charAt(startIdx) == '/') {
+            startIdx++;
+        }
+        final String path = startIdx == 0 ? resourcePathRelativeStr : resourcePathRelativeStr.substring(startIdx);
+        return new Resource(this, attributes == null ? NOT_YET_LOADED_LENGTH : attributes.size()) {
+            /** The {@link PathSlice} opened on the file. */
+            private PathSlice pathSlice;
+
+            /** True if the resource is open. */
+            private final AtomicBoolean isOpen = new AtomicBoolean();
+
+            @Override
+            public long getLength() {
+                if (length == NOT_YET_LOADED_LENGTH) {
+                    try {
+                        length = Files.size(resourcePath);
+                    } catch (IOException | SecurityException e) {
+                        length = -1;
+                    }
+                }
+                return length;
+            }
+
+            @Override
+            public String getPath() {
+                return path;
+            }
+
+            @Override
+            public String getPathRelativeToClasspathElement() {
+                return packageRootPrefix.isEmpty() ? getPath() : packageRootPrefix + getPath();
+            }
+
+            @Override
+            public long getLastModified() {
+                try {
+                    return attributes == null ? resourcePath.toFile().lastModified()

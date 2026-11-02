@@ -1,0 +1,49 @@
+Arquivo: src/main/java/io/github/classgraph/Classfile.java
+Escopo: Classfile
+Metodo: readFields
+Assinatura: private void readFields() throws IOException, ClassfileFormatException
+Declaracao: linha 1484; fim: linha 1597; total: 114 linhas
+Referencias no XML:
+  - linha 1484 [MethodLength]: Method readFields length is 114 lines (max allowed is 100).
+Trecho: primeiras 40 linhas do metodo (metodo tem 114 linhas).
+
+    private void readFields() throws IOException, ClassfileFormatException {
+        // Fields
+        final int fieldCount = reader.readUnsignedShort();
+        for (int i = 0; i < fieldCount; i++) {
+            // Info on modifier flags: http://docs.oracle.com/javase/specs/jvms/se7/html/jvms-4.html#jvms-4.5
+            final int fieldModifierFlags = reader.readUnsignedShort();
+            final boolean isPublicField = ((fieldModifierFlags & 0x0001) == 0x0001);
+            final boolean fieldIsVisible = isPublicField || scanSpec.ignoreFieldVisibility;
+            final boolean getStaticFinalFieldConstValue = scanSpec.enableStaticFinalFieldConstantInitializerValues
+                    && fieldIsVisible;
+            List<TypeAnnotationDecorator> fieldTypeAnnotationDecorators = null;
+            if (!fieldIsVisible || (!scanSpec.enableFieldInfo && !getStaticFinalFieldConstValue)) {
+                // Skip field
+                reader.readUnsignedShort(); // fieldNameCpIdx
+                reader.readUnsignedShort(); // fieldTypeDescriptorCpIdx
+                final int attributesCount = reader.readUnsignedShort();
+                for (int j = 0; j < attributesCount; j++) {
+                    reader.readUnsignedShort(); // attributeNameCpIdx
+                    final int attributeLength = reader.readInt();
+                    reader.skip(attributeLength);
+                }
+            } else {
+                final int fieldNameCpIdx = reader.readUnsignedShort();
+                final String fieldName = getConstantPoolString(fieldNameCpIdx);
+                final int fieldTypeDescriptorCpIdx = reader.readUnsignedShort();
+                String fieldTypeDescriptor;
+                String fieldTypeSignatureStr = null;
+                fieldTypeDescriptor = getConstantPoolString(fieldTypeDescriptorCpIdx);
+
+                Object fieldConstValue = null;
+                AnnotationInfoList fieldAnnotationInfo = null;
+                final int attributesCount = reader.readUnsignedShort();
+                for (int j = 0; j < attributesCount; j++) {
+                    final int attributeNameCpIdx = reader.readUnsignedShort();
+                    final int attributeLength = reader.readInt();
+                    // Read the field's constant initializer value, if any. This is read for non-static fields
+                    // too, even though the JVM ignores it for them (JVMS 4.7.2). Because the JVM ignores it, a
+                    // non-static field's ConstantValue attribute can have the wrong length or hold a value of the
+                    // wrong type, and the class still loads, so such an attribute is ignored here rather than
+                    // rejected.

@@ -1,0 +1,49 @@
+Arquivo: src/main/java/nonapi/io/github/classgraph/fastzipfilereader/NestedJarHandler.java
+Escopo: NestedJarHandler
+Metodo: openInflaterInputStream
+Assinatura: public InputStream openInflaterInputStream(final InputStream rawInputStream) throws IOException
+Declaracao: linha 949; fim: linha 1124; total: 176 linhas
+Referencias no XML:
+  - linha 949 [MethodLength]: Method openInflaterInputStream length is 176 lines (max allowed is 100).
+Trecho: primeiras 40 linhas do metodo (metodo tem 176 linhas).
+
+    public InputStream openInflaterInputStream(final InputStream rawInputStream) throws IOException {
+        if (closed.get()) {
+            throw new IOException("Cannot read from a jarfile after the resources backing the ScanResult "
+                    + "have been closed. This happens if the ScanResult was closed (e.g. by leaving the "
+                    + "try-with-resources block it was opened in) before the resource was read or the class "
+                    + "was loaded, or if ClassGraph#removeTemporaryFilesAfterScan() was called and the scan "
+                    + "extracted a nested jarfile to a temporary file, since removing the temporary file "
+                    + "requires closing the jarfile that was extracted from it");
+        }
+        @SuppressWarnings("resource")
+        final RecyclableInflater recyclableInflater = inflaterRecycler.acquire();
+        final Inflater inflater = recyclableInflater.getInflater();
+        return new InputStream() {
+            // Gen Inflater instance with nowrap set to true (needed by zip entries)
+            private final AtomicBoolean closed = new AtomicBoolean();
+            /**
+             * The staging buffer that deflated bytes are read into from rawInputStream, and then handed to the
+             * inflater as its input. This must never be used as the destination of an inflate() call: the
+             * inflater keeps a reference to its input array, so inflating into this array would overwrite
+             * deflated bytes that the inflater has not consumed yet.
+             */
+            private final byte[] buf = new byte[INFLATE_BUF_SIZE];
+            /** A separate destination buffer for the single-byte read() method. */
+            private final byte[] singleByteBuf = new byte[1];
+            /**
+             * True once the end of rawInputStream has been reached, and the dummy byte required by the
+             * "nowrap" option has been handed to the inflater.
+             */
+            private boolean suppliedDummyByte;
+            private static final int INFLATE_BUF_SIZE = 8192;
+
+            @Override
+            public int read() throws IOException {
+                if (closed.get()) {
+                    throw new IOException("InputStream is already closed");
+                } else if (inflater.finished()) {
+                    return -1;
+                }
+                final int numInflatedBytesRead = read(singleByteBuf, 0, 1);
+                if (numInflatedBytesRead < 0) {

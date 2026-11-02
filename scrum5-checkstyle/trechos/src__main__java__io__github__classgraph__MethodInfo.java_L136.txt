@@ -1,0 +1,25 @@
+Arquivo: src/main/java/io/github/classgraph/MethodInfo.java
+Escopo: MethodInfo
+Metodo: MethodInfo
+Assinatura: MethodInfo(final String definingClassName, final String methodName, final AnnotationInfoList methodAnnotationInfo, final int modifiers, final String typeDescriptorStr, final String typeSignatureStr, final String[] parameterNames, final int[] parameterModifiers, final AnnotationInfo[][] parameterAnnotationInfo, final boolean hasBody, final int minLineNum, final int maxLineNum, final List<MethodTypeAnnotationDecorator> methodTypeAnnotationDecorators, final String[] thrownExceptionNames)
+Declaracao: linha 136; fim: linha 151; total: 16 linhas
+Referencias no XML:
+  - linha 136 [ParameterNumber]: More than 8 parameters (found 14).
+Trecho: metodo completo (16 linhas).
+
+    MethodInfo(final String definingClassName, final String methodName,
+            final AnnotationInfoList methodAnnotationInfo, final int modifiers, final String typeDescriptorStr,
+            final String typeSignatureStr, final String[] parameterNames, final int[] parameterModifiers,
+            final AnnotationInfo[][] parameterAnnotationInfo, final boolean hasBody, final int minLineNum,
+            final int maxLineNum, final List<MethodTypeAnnotationDecorator> methodTypeAnnotationDecorators,
+            final String[] thrownExceptionNames) {
+        super(definingClassName, methodName, modifiers, typeDescriptorStr, typeSignatureStr, methodAnnotationInfo);
+        this.parameterNames = parameterNames;
+        this.parameterModifiers = parameterModifiers;
+        this.parameterAnnotationInfo = parameterAnnotationInfo;
+        this.hasBody = hasBody;
+        this.minLineNum = minLineNum;
+        this.maxLineNum = maxLineNum;
+        this.typeAnnotationDecorators = methodTypeAnnotationDecorators;
+        this.thrownExceptionNames = thrownExceptionNames;
+    }

@@ -1,0 +1,49 @@
+Arquivo: src/main/java/io/github/classgraph/Classfile.java
+Escopo: Classfile
+Metodo: readClassAttributes
+Assinatura: private void readClassAttributes() throws IOException, ClassfileFormatException
+Declaracao: linha 1956; fim: linha 2159; total: 204 linhas
+Referencias no XML:
+  - linha 1956 [MethodLength]: Method readClassAttributes length is 204 lines (max allowed is 100).
+Trecho: primeiras 40 linhas do metodo (metodo tem 204 linhas).
+
+    private void readClassAttributes() throws IOException, ClassfileFormatException {
+        // Class attributes (including class annotations, class type variables, module info, etc.)
+        final int attributesCount = reader.readUnsignedShort();
+        for (int i = 0; i < attributesCount; i++) {
+            final int attributeNameCpIdx = reader.readUnsignedShort();
+            final int attributeLength = reader.readInt();
+            if (scanSpec.enableAnnotationInfo //
+                    && (constantPoolStringEquals(attributeNameCpIdx, "RuntimeVisibleAnnotations")
+                            || (!scanSpec.disableRuntimeInvisibleAnnotations && constantPoolStringEquals(
+                                    attributeNameCpIdx, "RuntimeInvisibleAnnotations")))) {
+                final int annotationCount = reader.readUnsignedShort();
+                if (annotationCount > 0) {
+                    if (classAnnotations == null) {
+                        classAnnotations = new AnnotationInfoList();
+                    }
+                    for (int m = 0; m < annotationCount; m++) {
+                        classAnnotations.add(readAnnotation());
+                    }
+                }
+            } else if (scanSpec.enableAnnotationInfo //
+                    && (constantPoolStringEquals(attributeNameCpIdx, "RuntimeVisibleTypeAnnotations")
+                            || (!scanSpec.disableRuntimeInvisibleAnnotations && constantPoolStringEquals(
+                                    attributeNameCpIdx, "RuntimeInvisibleTypeAnnotations")))) {
+                final int annotationCount = reader.readUnsignedShort();
+                if (annotationCount > 0) {
+                    // Both the runtime visible and the runtime invisible type annotations attribute may be
+                    // present, so add to the list rather than replacing it
+                    if (classTypeAnnotationDecorators == null) {
+                        classTypeAnnotationDecorators = new ArrayList<>(annotationCount);
+                    }
+                    for (int m = 0; m < annotationCount; m++) {
+                        final int targetType = reader.readUnsignedByte();
+                        final int typeParameterIndex;
+                        final int supertypeIndex;
+                        final int boundIndex;
+                        // 0x00, 0x10 and 0x11 are the only target_types that JVMS 26 table 4.7.20-A permits
+                        // in ClassFile. Complete and up to date as of JDK 26.
+                        if (targetType == 0x00) {
+                            // Type parameter declaration of generic class or interface
+                            typeParameterIndex = reader.readUnsignedByte();
