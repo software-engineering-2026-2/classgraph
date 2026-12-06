@@ -1,0 +1,769 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pmd-cpd xmlns="https://pmd-code.org/schema/cpd-report"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         pmdVersion="7.17.0"
+         timestamp="2026-10-29T17:12:49.899068963-03:00"
+         version="1.0.0"
+         xsi:schemaLocation="https://pmd-code.org/schema/cpd-report https://pmd.github.io/schema/cpd-report_1_0_0.xsd">
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/AnnotationClassRef.java"
+         totalNumberOfTokens="468"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/AnnotationEnumValue.java"
+         totalNumberOfTokens="410"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/AnnotationInfo.java"
+         totalNumberOfTokens="2230"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/AnnotationInfoList.java"
+         totalNumberOfTokens="1278"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/AnnotationParameterValue.java"
+         totalNumberOfTokens="1149"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/AnnotationParameterValueList.java"
+         totalNumberOfTokens="183"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/ArrayClassInfo.java"
+         totalNumberOfTokens="347"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/ArrayTypeSignature.java"
+         totalNumberOfTokens="1313"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/BaseTypeSignature.java"
+         totalNumberOfTokens="842"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/ClassGraph.java"
+         totalNumberOfTokens="3612"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/ClassGraphClassLoader.java"
+         totalNumberOfTokens="1629"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/ClassGraphException.java"
+         totalNumberOfTokens="44"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/ClassInfo.java"
+         totalNumberOfTokens="8962"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/ClassInfoList.java"
+         totalNumberOfTokens="1931"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/ClassMemberInfo.java"
+         totalNumberOfTokens="512"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/ClassRefOrTypeVariableSignature.java"
+         totalNumberOfTokens="17"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/ClassRefTypeSignature.java"
+         totalNumberOfTokens="1929"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/ClassTypeSignature.java"
+         totalNumberOfTokens="1575"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/Classfile.java"
+         totalNumberOfTokens="8534"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/ClasspathElement.java"
+         totalNumberOfTokens="1626"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/ClasspathElementDir.java"
+         totalNumberOfTokens="2652"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/ClasspathElementModule.java"
+         totalNumberOfTokens="1576"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/ClasspathElementZip.java"
+         totalNumberOfTokens="3137"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/CloseableByteBuffer.java"
+         totalNumberOfTokens="85"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/FieldInfo.java"
+         totalNumberOfTokens="1572"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/FieldInfoList.java"
+         totalNumberOfTokens="188"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/GraphvizDotfileGenerator.java"
+         totalNumberOfTokens="3568"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/HasName.java"
+         totalNumberOfTokens="9"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/HierarchicalTypeSignature.java"
+         totalNumberOfTokens="160"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/InfoList.java"
+         totalNumberOfTokens="420"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/MappableInfoList.java"
+         totalNumberOfTokens="219"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/MethodInfo.java"
+         totalNumberOfTokens="3932"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/MethodInfoList.java"
+         totalNumberOfTokens="478"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/MethodParameterInfo.java"
+         totalNumberOfTokens="863"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/MethodTypeSignature.java"
+         totalNumberOfTokens="1340"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/ModuleInfo.java"
+         totalNumberOfTokens="769"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/ModuleInfoList.java"
+         totalNumberOfTokens="112"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/ModulePathInfo.java"
+         totalNumberOfTokens="659"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/ModuleReaderProxy.java"
+         totalNumberOfTokens="694"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/ModuleRef.java"
+         totalNumberOfTokens="783"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/ObjectTypedValueWrapper.java"
+         totalNumberOfTokens="3310"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/PackageInfo.java"
+         totalNumberOfTokens="850"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/PackageInfoList.java"
+         totalNumberOfTokens="129"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/PotentiallyUnmodifiableList.java"
+         totalNumberOfTokens="892"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/ReferenceTypeSignature.java"
+         totalNumberOfTokens="130"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/Resource.java"
+         totalNumberOfTokens="629"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/ResourceList.java"
+         totalNumberOfTokens="1548"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/ScanResult.java"
+         totalNumberOfTokens="5487"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/ScanResultObject.java"
+         totalNumberOfTokens="628"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/Scanner.java"
+         totalNumberOfTokens="4657"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/TypeArgument.java"
+         totalNumberOfTokens="1073"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/TypeParameter.java"
+         totalNumberOfTokens="854"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/TypeSignature.java"
+         totalNumberOfTokens="1287"/>
+   <file path="/home/rafael/classgraph/src/main/java/io/github/classgraph/TypeVariableSignature.java"
+         totalNumberOfTokens="1243"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/classloaderhandler/AntClassLoaderHandler.java"
+         totalNumberOfTokens="152"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/classloaderhandler/ClassGraphClassLoaderHandler.java"
+         totalNumberOfTokens="184"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/classloaderhandler/ClassLoaderHandler.java"
+         totalNumberOfTokens="49"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/classloaderhandler/ClassLoaderHandlerRegistry.java"
+         totalNumberOfTokens="426"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/classloaderhandler/CxfContainerClassLoaderHandler.java"
+         totalNumberOfTokens="161"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/classloaderhandler/EquinoxClassLoaderHandler.java"
+         totalNumberOfTokens="1074"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/classloaderhandler/EquinoxContextFinderClassLoaderHandler.java"
+         totalNumberOfTokens="144"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/classloaderhandler/FallbackClassLoaderHandler.java"
+         totalNumberOfTokens="1493"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/classloaderhandler/FelixClassLoaderHandler.java"
+         totalNumberOfTokens="603"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/classloaderhandler/JBossClassLoaderHandler.java"
+         totalNumberOfTokens="1169"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/classloaderhandler/JPMSClassLoaderHandler.java"
+         totalNumberOfTokens="248"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/classloaderhandler/OSGiDefaultClassLoaderHandler.java"
+         totalNumberOfTokens="171"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/classloaderhandler/ParentLastDelegationOrderTestClassLoaderHandler.java"
+         totalNumberOfTokens="151"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/classloaderhandler/PlexusClassWorldsClassRealmClassLoaderHandler.java"
+         totalNumberOfTokens="348"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/classloaderhandler/QuarkusClassLoaderHandler.java"
+         totalNumberOfTokens="838"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/classloaderhandler/SpringBootRestartClassLoaderHandler.java"
+         totalNumberOfTokens="120"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/classloaderhandler/TomcatWebappClassLoaderBaseHandler.java"
+         totalNumberOfTokens="692"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/classloaderhandler/URLClassLoaderHandler.java"
+         totalNumberOfTokens="174"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/classloaderhandler/UnoOneJarClassLoaderHandler.java"
+         totalNumberOfTokens="274"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/classloaderhandler/WeblogicClassLoaderHandler.java"
+         totalNumberOfTokens="208"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/classloaderhandler/WebsphereLibertyClassLoaderHandler.java"
+         totalNumberOfTokens="915"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/classloaderhandler/WebsphereTraditionalClassLoaderHandler.java"
+         totalNumberOfTokens="169"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/classpath/CallStackInfo.java"
+         totalNumberOfTokens="1291"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/classpath/ClassLoaderFinder.java"
+         totalNumberOfTokens="553"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/classpath/ClassLoaderOrder.java"
+         totalNumberOfTokens="367"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/classpath/ClasspathFinder.java"
+         totalNumberOfTokens="1086"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/classpath/ClasspathOrder.java"
+         totalNumberOfTokens="2451"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/classpath/ModuleFinder.java"
+         totalNumberOfTokens="1160"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/classpath/SystemJarFinder.java"
+         totalNumberOfTokens="893"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/concurrency/AutoCloseableExecutorService.java"
+         totalNumberOfTokens="288"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/concurrency/InterruptionChecker.java"
+         totalNumberOfTokens="255"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/concurrency/SimpleThreadFactory.java"
+         totalNumberOfTokens="176"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/concurrency/SingletonMap.java"
+         totalNumberOfTokens="788"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/concurrency/WorkQueue.java"
+         totalNumberOfTokens="847"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/fastzipfilereader/FastZipEntry.java"
+         totalNumberOfTokens="934"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/fastzipfilereader/LogicalZipFile.java"
+         totalNumberOfTokens="4384"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/fastzipfilereader/NestedJarHandler.java"
+         totalNumberOfTokens="4596"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/fastzipfilereader/PhysicalZipFile.java"
+         totalNumberOfTokens="386"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/fastzipfilereader/ZipEntryNameCodec.java"
+         totalNumberOfTokens="294"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/fastzipfilereader/ZipFileSlice.java"
+         totalNumberOfTokens="564"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/fileslice/ArraySlice.java"
+         totalNumberOfTokens="296"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/fileslice/FileSlice.java"
+         totalNumberOfTokens="1294"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/fileslice/PathSlice.java"
+         totalNumberOfTokens="609"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/fileslice/Slice.java"
+         totalNumberOfTokens="884"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/fileslice/reader/ClassfileReader.java"
+         totalNumberOfTokens="1806"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/fileslice/reader/RandomAccessArrayReader.java"
+         totalNumberOfTokens="861"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/fileslice/reader/RandomAccessByteBufferReader.java"
+         totalNumberOfTokens="976"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/fileslice/reader/RandomAccessFileChannelReader.java"
+         totalNumberOfTokens="927"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/fileslice/reader/RandomAccessReader.java"
+         totalNumberOfTokens="138"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/fileslice/reader/SequentialReader.java"
+         totalNumberOfTokens="82"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/json/ClassFieldCache.java"
+         totalNumberOfTokens="873"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/json/ClassFields.java"
+         totalNumberOfTokens="696"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/json/FieldTypeInfo.java"
+         totalNumberOfTokens="1156"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/json/Id.java"
+         totalNumberOfTokens="20"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/json/JSONArray.java"
+         totalNumberOfTokens="234"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/json/JSONDeserializer.java"
+         totalNumberOfTokens="3340"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/json/JSONObject.java"
+         totalNumberOfTokens="460"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/json/JSONParser.java"
+         totalNumberOfTokens="1445"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/json/JSONReference.java"
+         totalNumberOfTokens="34"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/json/JSONSerializer.java"
+         totalNumberOfTokens="2587"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/json/JSONUtils.java"
+         totalNumberOfTokens="1587"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/json/ParameterizedTypeImpl.java"
+         totalNumberOfTokens="511"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/json/ReferenceEqualityKey.java"
+         totalNumberOfTokens="138"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/json/TypeResolutions.java"
+         totalNumberOfTokens="578"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/recycler/RecycleOnClose.java"
+         totalNumberOfTokens="78"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/recycler/Recycler.java"
+         totalNumberOfTokens="370"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/recycler/Resettable.java"
+         totalNumberOfTokens="9"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/reflection/NarcissusReflectionDriver.java"
+         totalNumberOfTokens="625"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/reflection/ReflectionDriver.java"
+         totalNumberOfTokens="1521"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/reflection/ReflectionUtils.java"
+         totalNumberOfTokens="1494"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/reflection/StandardReflectionDriver.java"
+         totalNumberOfTokens="723"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/scanspec/AcceptReject.java"
+         totalNumberOfTokens="2773"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/scanspec/ScanSpec.java"
+         totalNumberOfTokens="1208"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/types/ParseException.java"
+         totalNumberOfTokens="46"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/types/Parser.java"
+         totalNumberOfTokens="665"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/types/TypeUtils.java"
+         totalNumberOfTokens="540"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/utils/Assert.java"
+         totalNumberOfTokens="78"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/utils/CollectionUtils.java"
+         totalNumberOfTokens="159"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/utils/FastPathResolver.java"
+         totalNumberOfTokens="2213"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/utils/FileUtils.java"
+         totalNumberOfTokens="3550"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/utils/JarUtils.java"
+         totalNumberOfTokens="2004"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/utils/LinkedIdentitySet.java"
+         totalNumberOfTokens="228"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/utils/LogNode.java"
+         totalNumberOfTokens="1245"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/utils/ProxyingInputStream.java"
+         totalNumberOfTokens="678"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/utils/StringUtils.java"
+         totalNumberOfTokens="759"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/utils/URLPathEncoder.java"
+         totalNumberOfTokens="1637"/>
+   <file path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/utils/VersionFinder.java"
+         totalNumberOfTokens="1108"/>
+   <duplication lines="80" tokens="149">
+      <file begintoken="24774"
+            column="9"
+            endcolumn="6"
+            endline="380"
+            endtoken="24922"
+            line="301"
+            path="/home/rafael/classgraph/src/main/java/io/github/classgraph/ClassMemberInfo.java"/>
+      <file begintoken="56870"
+            column="9"
+            endcolumn="6"
+            endline="260"
+            endtoken="57018"
+            line="181"
+            path="/home/rafael/classgraph/src/main/java/io/github/classgraph/MethodParameterInfo.java"/>
+      <codefragment><![CDATA[        }
+    }
+
+    /**
+     * Get the non-{@link Repeatable} annotation on this class member, or null if the class member does not have
+     * the annotation. (Use {@link #getAnnotationInfoRepeatable(Class)} for {@link Repeatable} annotations.)
+     *
+     * @param annotation
+     *            The annotation.
+     * @return An {@link AnnotationInfo} object representing the annotation on this class member, or null if the
+     *         class member does not have the annotation.
+     */
+    public AnnotationInfo getAnnotationInfo(final Class<? extends Annotation> annotation) {
+        Assert.isAnnotation(annotation);
+        return getAnnotationInfo(annotation.getName());
+    }
+
+    /**
+     * Get the named non-{@link Repeatable} annotation on this class member, or null if the class member does not
+     * have the named annotation. (Use {@link #getAnnotationInfoRepeatable(String)} for {@link Repeatable}
+     * annotations.)
+     *
+     * @param annotationName
+     *            The annotation name.
+     * @return An {@link AnnotationInfo} object representing the named annotation on this class member, or null if
+     *         the class member does not have the named annotation.
+     */
+    public AnnotationInfo getAnnotationInfo(final String annotationName) {
+        return getAnnotationInfo().get(annotationName);
+    }
+
+    /**
+     * Get the {@link Repeatable} annotation on this class member, or the empty list if the class member does not
+     * have the annotation.
+     *
+     * @param annotation
+     *            The annotation.
+     * @return An {@link AnnotationInfoList} of all instances of the annotation on this class member, or the empty
+     *         list if the class member does not have the annotation.
+     */
+    public AnnotationInfoList getAnnotationInfoRepeatable(final Class<? extends Annotation> annotation) {
+        Assert.isAnnotation(annotation);
+        return getAnnotationInfoRepeatable(annotation.getName());
+    }
+
+    /**
+     * Get the named {@link Repeatable} annotation on this class member, or the empty list if the class member
+     * does not have the named annotation.
+     *
+     * @param annotationName
+     *            The annotation name.
+     * @return An {@link AnnotationInfoList} of all instances of the named annotation on this class member, or the
+     *         empty list if the class member does not have the named annotation.
+     */
+    public AnnotationInfoList getAnnotationInfoRepeatable(final String annotationName) {
+        return getAnnotationInfo().getRepeatable(annotationName);
+    }
+
+    /**
+     * Check if the class member has a given annotation.
+     *
+     * @param annotation
+     *            The annotation.
+     * @return true if this class member has the annotation.
+     */
+    public boolean hasAnnotation(final Class<? extends Annotation> annotation) {
+        Assert.isAnnotation(annotation);
+        return hasAnnotation(annotation.getName());
+    }
+
+    /**
+     * Check if the class member has a given named annotation.
+     *
+     * @param annotationName
+     *            The name of an annotation.
+     * @return true if this class member has the named annotation.
+     */
+    public boolean hasAnnotation(final String annotationName) {
+        return getAnnotationInfo().containsName(annotationName);
+    }
+]]></codefragment>
+   </duplication>
+   <duplication lines="67" tokens="145">
+      <file begintoken="59284"
+            column="9"
+            endcolumn="6"
+            endline="324"
+            endtoken="59428"
+            line="258"
+            path="/home/rafael/classgraph/src/main/java/io/github/classgraph/ModuleInfo.java"/>
+      <file begintoken="65341"
+            column="9"
+            endcolumn="6"
+            endline="203"
+            endtoken="65485"
+            line="137"
+            path="/home/rafael/classgraph/src/main/java/io/github/classgraph/PackageInfo.java"/>
+      <codefragment><![CDATA[        }
+    }
+
+    /**
+     * Get the annotation on this module, or null if the module does not have the annotation.
+     *
+     * @param annotation
+     *            The annotation.
+     * @return An {@link AnnotationInfo} object representing the annotation on this module, or null if the module
+     *         does not have the annotation.
+     */
+    public AnnotationInfo getAnnotationInfo(final Class<? extends Annotation> annotation) {
+        Assert.isAnnotation(annotation);
+        return getAnnotationInfo(annotation.getName());
+    }
+
+    /**
+     * Get the named annotation on this module, or null if the module does not have the named annotation.
+     *
+     * @param annotationName
+     *            The annotation name.
+     * @return An {@link AnnotationInfo} object representing the named annotation on this module, or null if the
+     *         module does not have the named annotation.
+     */
+    public AnnotationInfo getAnnotationInfo(final String annotationName) {
+        return getAnnotationInfo().get(annotationName);
+    }
+
+    /**
+     * Get any annotations on the {@code module-info.class} file.
+     *
+     * @return the list of {@link AnnotationInfo} objects for annotations on the {@code module-info.class} file.
+     */
+    public AnnotationInfoList getAnnotationInfo() {
+        if (annotationInfo == null) {
+            if (annotationInfoSet == null) {
+                annotationInfo = AnnotationInfoList.EMPTY_LIST;
+            } else {
+                annotationInfo = new AnnotationInfoList();
+                annotationInfo.addAll(annotationInfoSet);
+            }
+        }
+        return annotationInfo;
+    }
+
+    /**
+     * Check if this module has the annotation.
+     *
+     * @param annotation
+     *            The annotation.
+     * @return true if this module has the annotation.
+     */
+    public boolean hasAnnotation(final Class<? extends Annotation> annotation) {
+        Assert.isAnnotation(annotation);
+        return hasAnnotation(annotation.getName());
+    }
+
+    /**
+     * Check if this module has the named annotation.
+     *
+     * @param annotationName
+     *            The name of an annotation.
+     * @return true if this module has the named annotation.
+     */
+    public boolean hasAnnotation(final String annotationName) {
+        return getAnnotationInfo().containsName(annotationName);
+    }
+]]></codefragment>
+   </duplication>
+   <duplication lines="45" tokens="130">
+      <file begintoken="116595"
+            column="5"
+            endcolumn="11"
+            endline="375"
+            endtoken="116724"
+            line="331"
+            path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/fileslice/FileSlice.java"/>
+      <file begintoken="117610"
+            column="5"
+            endcolumn="11"
+            endline="240"
+            endtoken="117739"
+            line="197"
+            path="/home/rafael/classgraph/src/main/java/nonapi/io/github/classgraph/fileslice/PathSlice.java"/>
+      <codefragment><![CDATA[    }
+
+    /**
+     * Load the slice as a byte array.
+     *
+     * @return the byte[]
+     * @throws IOException
+     *             Signals that an I/O exception has occurred.
+     */
+    @Override
+    public byte[] load() throws IOException {
+        if (isDeflatedZipEntry) {
+            // Inflate into RAM if deflated
+            if (inflatedLengthHint > FileUtils.MAX_BUFFER_SIZE) {
+                throw new IOException("Uncompressed size is larger than 2GB");
+            }
+            try (InputStream inputStream = open()) {
+                return NestedJarHandler.readAllBytesAsArray(inputStream, inflatedLengthHint);
+            }
+        } else {
+            // Copy from either RandomAccessFile or MappedByteBuffer to byte array
+            if (sliceLength > FileUtils.MAX_BUFFER_SIZE) {
+                throw new IOException("File is larger than 2GB");
+            }
+            final RandomAccessReader reader = randomAccessReader();
+            final byte[] content = new byte[(int) sliceLength];
+            if (reader.read(0, content, 0, content.length) < content.length) {
+                // Should not happen
+                throw new IOException("File is truncated");
+            }
+            return content;
+        }
+    }
+
+    /**
+     * Take a view of the memory mapping of this file, so that the file is not unmapped while the caller can still
+     * read the buffer it was handed by {@link #read()}.
+     *
+     * @return the action that releases the view, which the caller must run once it can no longer read the buffer.
+     * @throws IOException
+     *             if the file has already been unmapped, so that there is nothing left to read.
+     */
+    // #939
+    @Override
+    public Runnable acquireMappingView() throws IOException {
+]]></codefragment>
+   </duplication>
+   <duplication lines="102" tokens="104">
+      <file begintoken="18904"
+            column="95"
+            endcolumn="11"
+            endline="2324"
+            endtoken="19007"
+            line="2223"
+            path="/home/rafael/classgraph/src/main/java/io/github/classgraph/ClassInfo.java"/>
+      <file begintoken="24771"
+            column="108"
+            endcolumn="11"
+            endline="366"
+            endtoken="24874"
+            line="299"
+            path="/home/rafael/classgraph/src/main/java/io/github/classgraph/ClassMemberInfo.java"/>
+      <codefragment><![CDATA[            annotationInfoRef = AnnotationInfoList.getIndirectAnnotations(annotationInfo, this);
+            return annotationInfoRef;
+        }
+    }
+
+    /**
+     * Get the non-{@link Repeatable} annotation on this class, or null if the class does not have the annotation.
+     * (Use {@link #getAnnotationInfoRepeatable(String)} for {@link Repeatable} annotations.)
+     *
+     * <p>
+     * Also handles the {@link Inherited} meta-annotation, which causes an annotation to annotate a class and all of
+     * its subclasses.
+     *
+     * <p>
+     * Note that if you need to get multiple annotations, it is faster to call {@link #getAnnotationInfo()}, and
+     * then get the annotations from the returned {@link AnnotationInfoList}, so that the returned list doesn't have
+     * to be built multiple times.
+     *
+     * @param annotation
+     *            The annotation.
+     * @return An {@link AnnotationInfo} object representing the annotation on this class, or null if the class does
+     *         not have the annotation.
+     */
+    public AnnotationInfo getAnnotationInfo(final Class<? extends Annotation> annotation) {
+        Assert.isAnnotation(annotation);
+        return getAnnotationInfo(annotation.getName());
+    }
+
+    /**
+     * Get the named non-{@link Repeatable} annotation on this class, or null if the class does not have the named
+     * annotation. (Use {@link #getAnnotationInfoRepeatable(String)} for {@link Repeatable} annotations.)
+     *
+     * <p>
+     * Also handles the {@link Inherited} meta-annotation, which causes an annotation to annotate a class and all of
+     * its subclasses.
+     *
+     * <p>
+     * Note that if you need to get multiple named annotations, it is faster to call {@link #getAnnotationInfo()},
+     * and then get the named annotations from the returned {@link AnnotationInfoList}, so that the returned list
+     * doesn't have to be built multiple times.
+     *
+     * @param annotationName
+     *            The annotation name.
+     * @return An {@link AnnotationInfo} object representing the named annotation on this class, or null if the
+     *         class does not have the named annotation.
+     */
+    public AnnotationInfo getAnnotationInfo(final String annotationName) {
+        return getAnnotationInfo().get(annotationName);
+    }
+
+    /**
+     * Get the {@link Repeatable} annotation on this class, or the empty list if the class does not have the
+     * annotation.
+     *
+     * <p>
+     * Also handles the {@link Inherited} meta-annotation, which causes an annotation to annotate a class and all of
+     * its subclasses.
+     *
+     * <p>
+     * Note that if you need to get multiple annotations, it is faster to call {@link #getAnnotationInfo()}, and
+     * then get the annotations from the returned {@link AnnotationInfoList}, so that the returned list doesn't have
+     * to be built multiple times.
+     *
+     * @param annotation
+     *            The annotation.
+     * @return An {@link AnnotationInfoList} of all instances of the annotation on this class, or the empty list if
+     *         the class does not have the annotation.
+     */
+    public AnnotationInfoList getAnnotationInfoRepeatable(final Class<? extends Annotation> annotation) {
+        Assert.isAnnotation(annotation);
+        return getAnnotationInfoRepeatable(annotation.getName());
+    }
+
+    /**
+     * Get the named {@link Repeatable} annotation on this class, or the empty list if the class does not have the
+     * named annotation.
+     *
+     * <p>
+     * Also handles the {@link Inherited} meta-annotation, which causes an annotation to annotate a class and all of
+     * its subclasses.
+     *
+     * <p>
+     * Note that if you need to get multiple named annotations, it is faster to call {@link #getAnnotationInfo()},
+     * and then get the named annotations from the returned {@link AnnotationInfoList}, so that the returned list
+     * doesn't have to be built multiple times.
+     *
+     * @param annotationName
+     *            The annotation name.
+     * @return An {@link AnnotationInfoList} of all instances of the named annotation on this class, or the empty
+     *         list if the class does not have the named annotation.
+     */
+    public AnnotationInfoList getAnnotationInfoRepeatable(final String annotationName) {
+        return getAnnotationInfo().getRepeatable(annotationName);
+    }
+
+    /**
+     * Get the default parameter values for this annotation, if this is an annotation class.
+     *
+     * @return A list of {@link AnnotationParameterValue} objects for each of the default parameter values for this
+     *         annotation, if this is an annotation class with default parameter values, otherwise the empty list.
+     */
+    public AnnotationParameterValueList getAnnotationDefaultParameterValues() {
+]]></codefragment>
+   </duplication>
+   <duplication lines="100" tokens="101">
+      <file begintoken="18907"
+            column="9"
+            endcolumn="11"
+            endline="2324"
+            endtoken="19007"
+            line="2225"
+            path="/home/rafael/classgraph/src/main/java/io/github/classgraph/ClassInfo.java"/>
+      <file begintoken="56870"
+            column="9"
+            endcolumn="11"
+            endline="246"
+            endtoken="56970"
+            line="181"
+            path="/home/rafael/classgraph/src/main/java/io/github/classgraph/MethodParameterInfo.java"/>
+      <codefragment><![CDATA[        }
+    }
+
+    /**
+     * Get the non-{@link Repeatable} annotation on this class, or null if the class does not have the annotation.
+     * (Use {@link #getAnnotationInfoRepeatable(String)} for {@link Repeatable} annotations.)
+     *
+     * <p>
+     * Also handles the {@link Inherited} meta-annotation, which causes an annotation to annotate a class and all of
+     * its subclasses.
+     *
+     * <p>
+     * Note that if you need to get multiple annotations, it is faster to call {@link #getAnnotationInfo()}, and
+     * then get the annotations from the returned {@link AnnotationInfoList}, so that the returned list doesn't have
+     * to be built multiple times.
+     *
+     * @param annotation
+     *            The annotation.
+     * @return An {@link AnnotationInfo} object representing the annotation on this class, or null if the class does
+     *         not have the annotation.
+     */
+    public AnnotationInfo getAnnotationInfo(final Class<? extends Annotation> annotation) {
+        Assert.isAnnotation(annotation);
+        return getAnnotationInfo(annotation.getName());
+    }
+
+    /**
+     * Get the named non-{@link Repeatable} annotation on this class, or null if the class does not have the named
+     * annotation. (Use {@link #getAnnotationInfoRepeatable(String)} for {@link Repeatable} annotations.)
+     *
+     * <p>
+     * Also handles the {@link Inherited} meta-annotation, which causes an annotation to annotate a class and all of
+     * its subclasses.
+     *
+     * <p>
+     * Note that if you need to get multiple named annotations, it is faster to call {@link #getAnnotationInfo()},
+     * and then get the named annotations from the returned {@link AnnotationInfoList}, so that the returned list
+     * doesn't have to be built multiple times.
+     *
+     * @param annotationName
+     *            The annotation name.
+     * @return An {@link AnnotationInfo} object representing the named annotation on this class, or null if the
+     *         class does not have the named annotation.
+     */
+    public AnnotationInfo getAnnotationInfo(final String annotationName) {
+        return getAnnotationInfo().get(annotationName);
+    }
+
+    /**
+     * Get the {@link Repeatable} annotation on this class, or the empty list if the class does not have the
+     * annotation.
+     *
+     * <p>
+     * Also handles the {@link Inherited} meta-annotation, which causes an annotation to annotate a class and all of
+     * its subclasses.
+     *
+     * <p>
+     * Note that if you need to get multiple annotations, it is faster to call {@link #getAnnotationInfo()}, and
+     * then get the annotations from the returned {@link AnnotationInfoList}, so that the returned list doesn't have
+     * to be built multiple times.
+     *
+     * @param annotation
+     *            The annotation.
+     * @return An {@link AnnotationInfoList} of all instances of the annotation on this class, or the empty list if
+     *         the class does not have the annotation.
+     */
+    public AnnotationInfoList getAnnotationInfoRepeatable(final Class<? extends Annotation> annotation) {
+        Assert.isAnnotation(annotation);
+        return getAnnotationInfoRepeatable(annotation.getName());
+    }
+
+    /**
+     * Get the named {@link Repeatable} annotation on this class, or the empty list if the class does not have the
+     * named annotation.
+     *
+     * <p>
+     * Also handles the {@link Inherited} meta-annotation, which causes an annotation to annotate a class and all of
+     * its subclasses.
+     *
+     * <p>
+     * Note that if you need to get multiple named annotations, it is faster to call {@link #getAnnotationInfo()},
+     * and then get the named annotations from the returned {@link AnnotationInfoList}, so that the returned list
+     * doesn't have to be built multiple times.
+     *
+     * @param annotationName
+     *            The annotation name.
+     * @return An {@link AnnotationInfoList} of all instances of the named annotation on this class, or the empty
+     *         list if the class does not have the named annotation.
+     */
+    public AnnotationInfoList getAnnotationInfoRepeatable(final String annotationName) {
+        return getAnnotationInfo().getRepeatable(annotationName);
+    }
+
+    /**
+     * Get the default parameter values for this annotation, if this is an annotation class.
+     *
+     * @return A list of {@link AnnotationParameterValue} objects for each of the default parameter values for this
+     *         annotation, if this is an annotation class with default parameter values, otherwise the empty list.
+     */
+    public AnnotationParameterValueList getAnnotationDefaultParameterValues() {
+]]></codefragment>
+   </duplication>
+</pmd-cpd>

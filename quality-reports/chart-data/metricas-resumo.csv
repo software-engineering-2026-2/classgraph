@@ -1,0 +1,36 @@
+source,level,metric,count,mean,median,min,max,p90
+CK class.csv,class,loc,270,97.5074,24,2,1406,243
+CK class.csv,class,wmc,270,28.4111,7,0,442,74
+CK class.csv,class,cbo,270,5.1852,3,0,45,13
+CK class.csv,class,cboModified,270,9.4889,5.5,0,90,24
+CK class.csv,class,fanin,270,4.3037,1,0,73,12
+CK class.csv,class,fanout,270,5.1852,3,0,45,13
+CK class.csv,class,dit,270,1.4963,1,1,7,3
+CK class.csv,class,noc,270,0.137,0,0,8,0
+CK class.csv,class,rfc,270,14.9333,5,0,191,42
+CK class.csv,class,lcom,270,84.4,0,0,13617,87
+CK class.csv,class,lcom*,270,0.3309,0,0,1,0.9085
+CK class.csv,class,tcc,173,-0.0867,0,-1,0,0
+CK class.csv,class,lcc,173,-0.0867,0,-1,0,0
+CK class.csv,class,nosi,270,4.9296,1,0,63,16
+CK class.csv,class,totalMethodsQty,270,7.7704,4,0,170,18
+CK class.csv,class,totalFieldsQty,270,2.8963,1,0,44,7
+CK class.csv,class,visibleMethodsQty,270,6.9148,3,0,156,16
+CK class.csv,class,maxNestedBlocksQty,270,1.8444,1,0,10,5
+CK method.csv,method,loc,2121,11.2574,5,1,362,23
+CK method.csv,method,wmc,2121,3.6167,1,1,114,7
+CK method.csv,method,parametersQty,2121,1.1466,1,0,14,3
+CK method.csv,method,maxNestedBlocksQty,2121,0.8859,0,0,10,3
+derivada,class,methodsQty,270,7.8556,4,0,170,18
+derivada,class,methodsLocTotal,261,91.4828,22,1,1334,222
+derivada,class,methodsLocMean,261,9.5414,5.3333,1,108,20.6667
+derivada,class,methodsLocMax,261,27.2261,10,1,362,66
+derivada,class,methodsWmcTotal,261,29.3908,8,1,442,74
+derivada,class,methodsWmcMean,261,3.1559,1.7619,1,29,7
+derivada,class,methodsWmcMax,261,9.1686,3,1,114,26
+derivada,class,methodsMaxParameters,261,2.6284,2,0,14,5
+cloc,file,code,141,194.3404,132,4,1581,455
+cloc,file,comment,141,177.9433,122,30,2126,315
+cloc,file,blank,141,28.844,21,1,281,55
+cloc,file,total,141,401.1277,274,37,3988,763
+cloc,file,commentDensity,141,0.5267,0.5281,0.2176,0.8976,0.71

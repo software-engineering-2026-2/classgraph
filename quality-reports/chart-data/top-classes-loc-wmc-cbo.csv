@@ -1,0 +1,15 @@
+class,file,loc,wmc,cbo,fanout,lcom*,totalMethodsQty,totalFieldsQty,top_by
+io.github.classgraph.ClassInfo,src/main/java/io/github/classgraph/ClassInfo.java,1406,442,45,45,0.979902,170,36,loc#1;wmc#1;cbo#1
+io.github.classgraph.Classfile,src/main/java/io/github/classgraph/Classfile.java,1352,401,39,39,0.86842126,27,38,loc#2;wmc#2;cbo#3
+io.github.classgraph.ScanResult,src/main/java/io/github/classgraph/ScanResult.java,877,265,37,37,0.9,70,23,loc#3;wmc#3;cbo#4
+nonapi.io.github.classgraph.fastzipfilereader.NestedJarHandler,src/main/java/nonapi/io/github/classgraph/fastzipfilereader/NestedJarHandler.java,705,114,22,22,0.908467,19,23,loc#4;cbo#8
+io.github.classgraph.ClassGraph,src/main/java/io/github/classgraph/ClassGraph.java,647,153,25,25,0.87662345,88,7,loc#5;wmc#9;cbo#5
+nonapi.io.github.classgraph.utils.FileUtils,src/main/java/nonapi/io/github/classgraph/utils/FileUtils.java,636,179,8,8,0.9171123,34,11,loc#6;wmc#6
+io.github.classgraph.MethodInfo,src/main/java/io/github/classgraph/MethodInfo.java,621,206,24,24,0.9238095,35,12,loc#7;wmc#4;cbo#6
+io.github.classgraph.Scanner,src/main/java/io/github/classgraph/Scanner.java,614,139,40,40,0.7928995,13,13,loc#8;cbo#2
+nonapi.io.github.classgraph.fastzipfilereader.LogicalZipFile,src/main/java/nonapi/io/github/classgraph/fastzipfilereader/LogicalZipFile.java,582,191,13,13,0.8571429,7,25,loc#9;wmc#5
+io.github.classgraph.ObjectTypedValueWrapper,src/main/java/io/github/classgraph/ObjectTypedValueWrapper.java,493,175,23,23,0.4825175,13,22,loc#10;wmc#7;cbo#7
+io.github.classgraph.ClasspathElementZip,src/main/java/io/github/classgraph/ClasspathElementZip.java,492,138,20,20,0.85294116,17,8,cbo#10
+io.github.classgraph.GraphvizDotfileGenerator,src/main/java/io/github/classgraph/GraphvizDotfileGenerator.java,469,146,17,17,0.82,10,5,wmc#10
+nonapi.io.github.classgraph.json.JSONDeserializer,src/main/java/nonapi/io/github/classgraph/json/JSONDeserializer.java,465,166,12,12,0.0,10,0,wmc#8
+nonapi.io.github.classgraph.classloaderhandler.ClassLoaderHandlerRegistry,src/main/java/nonapi/io/github/classgraph/classloaderhandler/ClassLoaderHandlerRegistry.java,31,1,21,21,1.0,1,6,cbo#9

@@ -1,0 +1,21 @@
+tool,category,severity,count
+PMD,Code Style,Low,34
+PMD,Code Style,Medium,17
+PMD,Design,Medium,23
+PMD,Error Prone,Medium,110
+PMD,Multithreading,Medium,1
+SpotBugs,BAD_PRACTICE,Low,68
+SpotBugs,BAD_PRACTICE,Medium,47
+SpotBugs,CORRECTNESS,Low,33
+SpotBugs,I18N,High,1
+SpotBugs,MALICIOUS_CODE,High,3
+SpotBugs,MALICIOUS_CODE,Low,6
+SpotBugs,MALICIOUS_CODE,Medium,71
+SpotBugs,MT_CORRECTNESS,Low,1
+SpotBugs,MT_CORRECTNESS,Medium,23
+SpotBugs,PERFORMANCE,High,1
+SpotBugs,PERFORMANCE,Low,27
+SpotBugs,PERFORMANCE,Medium,2
+SpotBugs,SECURITY,Medium,1
+SpotBugs,STYLE,Low,20
+SpotBugs,STYLE,Medium,69

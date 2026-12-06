@@ -1,0 +1,9 @@
+smell,severity,instances,occurrences
+Duplicated Code,Medium,2,5
+Exposed Internal Representation,Medium,1,68
+Inconsistent Synchronization (Race Condition),High,1,13
+Large Class (God Class),High,1,1
+Long Method,High,2,2
+Long Parameter List / Data Clumps,Medium,1,3
+Mutable Global State,High,2,3
+Swallowed Exception (Empty Catch),Medium,2,114

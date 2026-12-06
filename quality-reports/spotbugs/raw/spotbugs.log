@@ -1,0 +1,16 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------< io.github.classgraph:classgraph >-------------------
+[INFO] Building ClassGraph 4.8.196
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spotbugs:4.10.5.0:spotbugs (default-cli) @ classgraph ---
+[INFO] Done SpotBugs Analysis....
+[INFO] Skipping com.github.spotbugs:spotbugs-maven-plugin:4.10.5.0:spotbugs report goal
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  28.282 s
+[INFO] Finished at: 2026-10-29T17:12:27-03:00
+[INFO] ------------------------------------------------------------------------
