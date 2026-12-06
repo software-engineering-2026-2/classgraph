@@ -2,6 +2,14 @@
 
 Análise estática do código de produção (`src/main/java`, 141 arquivos Java), com métricas (CK, cloc), detecção de bugs (SpotBugs), regras de estilo e duplicação (PMD/CPD) e bad smells confirmados manualmente. `src/` e `pom.xml` não foram alterados: os plugins foram invocados pela linha de comando. O plano seguido está em [`PLANO.md`](PLANO.md).
 
+## Branches
+
+- `docs/quality-reports`: handoffs, relatórios e medições (este diretório).
+- `feat/refactorings`: código da Seção 12.
+- `main`: base imutável da entrega (4.8.196, `8f16afe2`).
+
+Código nunca entra em `docs/quality-reports`; relatórios/handoffs nunca entram em `feat/refactorings`. A divisão da Seção 12 está em [`section12/HANDOFF.md`](section12/HANDOFF.md) e o handoff da Parte B (Rafael) em [`section12/HANDOFF-PARTE-B.md`](section12/HANDOFF-PARTE-B.md). A Parte A é de Maria Luisa.
+
 ## Rastreabilidade
 
 | Item | Valor |

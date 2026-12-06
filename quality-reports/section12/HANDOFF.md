@@ -4,6 +4,19 @@ Documento de passagem para quem for executar e escrever a Seção 12 da 3ª entr
 
 Criado em 2026-12-06.
 
+## 0. Modelo de branches e divisão da equipe
+
+| Branch | Papel | Pode conter |
+|---|---|---|
+| `docs/quality-reports` | Handoffs, relatórios, medições e scripts de análise | `quality-reports/**` |
+| `feat/refactorings` | Código da Seção 12 | `src/main/java/**`, testes e, se indispensável, `pom.xml` |
+| `main` | Base imutável da entrega (`8f16afe2`, 4.8.196) | Apenas o release original |
+
+- Código nunca vai para `docs/quality-reports`; handoff/relatório nunca vai para `feat/refactorings`; não commitar em `main`.
+- **Parte A — Maria Luisa:** refatoração do alvo principal `ClasspathOrder.addClasspathEntry`.
+- **Parte B — Rafael:** baseline antes/depois, métricas, tabela, relatório e refatoração complementar opcional. Handoff dedicado em [`HANDOFF-PARTE-B.md`](HANDOFF-PARTE-B.md).
+- Ordem: B começa com o baseline no `8f16afe2` (CP0); A refatora em seguida; B mede o “depois” e fecha o relatório no fim (CP3).
+
 ## 1. Resumo executivo
 
 - Objetivo: refatorar o ClassGraph 4.8.196 para eliminar um problema de manutenibilidade já diagnosticado, com cerca de 100 LOC de mudança e pelo menos 5 refactorings diferentes do catálogo do Fowler.
