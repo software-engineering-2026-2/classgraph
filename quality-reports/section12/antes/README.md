@@ -127,7 +127,10 @@ export PATH="$JAVA_HOME/bin:$PATH"
 
 - **Metrics produção-only:** pedido ao Kayamori; o XML atual é auxiliar.
   Não preencher a linha “Metrics” da tabela antes/depois com ele.
-- **Script único `comandos-secao12.sh`:** ainda não consolidado; os comandos
-  acima e os logs bastam para reproduzir o “antes” e o “depois”.
+- **Pipeline reproduzível:** `quality-reports/section12/comandos-secao12.sh`
+  roda CK, cloc, Checkstyle, PMD/CPD, SpotBugs e os testes, e chama
+  `scripts/resumo_ferramentas.py` para gerar `achados.csv`/`resumo.txt`.
+  Use `--out` diferente de `section12/antes`; o script bloqueia sobrescrever
+  o baseline.
 - **Testes de caracterização / `EmptyCatchBlock` / PR:** decisões em aberto,
   registradas no `HANDOFF-PARTE-A.md` e no `HANDOFF.md`.

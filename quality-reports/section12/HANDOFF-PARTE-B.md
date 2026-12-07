@@ -164,27 +164,29 @@ Referências já existentes:
 - `quality-reports/README.md` — versões, escopo e limitações.
 - `quality-reports/gerar-resumos.py` — gera CSVs e resumos a partir dos dados brutos.
 
-O script atual grava em `quality-reports/{metrics,pmd,spotbugs}`. Para a Seção 12, crie na branch `docs/quality-reports`:
+O script atual grava em `quality-reports/{metrics,pmd,spotbugs}`. Para a Seção 12, o pipeline está em:
 
 ```text
 quality-reports/section12/comandos-secao12.sh
+quality-reports/section12/scripts/resumo_ferramentas.py
 ```
 
-Contrato sugerido:
+Contrato implementado:
 
 ```bash
 bash quality-reports/section12/comandos-secao12.sh \
   --repo <worktree-ou-clone-com-src-e-pom> \
-  --out  <worktree-docs>/quality-reports/section12/antes
+  --out  <worktree-docs>/quality-reports/section12/antes \
+  --label "BASELINE 4.8.196"
 ```
 
 - `--repo` aponta para o código a medir: no “antes”, a própria `docs/quality-reports` (código em `8f16afe2`); no “depois”, o worktree `feat/refactorings` integrado.
-- `--out` aponta para `section12/antes` ou `section12/depois`.
-- O script deve rodar CK, cloc, Checkstyle, PMD/CPD, SpotBugs e o Metrics plugin com as mesmas versões/opções do “antes” e do “depois”.
-- Salvar logs em `<out>/raw/`.
+- `--out` aponta para `section12/antes` ou `section12/depois`; o script bloqueia sobrescrever `section12/antes`.
+- O script roda CK, cloc, Checkstyle, PMD/CPD, SpotBugs e os testes; salva logs em `<out>/{comportamento,ck,cloc,checkstyle,pmd,spotbugs}` e chama `scripts/resumo_ferramentas.py` para gerar `achados.csv`/`resumo.txt`.
+- O plugin Eclipse Metrics é externo (Kayamori); o script não o executa.
 - Nunca inventar valores; ausências devem ser registradas como “não disponível”.
 
-Pendências de configuração (ver seção 8): Checkstyle bruto/configuração da Seção 10.3 e baseline do Metrics plugin. Se não chegarem, regenerar com as ferramentas e documentar a limitação.
+Pendência restante: o rerun produção-only do Metrics (Kayamori). Checkstyle e demais ferramentas já foram reproduzidos no baseline.
 
 ## 7. Tarefas da Parte B (checklist)
 
@@ -241,6 +243,7 @@ Regras:
 
 - `quality-reports/section12/antes/` com comportamento e métricas brutas do `8f16afe2` — **pronto** (exceto Metrics produção-only).
 - `quality-reports/section12/depois/` com as mesmas métricas no branch integrado.
+- Pipeline reproduzível: `quality-reports/section12/comandos-secao12.sh` + `scripts/resumo_ferramentas.py`.
 - Tabela §7 do `HANDOFF.md` preenchida, com análise crítica.
 - Relatório da Seção 12 com 12.1 (uma subseção por modificação, com diff) e 12.2 (ferramentas e relatórios).
 - Diffs por commit e diff final `8f16afe2..HEAD`.
@@ -251,7 +254,7 @@ Regras:
 
 - Contexto geral: `quality-reports/section12/HANDOFF.md`.
 - Relatórios da Seção 10: `quality-reports/bad-smells/`, `quality-reports/pmd/`, `quality-reports/spotbugs/`, `quality-reports/metrics/`.
-- Reprodução: `quality-reports/comandos.sh`, `quality-reports/gerar-resumos.py`, `quality-reports/README.md`.
+- Reprodução: `quality-reports/section12/comandos-secao12.sh`, `quality-reports/section12/scripts/`, `quality-reports/comandos.sh`, `quality-reports/README.md`.
 - Fork do curso: `https://github.com/software-engineering-2026-2/classgraph`.
 - Upstream: `https://github.com/classgraph/classgraph`.
 
@@ -278,6 +281,13 @@ cd ../classgraph-docs
 cd ../classgraph-code
 ./mvnw -B -DskipTests compile
 ./mvnw -B test
+
+# Pipeline completo (script fica no worktree de docs)
+cd ../classgraph-docs
+bash quality-reports/section12/comandos-secao12.sh \
+  --repo ../classgraph-code \
+  --out quality-reports/section12/depois \
+  --label "DEPOIS"
 
 # Relatórios: commitar apenas em docs/quality-reports
 cd ../classgraph-docs

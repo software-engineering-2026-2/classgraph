@@ -83,7 +83,7 @@ A Seção 10 não é o “antes” da Seção 12. Ela é a fonte dos sintomas, d
 | Metrics plugin baseline 4.8.196 | Comparação antes/depois no mesmo escopo | `quality-reports/section12/antes/metrics/` | AUXILIAR — XML de escopo amplo; rerun produção-only pendente |
 | Metrics plugin depois, 4.8.196 | Comparação | a gerar após a refatoração | PENDENTE |
 | Definição do escopo (pacotes/classes) | Garantir mesma configuração | seção 6 deste handoff | CONFIRMADO — produção-only (`src/main/java`); Metrics produção-only pendente |
-| Versões e comandos de todas as ferramentas | Reprodutibilidade | `quality-reports/README.md`, `quality-reports/comandos.sh` | parcial |
+| Versões e comandos de todas as ferramentas | Reprodutibilidade | `section12/comandos-secao12.sh`, `section12/scripts/`, `quality-reports/README.md` | disponível |
 | Testes/cobertura da Seção 11 | Preservação de comportamento | não estão neste checkout; há a suíte de 776 testes | PENDENTE, se aplicável |
 
 ### Direção de uso da Seção 10
@@ -183,6 +183,7 @@ A Seção 10 não é o “antes” da Seção 12. Ela é a fonte dos sintomas, d
 - CONCLUÍDO: Checkstyle bruto (XML/HTML/CSV), configuração e resumo em `section12/antes/checkstyle/` (418 warnings; alvo 7).
 - CONCLUÍDO: baseline de comportamento no `8f16afe2`: compilação OK; suíte 776/0/0/7; direcionados 15/0/0/3.
 - CONCLUÍDO: baseline CK, PMD, SpotBugs e cloc em `section12/antes/`.
+- CONCLUÍDO: pipeline reproduzível em `section12/comandos-secao12.sh` + `section12/scripts/resumo_ferramentas.py`.
 - CONFIRMADO: escopo produção-only (`src/main/java`), sem testes/dependências.
 - PENDENTE: rerun produção-only do Metrics no 4.8.196 (Kayamori); o XML atual é auxiliar e inclui testes.
 - PENDENTE: Metrics depois da refatoração (a gerar, mesmo escopo do rerun).
