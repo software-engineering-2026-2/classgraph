@@ -1,0 +1,30 @@
+SECAO 12 - COMPORTAMENTO - BASELINE CLASSGRAPH 4.8.196
+========================================================================
+Data (UTC): 2026-12-07T18:35Z
+Branch: docs/quality-reports
+HEAD dos docs: 7c88498996ce0c4b76805b96d86acc48eef900cc
+Codigo medido: 8f16afe2 (main / tag classgraph-4.8.196); src/ e pom.xml sem alteracoes
+JDK: Temurin 17.0.21.1 (/tmp/opencode/jdk17)
+Maven: 3.9.16 (Maven Wrapper do projeto)
+
+COMPILACAO
+  Comando: ./mvnw -B -DskipTests compile
+  Resultado: BUILD SUCCESS; 141 arquivos compilados com release 8.
+  Log: compile.log
+
+SUITE COMPLETA
+  Comando: ./mvnw -B test
+  Resultado: Tests run: 776, Failures: 0, Errors: 0, Skipped: 7; BUILD SUCCESS.
+  Log: test.log
+  Observacao: os 7 skips sao pre-existentes/ambiente (ClasspathFinderTest: 3,
+  Issue939Test: 2, SystemJarFinderTest: 1, Issue704Test: 1), nao falhas.
+
+TESTES DIRECIONADOS AO ALVO
+  Comando:
+    ./mvnw -B -Dtest=ClasspathOrderTest,ClasspathFinderTest,ClassLoaderFinderOrderTest,ClasspathOrderEquinoxSystemBundlesTest test
+  Resultado: Tests run: 15, Failures: 0, Errors: 0, Skipped: 3; BUILD SUCCESS.
+  Log: testes-direcionados.log
+
+CRITERIO PARA A PARTE A
+  O "depois" deve manter 0 failures e 0 errors. Qualquer falha nova e regressao.
+  Os 7 skips da suite completa sao o baseline esperado de skips.

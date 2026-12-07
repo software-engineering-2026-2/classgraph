@@ -1,0 +1,27 @@
+SECAO 12 - PMD - BASELINE CLASSGRAPH 4.8.196
+========================================================================
+PMD version: 7.17.0
+Total de achados: 185
+
+Achados por regra:
+  EmptyCatchBlock                          103
+  UselessOverridingMethod                  21
+  UnnecessaryFullyQualifiedName            18
+  UselessParentheses                       13
+  UnnecessaryModifier                      11
+  AvoidUsingOctalValues                    6
+  EmptyControlStatement                    5
+  UnnecessaryImport                        3
+  CollapsibleIfStatements                  2
+  UnnecessaryReturn                        1
+  AvoidThreadGroup                         1
+  JumbledIncrementer                       1
+
+Alvo: ClasspathOrder.addClasspathEntry (linhas 377-606)
+------------------------------------------------------------------------
+  linha  427-429  EmptyCatchBlock              Avoid empty catch blocks
+  linha  443-445  EmptyCatchBlock              Avoid empty catch blocks
+  linha  450-452  CollapsibleIfStatements      This if statement could be combined with its parent
+  linha  588-590  EmptyCatchBlock              Avoid empty catch blocks
+
+CSV: achados.csv

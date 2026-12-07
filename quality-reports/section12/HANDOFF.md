@@ -4,6 +4,8 @@ Documento de passagem para quem for executar e escrever a Seção 12 da 3ª entr
 
 Criado em 2026-12-06.
 
+> **Status 2026-12-07:** baseline “antes” concluído em `section12/antes/` (exceto o rerun produção-only do Metrics). Ver [`HANDOFF-PARTE-A.md`](HANDOFF-PARTE-A.md) para a Parte A e [`antes/README.md`](antes/README.md) para o índice dos artefatos.
+
 ## 0. Modelo de branches e divisão da equipe
 
 | Branch | Papel | Pode conter |
@@ -13,7 +15,7 @@ Criado em 2026-12-06.
 | `main` | Base imutável da entrega (`8f16afe2`, 4.8.196) | Apenas o release original |
 
 - Código nunca vai para `docs/quality-reports`; handoff/relatório nunca vai para `feat/refactorings`; não commitar em `main`.
-- **Parte A — Maria Luisa:** refatoração do alvo principal `ClasspathOrder.addClasspathEntry`.
+- **Parte A — Maria Luisa:** refatoração do alvo principal `ClasspathOrder.addClasspathEntry`. Handoff dedicado em [`HANDOFF-PARTE-A.md`](HANDOFF-PARTE-A.md).
 - **Parte B — Rafael:** baseline antes/depois, métricas, tabela, relatório e refatoração complementar opcional. Handoff dedicado em [`HANDOFF-PARTE-B.md`](HANDOFF-PARTE-B.md).
 - Ordem: B começa com o baseline no `8f16afe2` (CP0); A refatora em seguida; B mede o “depois” e fecha o relatório no fim (CP3).
 
@@ -33,9 +35,9 @@ Criado em 2026-12-06.
 - Branch base: `main`.
 - Working tree: apenas `quality-reports/` não rastreado; `src/` e `pom.xml` sem alterações.
 - Restrição explícita: usar sempre o 4.8.196. Ignorar o checkout 5.0.0-SNAPSHOT e o módulo `classgraph-classpath`.
-- Java: o `pom.xml` exige JDK 8–20 (`requireJavaVersion [1.8,21)`). O ambiente atual só tem JDK 21/25; é preciso instalar um JDK 17 (por exemplo em `/tmp/opencode/jdk17`) e exportar `JAVA_HOME` antes de compilar ou rodar testes.
+- Java: o `pom.xml` exige JDK 8–20 (`requireJavaVersion [1.8,21)`). O baseline usou Temurin 17.0.21.1 em `/tmp/opencode/jdk17` (exporte `JAVA_HOME` e `PATH` antes de compilar/testar). O Checkstyle 14.3.0 exige JDK 21 (`/usr/lib/jvm/java-21-openjdk-amd64`) e é rodado à parte; não misture com o build/testes.
 - Maven Wrapper: 3.9.16.
-- Suíte de testes: 386 arquivos em `src/test/java`.
+- Suíte de testes: 386 arquivos em `src/test/java`; o baseline executou 776 testes (0 falhas).
 
 ## 3. Alvo principal e motivação por smell
 
@@ -77,12 +79,12 @@ A Seção 10 não é o “antes” da Seção 12. Ela é a fonte dos sintomas, d
 | Relatório PMD + `achados.csv` + XML | Motivar `EmptyCatchBlock` e `CollapsibleIfStatements` | `quality-reports/pmd/` | disponível |
 | Relatório SpotBugs + `achados.csv` + XML | Motivar `NP_LOAD_OF_KNOWN_NULL_VALUE` | `quality-reports/spotbugs/` | disponível |
 | CK `class.csv`/`method.csv` + resumo | Baseline de WMC/LOC/aninhamento e comparação | `quality-reports/metrics/` | disponível |
-| Checkstyle bruto (XML/HTML/CSV) + configuração/versão | Motivar `CyclomaticComplexity`/`NPathComplexity`/`MethodLength` e comparar | apenas a tabela na `3ª Entrega.pdf`, Seção 10.3 | PENDENTE — Rafael envia depois |
-| Metrics plugin baseline 4.8.196 | Comparação antes/depois no mesmo escopo | não existe; a tabela 10.1 é do 5.0 | PENDENTE — Rafael envia depois |
+| Checkstyle bruto (XML/HTML/CSV) + configuração/versão | Motivar `CyclomaticComplexity`/`NPathComplexity`/`MethodLength` e comparar | `quality-reports/section12/antes/checkstyle/` | CONCLUÍDO — 418 warnings; alvo em `resumo.txt` |
+| Metrics plugin baseline 4.8.196 | Comparação antes/depois no mesmo escopo | `quality-reports/section12/antes/metrics/` | AUXILIAR — XML de escopo amplo; rerun produção-only pendente |
 | Metrics plugin depois, 4.8.196 | Comparação | a gerar após a refatoração | PENDENTE |
-| Definição do escopo (pacotes/classes) | Garantir mesma configuração | a definir; sugestão na seção 6 | PENDENTE de confirmação |
+| Definição do escopo (pacotes/classes) | Garantir mesma configuração | seção 6 deste handoff | CONFIRMADO — produção-only (`src/main/java`); Metrics produção-only pendente |
 | Versões e comandos de todas as ferramentas | Reprodutibilidade | `quality-reports/README.md`, `quality-reports/comandos.sh` | parcial |
-| Testes/cobertura da Seção 11 | Preservação de comportamento | não estão neste checkout; há a suíte de 386 testes | PENDENTE, se aplicável |
+| Testes/cobertura da Seção 11 | Preservação de comportamento | não estão neste checkout; há a suíte de 776 testes | PENDENTE, se aplicável |
 
 ### Direção de uso da Seção 10
 
@@ -101,23 +103,26 @@ A Seção 10 não é o “antes” da Seção 12. Ela é a fonte dos sintomas, d
 - Medir o “antes” no commit `8f16afe2`, com a árvore limpa, antes de qualquer alteração.
 - Medir o “depois” na branch de refatoração, com o mesmo JDK, a mesma versão das ferramentas, as mesmas opções e as mesmas exclusões (testes e código gerado).
 - Guardar os relatórios brutos em `quality-reports/section12/antes/` e `quality-reports/section12/depois/`.
-- Ferramentas e versões de referência: Checkstyle 14.3.0 (`maven-checkstyle-plugin` 3.6.0), PMD/CPD 7.17.0 (`maven-pmd-plugin` 3.28.0), SpotBugs 4.10.5 (`spotbugs-maven-plugin` 4.10.5.0), CK 0.7.0, cloc 2.11, Maven 3.9.16, JDK 8–20 (preferir 17).
+- Ferramentas e versões de referência: Checkstyle 14.3.0 (`maven-checkstyle-plugin` 3.6.0, exige JDK 21), PMD/CPD 7.17.0 (`maven-pmd-plugin` 3.28.0), SpotBugs 4.10.5 (`spotbugs-maven-plugin` 4.10.5.0), CK 0.7.0, cloc 2.12 (o histórico usava 2.11), Maven 3.9.16, JDK 17.
 
 ## 7. Template da tabela de métricas
 
 | Nível | Métrica | Antes (4.8.196) | Depois | Δ | Leitura |
 |---|---|---|---|---|---|
-| Projeto | TLOC / NCSS | PENDENTE | | | |
-| Projeto | NOC / NOI / ciclos | PENDENTE | | | |
-| Pacote | CA / CE | PENDENTE | | | |
-| Pacote | RMI / RMA / RMD | PENDENTE | | | |
-| Classe | WMC / NOM / LCOM / NOF | PENDENTE | | | |
-| Classe | DIT / NSC | PENDENTE | | | |
-| Método | VG / NBD / PAR / MLOC | PENDENTE | | | |
+| Projeto | TLOC / NCSS | 27.402 (cloc) / PENDENTE (NCSS) | | | |
+| Projeto | NOC / NOI / ciclos | PENDENTE (Metrics) | | | |
+| Pacote | CA / CE | PENDENTE (Metrics) | | | |
+| Pacote | RMI / RMA / RMD | PENDENTE (Metrics) | | | |
+| Classe | WMC / NOM / LCOM / NOF | 134 / 13 / 0,7912 / 7 (CK) | | | |
+| Classe | DIT / NSC | 1 / PENDENTE (NSC via Metrics) | | | |
+| Método | VG / NBD / PAR / MLOC | 72 (Checkstyle) / PENDENTE / 4 (CK) / 189 (CK) | | | |
 | Alvo | WMC, LOC e aninhamento do `addClasspathEntry` (CK) | 72 / 189 / 6 | | | |
-| Alvo | Ciclomática / NPath / linhas (Checkstyle) | 72 / ≈8,2×10⁸ / 229 | | | |
+| Alvo | Ciclomática / NPath / linhas (Checkstyle) | 72 / 817.240.320 / 229 | | | |
 | Alvo | PMD `EmptyCatchBlock` / `CollapsibleIfStatements` | 3 / 1 | | | |
 | Alvo | SpotBugs `NP_LOAD_OF_KNOWN_NULL_VALUE` | 1 | | | |
+
+> As linhas “PENDENTE (Metrics)” dependem do rerun produção-only do plugin
+> Metrics. Os demais valores já vêm do baseline em `section12/antes/`.
 
 ## 8. Como interpretar as métricas
 
@@ -129,8 +134,8 @@ A Seção 10 não é o “antes” da Seção 12. Ela é a fonte dos sintomas, d
 
 ## 9. Plano de execução e checkpoints
 
-1. Pré-requisitos: instalar/prover JDK 8–20 (preferir 17), exportar `JAVA_HOME`, confirmar `./mvnw -v` e a árvore limpa em `main`.
-2. Criar a branch `secao12/refatoracao-classpath-order` a partir de `8f16afe2`.
+1. Pré-requisitos: JDK 17 já disponível em `/tmp/opencode/jdk17` (exportar `JAVA_HOME`); confirmar `./mvnw -v` e a árvore limpa em `feat/refactorings` a partir de `8f16afe2`.
+2. Criar/confirmar a branch `feat/refactorings` a partir de `8f16afe2`.
 3. Baseline de comportamento: `./mvnw -B -DskipTests compile`; testes direcionados (`ClasspathOrderTest`, `ClasspathFinderTest`, `ClassLoaderFinderOrderTest`, `ClasspathOrderEquinoxSystemBundlesTest`); suíte completa `./mvnw -B test`. Registrar falhas pré-existentes.
 4. Baseline de métricas e ferramentas no 4.8.196, no escopo definido; salvar em `quality-reports/section12/antes/`.
 5. Refatorações incrementais, uma commitável por vez, compilando e rodando os testes direcionados a cada passo:
@@ -138,7 +143,7 @@ A Seção 10 não é o “antes” da Seção 12. Ela é a fonte dos sintomas, d
    - Commit 2: extrair `passesFilters(...)` e consolidar as condições de filtro.
    - Commit 3: extrair o ramo URL-like (`addUrlLikeClasspathEntry`) com guard clauses.
    - Commit 4: extrair o ramo wildcard (`addWildcardedDirEntries`) com guard clauses.
-   - Commit 5: extrair o ramo padrão (`addStandardClasspathEntry`), trocar temps por queries/varáveis explicativas e corrigir o `CollapsibleIfStatements`.
+   - Commit 5: extrair o ramo padrão (`addStandardClasspathEntry`), trocar temps por queries/variáveis explicativas e confirmar que o `CollapsibleIfStatements` sumiu.
    - Commit 6 (opcional): `Extract Class` ou refatorar `handleRepeatableAnnotations` se o tamanho ou a quantidade de refactorings ainda não fechar.
 6. Preservação de comportamento: rodar a suíte completa de novo e comparar com o baseline; preservar literalmente as mensagens de log; se necessário, adicionar testes de caracterização para wildcard, duplicatas e formas URL/URI/File/Path.
 7. Verificação pós-refatoração: rerodar CK, Checkstyle, PMD e SpotBugs no arquivo/pacote alterado; receber o Metrics depois; preencher a tabela da seção 7.
@@ -165,7 +170,7 @@ A Seção 10 não é o “antes” da Seção 12. Ela é a fonte dos sintomas, d
 
 ## 12. Decisões abertas e riscos
 
-- JDK: sem JDK 8–20 o build não passa no enforcer; instalar antes.
+- JDK: JDK 17 disponível em `/tmp/opencode/jdk17`; em outra máquina, instalar um JDK 8–20 (preferir 17). Checkstyle exige JDK 21.
 - ~100 LOC: extração de método tende a dar churn alto e delta líquido baixo. Checkpoint após o commit 5: medir; se o critério for delta líquido e estiver longe de 100, complementar com `handleRepeatableAnnotations` ou `Extract Class`.
 - Escopo do Metrics: o baseline de 4.8.196 precisa ser o mesmo do depois; a tabela da Seção 10.1 (5.0) não serve como “antes”.
 - Logs: são comportamento observável; preservar as mensagens.
@@ -175,12 +180,14 @@ A Seção 10 não é o “antes” da Seção 12. Ela é a fonte dos sintomas, d
 
 ## 13. Pendências explícitas
 
-- PENDENTE: baseline do Metrics no 4.8.196, no escopo definido (Rafael envia depois).
-- PENDENTE: Checkstyle bruto (XML/HTML/CSV) e configuração/versão usadas na Seção 10.3 (Rafael envia depois).
-- PENDENTE: Metrics depois da refatoração (a gerar).
-- PENDENTE: confirmação do escopo do baseline (pacote `nonapi.io.github.classgraph.classpath` ou classe `ClasspathOrder` isolada).
+- CONCLUÍDO: Checkstyle bruto (XML/HTML/CSV), configuração e resumo em `section12/antes/checkstyle/` (418 warnings; alvo 7).
+- CONCLUÍDO: baseline de comportamento no `8f16afe2`: compilação OK; suíte 776/0/0/7; direcionados 15/0/0/3.
+- CONCLUÍDO: baseline CK, PMD, SpotBugs e cloc em `section12/antes/`.
+- CONFIRMADO: escopo produção-only (`src/main/java`), sem testes/dependências.
+- PENDENTE: rerun produção-only do Metrics no 4.8.196 (Kayamori); o XML atual é auxiliar e inclui testes.
+- PENDENTE: Metrics depois da refatoração (a gerar, mesmo escopo do rerun).
 - PENDENTE: decisão sobre testes de caracterização, empty catches e PR.
-- PENDENTE: disponibilidade de JDK 8–20 no ambiente.
+- CONCLUÍDO: JDK 17 disponível em `/tmp/opencode/jdk17`; Checkstyle usa JDK 21.
 
 ## 14. Links e caminhos
 

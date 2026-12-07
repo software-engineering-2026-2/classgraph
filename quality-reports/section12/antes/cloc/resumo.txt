@@ -1,0 +1,10 @@
+SECAO 12 - CLOC - BASELINE CLASSGRAPH 4.8.196
+========================================================================
+cloc 2.12 (o baseline historico usava 2.11; desvio registrado)
+Escopo: src/main/java
+Comando: /tmp/opencode/cloc src/main/java
+
+Java: 141 arquivos, 4.067 linhas em branco, 25.090 comentarios, 27.402 linhas de codigo.
+Total: 141 arquivos, 27.402 linhas de codigo.
+
+Arquivos gerados: cloc-main.txt, cloc-summary.csv, cloc-by-file.csv, cloc.log

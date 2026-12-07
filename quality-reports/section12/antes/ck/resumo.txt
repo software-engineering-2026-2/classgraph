@@ -1,0 +1,56 @@
+SECAO 12 - CK - BASELINE CLASSGRAPH 4.8.196
+========================================================================
+CK 0.7.0; escopo: src/main/java
+
+CLASSE ALVO: nonapi.io.github.classgraph.classpath.ClasspathOrder
+  wmc                      134
+  dit                      1
+  noc                      0
+  rfc                      49
+  lcom                     22
+  lcom*                    0.7912088
+  totalMethodsQty          13
+  totalFieldsQty           7
+  loc                      379
+  maxNestedBlocksQty       6
+  anonymousClassesQty      0
+  innerClassesQty          1
+
+METODO ALVO: addClasspathEntry(Object, ClassLoader, ScanSpec, LogNode)
+  line                     378
+  wmc                      72
+  loc                      189
+  parametersQty            4
+  comparisonsQty           23
+  loopQty                  1
+  tryCatchQty              6
+  maxNestedBlocksQty       6
+  variablesQty             16
+  methodsInvokedQty        28
+  logStatementsQty         0
+
+TOP 10 CLASSES POR WMC
+  WMC= 442  LOC=1406  io.github.classgraph.ClassInfo
+  WMC= 401  LOC=1352  io.github.classgraph.Classfile
+  WMC= 265  LOC= 877  io.github.classgraph.ScanResult
+  WMC= 206  LOC= 621  io.github.classgraph.MethodInfo
+  WMC= 191  LOC= 582  nonapi.io.github.classgraph.fastzipfilereader.LogicalZipFile
+  WMC= 179  LOC= 636  nonapi.io.github.classgraph.utils.FileUtils
+  WMC= 175  LOC= 493  io.github.classgraph.ObjectTypedValueWrapper
+  WMC= 166  LOC= 465  nonapi.io.github.classgraph.json.JSONDeserializer
+  WMC= 153  LOC= 647  io.github.classgraph.ClassGraph
+  WMC= 146  LOC= 469  io.github.classgraph.GraphvizDotfileGenerator
+
+TOP 10 CLASSES POR LOC
+  LOC=1406  WMC= 442  io.github.classgraph.ClassInfo
+  LOC=1352  WMC= 401  io.github.classgraph.Classfile
+  LOC= 877  WMC= 265  io.github.classgraph.ScanResult
+  LOC= 705  WMC= 114  nonapi.io.github.classgraph.fastzipfilereader.NestedJarHandler
+  LOC= 647  WMC= 153  io.github.classgraph.ClassGraph
+  LOC= 636  WMC= 179  nonapi.io.github.classgraph.utils.FileUtils
+  LOC= 621  WMC= 206  io.github.classgraph.MethodInfo
+  LOC= 614  WMC= 139  io.github.classgraph.Scanner
+  LOC= 582  WMC= 191  nonapi.io.github.classgraph.fastzipfilereader.LogicalZipFile
+  LOC= 493  WMC= 175  io.github.classgraph.ObjectTypedValueWrapper
+
+Arquivos brutos: class.csv, method.csv, ck.log

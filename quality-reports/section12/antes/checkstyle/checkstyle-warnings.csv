@@ -1,0 +1,419 @@
+arquivo,linha,coluna,severidade,regra,mensagem
+src/main/java/io/github/classgraph/AnnotationClassRef.java,1,0,warning,NewlineAtEndOfFile,File does not end with a newline.
+src/main/java/io/github/classgraph/AnnotationEnumValue.java,1,0,warning,NewlineAtEndOfFile,File does not end with a newline.
+src/main/java/io/github/classgraph/AnnotationInfo.java,130,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 26 (max allowed is 15).
+src/main/java/io/github/classgraph/AnnotationInfo.java,130,5,warning,NPathComplexity,"NPath Complexity is 38,916 (max allowed is 200)."
+src/main/java/io/github/classgraph/AnnotationInfo.java,287,0,warning,LineLength,Line is longer than 116 characters (found 139).
+src/main/java/io/github/classgraph/AnnotationInfo.java,349,9,warning,CyclomaticComplexity,Cyclomatic Complexity is 41 (max allowed is 15).
+src/main/java/io/github/classgraph/AnnotationInfo.java,349,9,warning,JavaNCSS,NCSS for this method is 112 (max allowed is 80).
+src/main/java/io/github/classgraph/AnnotationInfo.java,349,9,warning,MethodLength,Method invoke length is 133 lines (max allowed is 100).
+src/main/java/io/github/classgraph/AnnotationInfo.java,349,9,warning,NPathComplexity,"NPath Complexity is 4,070 (max allowed is 200)."
+src/main/java/io/github/classgraph/AnnotationInfoList.java,199,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 17 (max allowed is 15).
+src/main/java/io/github/classgraph/AnnotationInfoList.java,224,33,warning,NestedIfDepth,Nested if-else depth is 4 (max allowed is 3).
+src/main/java/io/github/classgraph/AnnotationInfoList.java,229,37,warning,NestedIfDepth,Nested if-else depth is 5 (max allowed is 3).
+src/main/java/io/github/classgraph/AnnotationInfoList.java,232,41,warning,NestedIfDepth,Nested if-else depth is 6 (max allowed is 3).
+src/main/java/io/github/classgraph/AnnotationInfoList.java,234,45,warning,NestedIfDepth,Nested if-else depth is 7 (max allowed is 3).
+src/main/java/io/github/classgraph/AnnotationInfoList.java,238,45,warning,NestedIfDepth,Nested if-else depth is 7 (max allowed is 3).
+src/main/java/io/github/classgraph/ArrayClassInfo.java,31,8,warning,UnusedImports,Unused import - java.util.Map.
+src/main/java/io/github/classgraph/ArrayClassInfo.java,32,8,warning,UnusedImports,Unused import - java.util.Set.
+src/main/java/io/github/classgraph/ArrayClassInfo.java,34,8,warning,UnusedImports,Unused import - nonapi.io.github.classgraph.utils.LogNode.
+src/main/java/io/github/classgraph/ArrayTypeSignature.java,1,0,warning,NewlineAtEndOfFile,File does not end with a newline.
+src/main/java/io/github/classgraph/BaseTypeSignature.java,1,0,warning,NewlineAtEndOfFile,File does not end with a newline.
+src/main/java/io/github/classgraph/ClassGraph.java,1,0,warning,FileLength,"File length is 1,988 lines (max allowed is 600)."
+src/main/java/io/github/classgraph/ClassGraph.java,135,49,warning,StaticVariableName,Name 'CIRCUMVENT_ENCAPSULATION' must match pattern '^[a-z][a-zA-Z0-9]*$'.
+src/main/java/io/github/classgraph/ClassGraph.java,1173,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 19 (max allowed is 15).
+src/main/java/io/github/classgraph/ClassGraphClassLoader.java,139,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 48 (max allowed is 15).
+src/main/java/io/github/classgraph/ClassGraphClassLoader.java,139,5,warning,MethodLength,Method findClass length is 168 lines (max allowed is 100).
+src/main/java/io/github/classgraph/ClassGraphClassLoader.java,139,5,warning,NPathComplexity,"NPath Complexity is 86,016,000 (max allowed is 200)."
+src/main/java/io/github/classgraph/ClassGraphClassLoader.java,295,25,warning,NestedIfDepth,Nested if-else depth is 4 (max allowed is 3).
+src/main/java/io/github/classgraph/ClassInfo.java,1,0,warning,FileLength,"File length is 3,988 lines (max allowed is 600)."
+src/main/java/io/github/classgraph/ClassInfo.java,67,1,warning,ClassFanOutComplexity,Class Fan-Out Complexity is 45 (max allowed is 40).
+src/main/java/io/github/classgraph/ClassInfo.java,67,1,warning,JavaNCSS,NCSS for this class is 956 (max allowed is 600).
+src/main/java/io/github/classgraph/ClassInfo.java,371,5,warning,NPathComplexity,NPath Complexity is 384 (max allowed is 200).
+src/main/java/io/github/classgraph/ClassInfo.java,471,0,warning,LineLength,Line is longer than 116 characters (found 118).
+src/main/java/io/github/classgraph/ClassInfo.java,478,0,warning,LineLength,Line is longer than 116 characters (found 117).
+src/main/java/io/github/classgraph/ClassInfo.java,863,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 29 (max allowed is 15).
+src/main/java/io/github/classgraph/ClassInfo.java,863,5,warning,NPathComplexity,NPath Complexity is 360 (max allowed is 200).
+src/main/java/io/github/classgraph/ClassInfo.java,907,39,warning,BooleanExpressionComplexity,Boolean expression complexity is 10 (max allowed is 4).
+src/main/java/io/github/classgraph/ClassInfo.java,964,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 28 (max allowed is 15).
+src/main/java/io/github/classgraph/ClassInfo.java,964,5,warning,NPathComplexity,NPath Complexity is 952 (max allowed is 200).
+src/main/java/io/github/classgraph/ClassInfo.java,981,16,warning,BooleanExpressionComplexity,Boolean expression complexity is 5 (max allowed is 4).
+src/main/java/io/github/classgraph/ClassInfo.java,1828,5,warning,NPathComplexity,NPath Complexity is 280 (max allowed is 200).
+src/main/java/io/github/classgraph/ClassInfo.java,2409,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 17 (max allowed is 15).
+src/main/java/io/github/classgraph/ClassInfo.java,2426,17,warning,BooleanExpressionComplexity,Boolean expression complexity is 6 (max allowed is 4).
+src/main/java/io/github/classgraph/ClassInfo.java,3920,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 26 (max allowed is 15).
+src/main/java/io/github/classgraph/ClassInfo.java,3920,5,warning,NPathComplexity,"NPath Complexity is 115,670 (max allowed is 200)."
+src/main/java/io/github/classgraph/ClassInfoList.java,1,0,warning,FileLength,File length is 886 lines (max allowed is 600).
+src/main/java/io/github/classgraph/ClassRefOrTypeVariableSignature.java,1,0,warning,NewlineAtEndOfFile,File does not end with a newline.
+src/main/java/io/github/classgraph/ClassRefTypeSignature.java,157,0,warning,LineLength,Line is longer than 116 characters (found 117).
+src/main/java/io/github/classgraph/ClassRefTypeSignature.java,202,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 18 (max allowed is 15).
+src/main/java/io/github/classgraph/ClassRefTypeSignature.java,202,5,warning,NPathComplexity,NPath Complexity is 240 (max allowed is 200).
+src/main/java/io/github/classgraph/ClassRefTypeSignature.java,237,20,warning,BooleanExpressionComplexity,Boolean expression complexity is 5 (max allowed is 4).
+src/main/java/io/github/classgraph/ClassRefTypeSignature.java,433,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 22 (max allowed is 15).
+src/main/java/io/github/classgraph/ClassRefTypeSignature.java,433,5,warning,NPathComplexity,"NPath Complexity is 2,856 (max allowed is 200)."
+src/main/java/io/github/classgraph/ClassTypeSignature.java,1,0,warning,NewlineAtEndOfFile,File does not end with a newline.
+src/main/java/io/github/classgraph/ClassTypeSignature.java,320,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 24 (max allowed is 15).
+src/main/java/io/github/classgraph/ClassTypeSignature.java,320,5,warning,NPathComplexity,"NPath Complexity is 69,120 (max allowed is 200)."
+src/main/java/io/github/classgraph/Classfile.java,1,0,warning,FileLength,"File length is 2,306 lines (max allowed is 600)."
+src/main/java/io/github/classgraph/Classfile.java,29,1,warning,JavaNCSS,"NCSS for this file is 1,078 (max allowed is 1,000)."
+src/main/java/io/github/classgraph/Classfile.java,62,1,warning,JavaNCSS,"NCSS for this class is 1,056 (max allowed is 600)."
+src/main/java/io/github/classgraph/Classfile.java,298,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 16 (max allowed is 15).
+src/main/java/io/github/classgraph/Classfile.java,326,29,warning,NestedIfDepth,Nested if-else depth is 4 (max allowed is 3).
+src/main/java/io/github/classgraph/Classfile.java,400,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 27 (max allowed is 15).
+src/main/java/io/github/classgraph/Classfile.java,400,5,warning,NPathComplexity,"NPath Complexity is 70,200 (max allowed is 200)."
+src/main/java/io/github/classgraph/Classfile.java,485,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 26 (max allowed is 15).
+src/main/java/io/github/classgraph/Classfile.java,485,5,warning,MethodLength,Method link length is 106 lines (max allowed is 100).
+src/main/java/io/github/classgraph/Classfile.java,485,5,warning,NPathComplexity,"NPath Complexity is 470,220 (max allowed is 200)."
+src/main/java/io/github/classgraph/Classfile.java,626,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 21 (max allowed is 15).
+src/main/java/io/github/classgraph/Classfile.java,626,5,warning,NPathComplexity,NPath Complexity is 918 (max allowed is 200).
+src/main/java/io/github/classgraph/Classfile.java,884,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 20 (max allowed is 15).
+src/main/java/io/github/classgraph/Classfile.java,954,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 17 (max allowed is 15).
+src/main/java/io/github/classgraph/Classfile.java,1138,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 28 (max allowed is 15).
+src/main/java/io/github/classgraph/Classfile.java,1138,5,warning,NPathComplexity,"NPath Complexity is 1,187 (max allowed is 200)."
+src/main/java/io/github/classgraph/Classfile.java,1226,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 39 (max allowed is 15).
+src/main/java/io/github/classgraph/Classfile.java,1226,5,warning,JavaNCSS,NCSS for this method is 106 (max allowed is 80).
+src/main/java/io/github/classgraph/Classfile.java,1226,5,warning,MethodLength,Method readConstantPoolEntries length is 171 lines (max allowed is 100).
+src/main/java/io/github/classgraph/Classfile.java,1226,5,warning,NPathComplexity,"NPath Complexity is 6,708 (max allowed is 200)."
+src/main/java/io/github/classgraph/Classfile.java,1484,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 32 (max allowed is 15).
+src/main/java/io/github/classgraph/Classfile.java,1484,5,warning,MethodLength,Method readFields length is 114 lines (max allowed is 100).
+src/main/java/io/github/classgraph/Classfile.java,1609,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 58 (max allowed is 15).
+src/main/java/io/github/classgraph/Classfile.java,1609,5,warning,ExecutableStatementCount,Executable statement count is 137 (max allowed is 80).
+src/main/java/io/github/classgraph/Classfile.java,1609,5,warning,JavaNCSS,NCSS for this method is 216 (max allowed is 80).
+src/main/java/io/github/classgraph/Classfile.java,1609,5,warning,MethodLength,Method readMethods length is 336 lines (max allowed is 100).
+src/main/java/io/github/classgraph/Classfile.java,1609,5,warning,NPathComplexity,NPath Complexity is 349 (max allowed is 200).
+src/main/java/io/github/classgraph/Classfile.java,1793,68,warning,AnonInnerLength,Anonymous inner class length is 81 lines (max allowed is 50).
+src/main/java/io/github/classgraph/Classfile.java,1794,37,warning,CyclomaticComplexity,Cyclomatic Complexity is 18 (max allowed is 15).
+src/main/java/io/github/classgraph/Classfile.java,1800,45,warning,NestedIfDepth,Nested if-else depth is 4 (max allowed is 3).
+src/main/java/io/github/classgraph/Classfile.java,1812,45,warning,NestedIfDepth,Nested if-else depth is 4 (max allowed is 3).
+src/main/java/io/github/classgraph/Classfile.java,1817,49,warning,NestedIfDepth,Nested if-else depth is 5 (max allowed is 3).
+src/main/java/io/github/classgraph/Classfile.java,1820,53,warning,NestedIfDepth,Nested if-else depth is 6 (max allowed is 3).
+src/main/java/io/github/classgraph/Classfile.java,1826,53,warning,NestedIfDepth,Nested if-else depth is 6 (max allowed is 3).
+src/main/java/io/github/classgraph/Classfile.java,1858,45,warning,NestedIfDepth,Nested if-else depth is 4 (max allowed is 3).
+src/main/java/io/github/classgraph/Classfile.java,1866,45,warning,NestedIfDepth,Nested if-else depth is 4 (max allowed is 3).
+src/main/java/io/github/classgraph/Classfile.java,1956,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 39 (max allowed is 15).
+src/main/java/io/github/classgraph/Classfile.java,1956,5,warning,JavaNCSS,NCSS for this method is 121 (max allowed is 80).
+src/main/java/io/github/classgraph/Classfile.java,1956,5,warning,MethodLength,Method readClassAttributes length is 204 lines (max allowed is 100).
+src/main/java/io/github/classgraph/Classfile.java,2019,59,warning,AnonInnerLength,Anonymous inner class length is 57 lines (max allowed is 50).
+src/main/java/io/github/classgraph/Classfile.java,2038,41,warning,NestedIfDepth,Nested if-else depth is 4 (max allowed is 3).
+src/main/java/io/github/classgraph/Classfile.java,2044,0,warning,LineLength,Line is longer than 116 characters (found 119).
+src/main/java/io/github/classgraph/Classfile.java,2046,41,warning,NestedIfDepth,Nested if-else depth is 4 (max allowed is 3).
+src/main/java/io/github/classgraph/Classfile.java,2058,41,warning,NestedIfDepth,Nested if-else depth is 4 (max allowed is 3).
+src/main/java/io/github/classgraph/Classfile.java,2060,45,warning,NestedIfDepth,Nested if-else depth is 5 (max allowed is 3).
+src/main/java/io/github/classgraph/Classfile.java,2066,45,warning,NestedIfDepth,Nested if-else depth is 5 (max allowed is 3).
+src/main/java/io/github/classgraph/Classfile.java,2200,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 23 (max allowed is 15).
+src/main/java/io/github/classgraph/Classfile.java,2200,5,warning,MethodLength,Method Classfile length is 101 lines (max allowed is 100).
+src/main/java/io/github/classgraph/Classfile.java,2200,5,warning,NPathComplexity,"NPath Complexity is 165,942 (max allowed is 200)."
+src/main/java/io/github/classgraph/Classfile.java,2200,5,warning,ParameterNumber,More than 8 parameters (found 11).
+src/main/java/io/github/classgraph/ClasspathElement.java,1,0,warning,FileLength,File length is 763 lines (max allowed is 600).
+src/main/java/io/github/classgraph/ClasspathElement.java,582,0,warning,LineLength,Line is longer than 116 characters (found 119).
+src/main/java/io/github/classgraph/ClasspathElementDir.java,1,0,warning,FileLength,File length is 759 lines (max allowed is 600).
+src/main/java/io/github/classgraph/ClasspathElementDir.java,107,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 17 (max allowed is 15).
+src/main/java/io/github/classgraph/ClasspathElementDir.java,295,5,warning,MethodLength,Method newResource length is 140 lines (max allowed is 100).
+src/main/java/io/github/classgraph/ClasspathElementDir.java,302,16,warning,AnonInnerLength,Anonymous inner class length is 133 lines (max allowed is 50).
+src/main/java/io/github/classgraph/ClasspathElementDir.java,459,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 51 (max allowed is 15).
+src/main/java/io/github/classgraph/ClasspathElementDir.java,459,5,warning,JavaNCSS,NCSS for this method is 95 (max allowed is 80).
+src/main/java/io/github/classgraph/ClasspathElementDir.java,459,5,warning,MethodLength,Method scanPathRecursively length is 194 lines (max allowed is 100).
+src/main/java/io/github/classgraph/ClasspathElementDir.java,459,5,warning,NPathComplexity,"NPath Complexity is 367,477,442 (max allowed is 200)."
+src/main/java/io/github/classgraph/ClasspathElementModule.java,135,5,warning,MethodLength,Method newResource length is 158 lines (max allowed is 100).
+src/main/java/io/github/classgraph/ClasspathElementModule.java,136,16,warning,AnonInnerLength,Anonymous inner class length is 156 lines (max allowed is 50).
+src/main/java/io/github/classgraph/ClasspathElementModule.java,192,0,warning,LineLength,Line is longer than 116 characters (found 117).
+src/main/java/io/github/classgraph/ClasspathElementModule.java,313,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 34 (max allowed is 15).
+src/main/java/io/github/classgraph/ClasspathElementModule.java,313,5,warning,MethodLength,Method scanPaths length is 133 lines (max allowed is 100).
+src/main/java/io/github/classgraph/ClasspathElementModule.java,313,5,warning,NPathComplexity,"NPath Complexity is 1,399,824 (max allowed is 200)."
+src/main/java/io/github/classgraph/ClasspathElementZip.java,1,0,warning,FileLength,File length is 892 lines (max allowed is 600).
+src/main/java/io/github/classgraph/ClasspathElementZip.java,151,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 36 (max allowed is 15).
+src/main/java/io/github/classgraph/ClasspathElementZip.java,151,5,warning,MethodLength,Method open length is 169 lines (max allowed is 100).
+src/main/java/io/github/classgraph/ClasspathElementZip.java,151,5,warning,NPathComplexity,"NPath Complexity is 6,064,800 (max allowed is 200)."
+src/main/java/io/github/classgraph/ClasspathElementZip.java,286,0,warning,LineLength,Line is longer than 116 characters (found 118).
+src/main/java/io/github/classgraph/ClasspathElementZip.java,359,5,warning,MethodLength,Method newResource length is 156 lines (max allowed is 100).
+src/main/java/io/github/classgraph/ClasspathElementZip.java,360,16,warning,AnonInnerLength,Anonymous inner class length is 154 lines (max allowed is 50).
+src/main/java/io/github/classgraph/ClasspathElementZip.java,387,13,warning,NPathComplexity,NPath Complexity is 513 (max allowed is 200).
+src/main/java/io/github/classgraph/ClasspathElementZip.java,586,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 49 (max allowed is 15).
+src/main/java/io/github/classgraph/ClasspathElementZip.java,586,5,warning,MethodLength,Method scanPaths length is 173 lines (max allowed is 100).
+src/main/java/io/github/classgraph/ClasspathElementZip.java,586,5,warning,NPathComplexity,"NPath Complexity is 2,216,161,824 (max allowed is 200)."
+src/main/java/io/github/classgraph/FieldInfo.java,428,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 27 (max allowed is 15).
+src/main/java/io/github/classgraph/FieldInfo.java,428,5,warning,NPathComplexity,"NPath Complexity is 2,016 (max allowed is 200)."
+src/main/java/io/github/classgraph/GraphvizDotfileGenerator.java,1,0,warning,FileLength,File length is 801 lines (max allowed is 600).
+src/main/java/io/github/classgraph/GraphvizDotfileGenerator.java,65,0,warning,LineLength,Line is longer than 116 characters (found 117).
+src/main/java/io/github/classgraph/GraphvizDotfileGenerator.java,138,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 25 (max allowed is 15).
+src/main/java/io/github/classgraph/GraphvizDotfileGenerator.java,321,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 51 (max allowed is 15).
+src/main/java/io/github/classgraph/GraphvizDotfileGenerator.java,321,5,warning,ExecutableStatementCount,Executable statement count is 128 (max allowed is 80).
+src/main/java/io/github/classgraph/GraphvizDotfileGenerator.java,321,5,warning,JavaNCSS,NCSS for this method is 141 (max allowed is 80).
+src/main/java/io/github/classgraph/GraphvizDotfileGenerator.java,321,5,warning,MethodLength,Method labelClassNodeHTML length is 239 lines (max allowed is 100).
+src/main/java/io/github/classgraph/GraphvizDotfileGenerator.java,321,5,warning,NPathComplexity,"NPath Complexity is 479,324,160 (max allowed is 200)."
+src/main/java/io/github/classgraph/GraphvizDotfileGenerator.java,444,17,warning,BooleanExpressionComplexity,Boolean expression complexity is 7 (max allowed is 4).
+src/main/java/io/github/classgraph/GraphvizDotfileGenerator.java,522,37,warning,NestedIfDepth,Nested if-else depth is 4 (max allowed is 3).
+src/main/java/io/github/classgraph/GraphvizDotfileGenerator.java,590,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 32 (max allowed is 15).
+src/main/java/io/github/classgraph/GraphvizDotfileGenerator.java,590,5,warning,MethodLength,Method generateGraphVizDotFile length is 124 lines (max allowed is 100).
+src/main/java/io/github/classgraph/GraphvizDotfileGenerator.java,590,5,warning,NPathComplexity,"NPath Complexity is 502,048 (max allowed is 200)."
+src/main/java/io/github/classgraph/GraphvizDotfileGenerator.java,590,19,warning,ParameterNumber,More than 8 parameters (found 10).
+src/main/java/io/github/classgraph/GraphvizDotfileGenerator.java,737,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 16 (max allowed is 15).
+src/main/java/io/github/classgraph/GraphvizDotfileGenerator.java,737,5,warning,NPathComplexity,"NPath Complexity is 2,895 (max allowed is 200)."
+src/main/java/io/github/classgraph/HierarchicalTypeSignature.java,1,0,warning,NewlineAtEndOfFile,File does not end with a newline.
+src/main/java/io/github/classgraph/InfoList.java,85,0,warning,LineLength,Line is longer than 116 characters (found 124).
+src/main/java/io/github/classgraph/MappableInfoList.java,1,0,warning,NewlineAtEndOfFile,File does not end with a newline.
+src/main/java/io/github/classgraph/MethodInfo.java,1,0,warning,FileLength,"File length is 1,156 lines (max allowed is 600)."
+src/main/java/io/github/classgraph/MethodInfo.java,136,5,warning,ParameterNumber,More than 8 parameters (found 14).
+src/main/java/io/github/classgraph/MethodInfo.java,508,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 40 (max allowed is 15).
+src/main/java/io/github/classgraph/MethodInfo.java,508,5,warning,MethodLength,Method getParameterInfo length is 150 lines (max allowed is 100).
+src/main/java/io/github/classgraph/MethodInfo.java,508,5,warning,NPathComplexity,"NPath Complexity is 200,475,001 (max allowed is 200)."
+src/main/java/io/github/classgraph/MethodInfo.java,838,5,warning,NPathComplexity,NPath Complexity is 720 (max allowed is 200).
+src/main/java/io/github/classgraph/MethodInfo.java,885,5,warning,NPathComplexity,"NPath Complexity is 1,008 (max allowed is 200)."
+src/main/java/io/github/classgraph/MethodInfo.java,994,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 44 (max allowed is 15).
+src/main/java/io/github/classgraph/MethodInfo.java,994,5,warning,ExecutableStatementCount,Executable statement count is 81 (max allowed is 80).
+src/main/java/io/github/classgraph/MethodInfo.java,994,5,warning,JavaNCSS,NCSS for this method is 94 (max allowed is 80).
+src/main/java/io/github/classgraph/MethodInfo.java,994,5,warning,MethodLength,Method toString length is 161 lines (max allowed is 100).
+src/main/java/io/github/classgraph/MethodInfo.java,994,5,warning,NPathComplexity,"NPath Complexity is 78,654,240 (max allowed is 200)."
+src/main/java/io/github/classgraph/MethodTypeSignature.java,1,0,warning,NewlineAtEndOfFile,File does not end with a newline.
+src/main/java/io/github/classgraph/MethodTypeSignature.java,334,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 16 (max allowed is 15).
+src/main/java/io/github/classgraph/MethodTypeSignature.java,334,5,warning,NPathComplexity,"NPath Complexity is 1,200 (max allowed is 200)."
+src/main/java/io/github/classgraph/MethodTypeSignature.java,389,0,warning,LineLength,Line is longer than 116 characters (found 117).
+src/main/java/io/github/classgraph/ModulePathInfo.java,1,0,warning,NewlineAtEndOfFile,File does not end with a newline.
+src/main/java/io/github/classgraph/ModulePathInfo.java,111,39,warning,ConstantName,Name 'argSwitches' must match pattern '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.
+src/main/java/io/github/classgraph/ModulePathInfo.java,121,42,warning,ConstantName,Name 'argPartSeparatorChars' must match pattern '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.
+src/main/java/io/github/classgraph/ModulePathInfo.java,195,5,warning,NPathComplexity,NPath Complexity is 486 (max allowed is 200).
+src/main/java/io/github/classgraph/ModuleRef.java,86,5,warning,NPathComplexity,NPath Complexity is 768 (max allowed is 200).
+src/main/java/io/github/classgraph/ObjectTypedValueWrapper.java,1,0,warning,FileLength,File length is 687 lines (max allowed is 600).
+src/main/java/io/github/classgraph/ObjectTypedValueWrapper.java,1,0,warning,NewlineAtEndOfFile,File does not end with a newline.
+src/main/java/io/github/classgraph/ObjectTypedValueWrapper.java,127,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 25 (max allowed is 15).
+src/main/java/io/github/classgraph/ObjectTypedValueWrapper.java,201,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 30 (max allowed is 15).
+src/main/java/io/github/classgraph/ObjectTypedValueWrapper.java,292,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 34 (max allowed is 15).
+src/main/java/io/github/classgraph/ObjectTypedValueWrapper.java,292,5,warning,NPathComplexity,NPath Complexity is 378 (max allowed is 200).
+src/main/java/io/github/classgraph/ObjectTypedValueWrapper.java,372,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 40 (max allowed is 15).
+src/main/java/io/github/classgraph/ObjectTypedValueWrapper.java,372,5,warning,JavaNCSS,NCSS for this method is 92 (max allowed is 80).
+src/main/java/io/github/classgraph/ObjectTypedValueWrapper.java,372,5,warning,MethodLength,Method convertWrapperArraysToPrimitiveArrays length is 149 lines (max allowed is 100).
+src/main/java/io/github/classgraph/ObjectTypedValueWrapper.java,372,5,warning,NPathComplexity,NPath Complexity is 212 (max allowed is 200).
+src/main/java/io/github/classgraph/ObjectTypedValueWrapper.java,610,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 24 (max allowed is 15).
+src/main/java/io/github/classgraph/ObjectTypedValueWrapper.java,638,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 23 (max allowed is 15).
+src/main/java/io/github/classgraph/PotentiallyUnmodifiableList.java,219,16,warning,AnonInnerLength,Anonymous inner class length is 74 lines (max allowed is 50).
+src/main/java/io/github/classgraph/ReferenceTypeSignature.java,1,0,warning,NewlineAtEndOfFile,File does not end with a newline.
+src/main/java/io/github/classgraph/ResourceList.java,1,0,warning,FileLength,File length is 696 lines (max allowed is 600).
+src/main/java/io/github/classgraph/ResourceList.java,95,0,warning,LineLength,Line is longer than 116 characters (found 124).
+src/main/java/io/github/classgraph/ScanResult.java,1,0,warning,FileLength,"File length is 1,887 lines (max allowed is 600)."
+src/main/java/io/github/classgraph/ScanResult.java,75,1,warning,JavaNCSS,NCSS for this class is 615 (max allowed is 600).
+src/main/java/io/github/classgraph/ScanResult.java,177,53,warning,ConstantName,Name 'collectedScanResults' must match pattern '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.
+src/main/java/io/github/classgraph/ScanResult.java,180,40,warning,ConstantName,Name 'initialized' must match pattern '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.
+src/main/java/io/github/classgraph/ScanResult.java,311,5,warning,ParameterNumber,More than 8 parameters (found 10).
+src/main/java/io/github/classgraph/ScanResult.java,344,29,warning,NestedIfDepth,Nested if-else depth is 4 (max allowed is 3).
+src/main/java/io/github/classgraph/ScanResult.java,347,33,warning,NestedIfDepth,Nested if-else depth is 5 (max allowed is 3).
+src/main/java/io/github/classgraph/ScanResult.java,1649,5,warning,NPathComplexity,NPath Complexity is 208 (max allowed is 200).
+src/main/java/io/github/classgraph/ScanResult.java,1694,5,warning,NPathComplexity,NPath Complexity is 351 (max allowed is 200).
+src/main/java/io/github/classgraph/ScanResult.java,1810,5,warning,NPathComplexity,NPath Complexity is 385 (max allowed is 200).
+src/main/java/io/github/classgraph/ScanResultObject.java,1,0,warning,NewlineAtEndOfFile,File does not end with a newline.
+src/main/java/io/github/classgraph/Scanner.java,1,0,warning,FileLength,"File length is 1,391 lines (max allowed is 600)."
+src/main/java/io/github/classgraph/Scanner.java,86,1,warning,ClassDataAbstractionCoupling,"Class Data Abstraction Coupling is 23 (max allowed is 20) classes [ClassfileScanWorkUnit, ClassfileScannerWorkUnitProcessor, ClasspathElement.ChildClasspathElement, ClasspathElementDir, ClasspathElementModule, ClasspathElementZip, ClasspathEntryWorkUnit, ClasspathFinder, Comparator, ConcurrentHashMap, ConcurrentLinkedQueue, ExecutionException, File, IOException, InterruptionChecker, NestedJarHandler, NewInstanceFactory, ScanResult, SimpleEntry, SingletonMap, URI, URL, WorkUnitProcessor]."
+src/main/java/io/github/classgraph/Scanner.java,86,1,warning,ClassFanOutComplexity,Class Fan-Out Complexity is 48 (max allowed is 40).
+src/main/java/io/github/classgraph/Scanner.java,157,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 20 (max allowed is 15).
+src/main/java/io/github/classgraph/Scanner.java,157,5,warning,MethodLength,Method Scanner length is 107 lines (max allowed is 100).
+src/main/java/io/github/classgraph/Scanner.java,157,5,warning,NPathComplexity,"NPath Complexity is 2,907 (max allowed is 200)."
+src/main/java/io/github/classgraph/Scanner.java,157,5,warning,ParameterNumber,More than 8 parameters (found 10).
+src/main/java/io/github/classgraph/Scanner.java,223,0,warning,LineLength,Line is longer than 116 characters (found 144).
+src/main/java/io/github/classgraph/Scanner.java,249,0,warning,LineLength,Line is longer than 116 characters (found 144).
+src/main/java/io/github/classgraph/Scanner.java,420,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 25 (max allowed is 15).
+src/main/java/io/github/classgraph/Scanner.java,420,5,warning,MethodLength,Method normalizeClasspathEntry length is 127 lines (max allowed is 100).
+src/main/java/io/github/classgraph/Scanner.java,420,5,warning,NPathComplexity,"NPath Complexity is 8,772 (max allowed is 200)."
+src/main/java/io/github/classgraph/Scanner.java,579,5,warning,MethodLength,Method newClasspathEntryWorkUnitProcessor length is 109 lines (max allowed is 100).
+src/main/java/io/github/classgraph/Scanner.java,581,16,warning,AnonInnerLength,Anonymous inner class length is 107 lines (max allowed is 50).
+src/main/java/io/github/classgraph/Scanner.java,582,13,warning,MethodLength,Method processWorkUnit length is 102 lines (max allowed is 100).
+src/main/java/io/github/classgraph/Scanner.java,1040,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 18 (max allowed is 15).
+src/main/java/io/github/classgraph/Scanner.java,1040,5,warning,MethodLength,Method performScan length is 110 lines (max allowed is 100).
+src/main/java/io/github/classgraph/Scanner.java,1040,5,warning,NPathComplexity,"NPath Complexity is 2,736 (max allowed is 200)."
+src/main/java/io/github/classgraph/Scanner.java,1166,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 21 (max allowed is 15).
+src/main/java/io/github/classgraph/Scanner.java,1166,5,warning,MethodLength,Method openClasspathElementsThenScan length is 119 lines (max allowed is 100).
+src/main/java/io/github/classgraph/TypeParameter.java,1,0,warning,NewlineAtEndOfFile,File does not end with a newline.
+src/main/java/io/github/classgraph/TypeParameter.java,242,5,warning,NPathComplexity,NPath Complexity is 360 (max allowed is 200).
+src/main/java/io/github/classgraph/TypeSignature.java,1,0,warning,NewlineAtEndOfFile,File does not end with a newline.
+src/main/java/io/github/classgraph/TypeSignature.java,73,0,warning,LineLength,Line is longer than 116 characters (found 117).
+src/main/java/io/github/classgraph/TypeVariableSignature.java,1,0,warning,NewlineAtEndOfFile,File does not end with a newline.
+src/main/java/io/github/classgraph/TypeVariableSignature.java,55,0,warning,LineLength,Line is longer than 116 characters (found 117).
+src/main/java/io/github/classgraph/TypeVariableSignature.java,175,0,warning,LineLength,Line is longer than 116 characters (found 118).
+src/main/java/io/github/classgraph/TypeVariableSignature.java,296,0,warning,LineLength,Line is longer than 116 characters (found 120).
+src/main/java/io/github/classgraph/TypeVariableSignature.java,337,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 16 (max allowed is 15).
+src/main/java/io/github/classgraph/TypeVariableSignature.java,337,5,warning,NPathComplexity,"NPath Complexity is 2,594 (max allowed is 200)."
+src/main/java/nonapi/io/github/classgraph/classloaderhandler/ClassLoaderHandlerRegistry.java,41,1,warning,ClassDataAbstractionCoupling,"Class Data Abstraction Coupling is 21 (max allowed is 20) classes [AntClassLoaderHandler, ClassGraphClassLoaderHandler, ClassLoaderHandlerRegistryEntry, CxfContainerClassLoaderHandler, EquinoxClassLoaderHandler, EquinoxContextFinderClassLoaderHandler, FallbackClassLoaderHandler, FelixClassLoaderHandler, JBossClassLoaderHandler, JPMSClassLoaderHandler, OSGiDefaultClassLoaderHandler, ParentLastDelegationOrderTestClassLoaderHandler, PlexusClassWorldsClassRealmClassLoaderHandler, QuarkusClassLoaderHandler, SpringBootRestartClassLoaderHandler, TomcatWebappClassLoaderBaseHandler, URLClassLoaderHandler, UnoOneJarClassLoaderHandler, WeblogicClassLoaderHandler, WebsphereLibertyClassLoaderHandler, WebsphereTraditionalClassLoaderHandler]."
+src/main/java/nonapi/io/github/classgraph/classloaderhandler/ClassLoaderHandlerRegistry.java,93,0,warning,LineLength,Line is longer than 116 characters (found 119).
+src/main/java/nonapi/io/github/classgraph/classloaderhandler/EquinoxClassLoaderHandler.java,104,29,warning,NestedIfDepth,Nested if-else depth is 4 (max allowed is 3).
+src/main/java/nonapi/io/github/classgraph/classloaderhandler/FallbackClassLoaderHandler.java,63,5,warning,MethodLength,Method findClasspathOrder length is 118 lines (max allowed is 100).
+src/main/java/nonapi/io/github/classgraph/classloaderhandler/JBossClassLoaderHandler.java,180,0,warning,LineLength,Line is longer than 116 characters (found 117).
+src/main/java/nonapi/io/github/classgraph/classloaderhandler/TomcatWebappClassLoaderBaseHandler.java,97,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 19 (max allowed is 15).
+src/main/java/nonapi/io/github/classgraph/classloaderhandler/TomcatWebappClassLoaderBaseHandler.java,97,5,warning,NPathComplexity,NPath Complexity is 472 (max allowed is 200).
+src/main/java/nonapi/io/github/classgraph/classloaderhandler/TomcatWebappClassLoaderBaseHandler.java,154,0,warning,LineLength,Line is longer than 116 characters (found 117).
+src/main/java/nonapi/io/github/classgraph/classloaderhandler/WebsphereLibertyClassLoaderHandler.java,129,5,warning,NPathComplexity,NPath Complexity is 864 (max allowed is 200).
+src/main/java/nonapi/io/github/classgraph/classpath/CallStackInfo.java,158,0,warning,LineLength,Line is longer than 116 characters (found 118).
+src/main/java/nonapi/io/github/classgraph/classpath/CallStackInfo.java,299,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 32 (max allowed is 15).
+src/main/java/nonapi/io/github/classgraph/classpath/CallStackInfo.java,299,5,warning,MethodLength,Method read length is 102 lines (max allowed is 100).
+src/main/java/nonapi/io/github/classgraph/classpath/CallStackInfo.java,299,5,warning,NPathComplexity,"NPath Complexity is 25,500 (max allowed is 200)."
+src/main/java/nonapi/io/github/classgraph/classpath/CallStackInfo.java,306,9,warning,BooleanExpressionComplexity,Boolean expression complexity is 11 (max allowed is 4).
+src/main/java/nonapi/io/github/classgraph/classpath/ClassLoaderFinder.java,123,5,warning,MethodLength,Method ClassLoaderFinder length is 103 lines (max allowed is 100).
+src/main/java/nonapi/io/github/classgraph/classpath/ClassLoaderFinder.java,123,5,warning,NPathComplexity,"NPath Complexity is 1,158 (max allowed is 200)."
+src/main/java/nonapi/io/github/classgraph/classpath/ClasspathFinder.java,142,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 50 (max allowed is 15).
+src/main/java/nonapi/io/github/classgraph/classpath/ClasspathFinder.java,142,5,warning,JavaNCSS,NCSS for this method is 89 (max allowed is 80).
+src/main/java/nonapi/io/github/classgraph/classpath/ClasspathFinder.java,142,5,warning,MethodLength,Method ClasspathFinder length is 218 lines (max allowed is 100).
+src/main/java/nonapi/io/github/classgraph/classpath/ClasspathFinder.java,142,5,warning,NPathComplexity,"NPath Complexity is 2,634,159,528 (max allowed is 200)."
+src/main/java/nonapi/io/github/classgraph/classpath/ClasspathOrder.java,1,0,warning,FileLength,File length is 707 lines (max allowed is 600).
+src/main/java/nonapi/io/github/classgraph/classpath/ClasspathOrder.java,74,34,warning,ConstantName,Name 'schemeMatcher' must match pattern '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.
+src/main/java/nonapi/io/github/classgraph/classpath/ClasspathOrder.java,208,0,warning,LineLength,Line is longer than 116 characters (found 117).
+src/main/java/nonapi/io/github/classgraph/classpath/ClasspathOrder.java,295,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 20 (max allowed is 15).
+src/main/java/nonapi/io/github/classgraph/classpath/ClasspathOrder.java,377,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 72 (max allowed is 15).
+src/main/java/nonapi/io/github/classgraph/classpath/ClasspathOrder.java,377,5,warning,ExecutableStatementCount,Executable statement count is 87 (max allowed is 80).
+src/main/java/nonapi/io/github/classgraph/classpath/ClasspathOrder.java,377,5,warning,JavaNCSS,NCSS for this method is 121 (max allowed is 80).
+src/main/java/nonapi/io/github/classgraph/classpath/ClasspathOrder.java,377,5,warning,MethodLength,Method addClasspathEntry length is 229 lines (max allowed is 100).
+src/main/java/nonapi/io/github/classgraph/classpath/ClasspathOrder.java,377,5,warning,NPathComplexity,"NPath Complexity is 817,240,320 (max allowed is 200)."
+src/main/java/nonapi/io/github/classgraph/classpath/ClasspathOrder.java,385,0,warning,LineLength,Line is longer than 116 characters (found 117).
+src/main/java/nonapi/io/github/classgraph/classpath/ClasspathOrder.java,530,29,warning,NestedIfDepth,Nested if-else depth is 4 (max allowed is 3).
+src/main/java/nonapi/io/github/classgraph/classpath/ModuleFinder.java,157,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 18 (max allowed is 15).
+src/main/java/nonapi/io/github/classgraph/classpath/ModuleFinder.java,157,5,warning,NPathComplexity,NPath Complexity is 960 (max allowed is 200).
+src/main/java/nonapi/io/github/classgraph/classpath/ModuleFinder.java,301,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 22 (max allowed is 15).
+src/main/java/nonapi/io/github/classgraph/classpath/ModuleFinder.java,301,5,warning,NPathComplexity,"NPath Complexity is 1,248 (max allowed is 200)."
+src/main/java/nonapi/io/github/classgraph/classpath/SystemJarFinder.java,173,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 22 (max allowed is 15).
+src/main/java/nonapi/io/github/classgraph/classpath/SystemJarFinder.java,173,5,warning,NPathComplexity,"NPath Complexity is 1,980 (max allowed is 200)."
+src/main/java/nonapi/io/github/classgraph/concurrency/SimpleThreadFactory.java,44,40,warning,ConstantName,Name 'threadIdx' must match pattern '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.
+src/main/java/nonapi/io/github/classgraph/concurrency/WorkQueue.java,378,0,warning,LineLength,Line is longer than 116 characters (found 117).
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/FastZipEntry.java,131,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 18 (max allowed is 15).
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/FastZipEntry.java,131,5,warning,NPathComplexity,NPath Complexity is 513 (max allowed is 200).
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/FastZipEntry.java,131,5,warning,ParameterNumber,More than 8 parameters (found 11).
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/FastZipEntry.java,348,0,warning,LineLength,Line is longer than 116 characters (found 117).
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/LogicalZipFile.java,1,0,warning,FileLength,"File length is 1,001 lines (max allowed is 600)."
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/LogicalZipFile.java,137,33,warning,ConstantName,Name 'toLowerCase' must match pattern '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/LogicalZipFile.java,182,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 26 (max allowed is 15).
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/LogicalZipFile.java,182,5,warning,NPathComplexity,"NPath Complexity is 3,816 (max allowed is 200)."
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/LogicalZipFile.java,297,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 39 (max allowed is 15).
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/LogicalZipFile.java,297,5,warning,JavaNCSS,NCSS for this method is 86 (max allowed is 80).
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/LogicalZipFile.java,297,5,warning,MethodLength,Method parseManifest length is 136 lines (max allowed is 100).
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/LogicalZipFile.java,297,5,warning,NPathComplexity,NPath Complexity is 494 (max allowed is 200).
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/LogicalZipFile.java,449,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 113 (max allowed is 15).
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/LogicalZipFile.java,449,5,warning,ExecutableStatementCount,Executable statement count is 209 (max allowed is 80).
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/LogicalZipFile.java,449,5,warning,JavaNCSS,NCSS for this method is 269 (max allowed is 80).
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/LogicalZipFile.java,449,5,warning,MethodLength,Method readCentralDirectory length is 540 lines (max allowed is 100).
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/LogicalZipFile.java,449,5,warning,NPathComplexity,"NPath Complexity is 101,782,379,098,385,496,192 (max allowed is 200)."
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/LogicalZipFile.java,921,0,warning,LineLength,Line is longer than 116 characters (found 117).
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/NestedJarHandler.java,1,0,warning,FileLength,"File length is 1,495 lines (max allowed is 600)."
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/NestedJarHandler.java,90,1,warning,ClassDataAbstractionCoupling,"Class Data Abstraction Coupling is 22 (max allowed is 20) classes [ArraySlice, AtomicBoolean, BufferedOutputStream, CloseableUrlConnection, ConcurrentHashMap, EOFException, File, FileOutputStream, FileSlice, IOException, InputStream, LogicalZipFile, PhysicalZipFile, RecyclableInflater, Recycler, Runnable, SimpleEntry, SingletonMap, URI, URL, ZipException, ZipFileSlice]."
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/NestedJarHandler.java,90,1,warning,ClassFanOutComplexity,Class Fan-Out Complexity is 44 (max allowed is 40).
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/NestedJarHandler.java,171,13,warning,AnonInnerLength,Anonymous inner class length is 225 lines (max allowed is 50).
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/NestedJarHandler.java,172,17,warning,CyclomaticComplexity,Cyclomatic Complexity is 29 (max allowed is 15).
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/NestedJarHandler.java,172,17,warning,MethodLength,Method newInstance length is 221 lines (max allowed is 100).
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/NestedJarHandler.java,172,17,warning,NPathComplexity,"NPath Complexity is 65,608 (max allowed is 200)."
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/NestedJarHandler.java,561,0,warning,LineLength,Line is longer than 116 characters (found 117).
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/NestedJarHandler.java,693,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 20 (max allowed is 15).
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/NestedJarHandler.java,693,5,warning,MethodLength,Method downloadJarFromURL length is 101 lines (max allowed is 100).
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/NestedJarHandler.java,693,5,warning,NPathComplexity,"NPath Complexity is 17,192 (max allowed is 200)."
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/NestedJarHandler.java,949,5,warning,JavaNCSS,NCSS for this method is 92 (max allowed is 80).
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/NestedJarHandler.java,949,5,warning,MethodLength,Method openInflaterInputStream length is 176 lines (max allowed is 100).
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/NestedJarHandler.java,961,16,warning,AnonInnerLength,Anonymous inner class length is 163 lines (max allowed is 50).
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/NestedJarHandler.java,1284,5,warning,NPathComplexity,NPath Complexity is 303 (max allowed is 200).
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/NestedJarHandler.java,1341,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 29 (max allowed is 15).
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/NestedJarHandler.java,1341,5,warning,MethodLength,Method close length is 129 lines (max allowed is 100).
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/NestedJarHandler.java,1341,5,warning,NPathComplexity,"NPath Complexity is 592,705 (max allowed is 200)."
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/PhysicalZipFile.java,1,0,warning,NewlineAtEndOfFile,File does not end with a newline.
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/PhysicalZipFile.java,47,0,warning,LineLength,Line is longer than 116 characters (found 117).
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/PhysicalZipFile.java,172,0,warning,LineLength,Line is longer than 116 characters (found 118).
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/ZipFileSlice.java,1,0,warning,NewlineAtEndOfFile,File does not end with a newline.
+src/main/java/nonapi/io/github/classgraph/fastzipfilereader/ZipFileSlice.java,173,0,warning,LineLength,Line is longer than 116 characters (found 117).
+src/main/java/nonapi/io/github/classgraph/fileslice/ArraySlice.java,1,0,warning,NewlineAtEndOfFile,File does not end with a newline.
+src/main/java/nonapi/io/github/classgraph/fileslice/Slice.java,175,5,warning,MethodLength,Method open length is 108 lines (max allowed is 100).
+src/main/java/nonapi/io/github/classgraph/fileslice/Slice.java,176,44,warning,AnonInnerLength,Anonymous inner class length is 105 lines (max allowed is 50).
+src/main/java/nonapi/io/github/classgraph/fileslice/reader/ClassfileReader.java,189,5,warning,NPathComplexity,"NPath Complexity is 1,440 (max allowed is 200)."
+src/main/java/nonapi/io/github/classgraph/fileslice/reader/ClassfileReader.java,362,9,warning,BooleanExpressionComplexity,Boolean expression complexity is 7 (max allowed is 4).
+src/main/java/nonapi/io/github/classgraph/fileslice/reader/ClassfileReader.java,379,9,warning,BooleanExpressionComplexity,Boolean expression complexity is 15 (max allowed is 4).
+src/main/java/nonapi/io/github/classgraph/fileslice/reader/RandomAccessArrayReader.java,167,9,warning,BooleanExpressionComplexity,Boolean expression complexity is 7 (max allowed is 4).
+src/main/java/nonapi/io/github/classgraph/fileslice/reader/RandomAccessArrayReader.java,182,9,warning,BooleanExpressionComplexity,Boolean expression complexity is 15 (max allowed is 4).
+src/main/java/nonapi/io/github/classgraph/fileslice/reader/RandomAccessFileChannelReader.java,187,9,warning,BooleanExpressionComplexity,Boolean expression complexity is 7 (max allowed is 4).
+src/main/java/nonapi/io/github/classgraph/fileslice/reader/RandomAccessFileChannelReader.java,203,9,warning,BooleanExpressionComplexity,Boolean expression complexity is 15 (max allowed is 4).
+src/main/java/nonapi/io/github/classgraph/json/ClassFieldCache.java,1,0,warning,NewlineAtEndOfFile,File does not end with a newline.
+src/main/java/nonapi/io/github/classgraph/json/ClassFieldCache.java,159,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 33 (max allowed is 15).
+src/main/java/nonapi/io/github/classgraph/json/ClassFields.java,1,0,warning,NewlineAtEndOfFile,File does not end with a newline.
+src/main/java/nonapi/io/github/classgraph/json/ClassFields.java,112,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 20 (max allowed is 15).
+src/main/java/nonapi/io/github/classgraph/json/ClassFields.java,112,5,warning,MethodLength,Method ClassFields length is 114 lines (max allowed is 100).
+src/main/java/nonapi/io/github/classgraph/json/ClassFields.java,112,5,warning,NPathComplexity,"NPath Complexity is 1,432 (max allowed is 200)."
+src/main/java/nonapi/io/github/classgraph/json/ClassFields.java,194,0,warning,LineLength,Line is longer than 116 characters (found 118).
+src/main/java/nonapi/io/github/classgraph/json/ClassFields.java,198,0,warning,LineLength,Line is longer than 116 characters (found 118).
+src/main/java/nonapi/io/github/classgraph/json/FieldTypeInfo.java,1,0,warning,NewlineAtEndOfFile,File does not end with a newline.
+src/main/java/nonapi/io/github/classgraph/json/FieldTypeInfo.java,134,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 19 (max allowed is 15).
+src/main/java/nonapi/io/github/classgraph/json/FieldTypeInfo.java,256,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 24 (max allowed is 15).
+src/main/java/nonapi/io/github/classgraph/json/Id.java,1,0,warning,NewlineAtEndOfFile,File does not end with a newline.
+src/main/java/nonapi/io/github/classgraph/json/JSONArray.java,1,0,warning,NewlineAtEndOfFile,File does not end with a newline.
+src/main/java/nonapi/io/github/classgraph/json/JSONDeserializer.java,1,0,warning,FileLength,File length is 818 lines (max allowed is 600).
+src/main/java/nonapi/io/github/classgraph/json/JSONDeserializer.java,70,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 64 (max allowed is 15).
+src/main/java/nonapi/io/github/classgraph/json/JSONDeserializer.java,70,5,warning,JavaNCSS,NCSS for this method is 111 (max allowed is 80).
+src/main/java/nonapi/io/github/classgraph/json/JSONDeserializer.java,70,5,warning,MethodLength,Method jsonBasicValueToObject length is 142 lines (max allowed is 100).
+src/main/java/nonapi/io/github/classgraph/json/JSONDeserializer.java,70,5,warning,NPathComplexity,"NPath Complexity is 5,568 (max allowed is 200)."
+src/main/java/nonapi/io/github/classgraph/json/JSONDeserializer.java,262,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 86 (max allowed is 15).
+src/main/java/nonapi/io/github/classgraph/json/JSONDeserializer.java,262,5,warning,ExecutableStatementCount,Executable statement count is 133 (max allowed is 80).
+src/main/java/nonapi/io/github/classgraph/json/JSONDeserializer.java,262,5,warning,JavaNCSS,NCSS for this method is 180 (max allowed is 80).
+src/main/java/nonapi/io/github/classgraph/json/JSONDeserializer.java,262,5,warning,MethodLength,Method populateObjectFromJsonObject length is 343 lines (max allowed is 100).
+src/main/java/nonapi/io/github/classgraph/json/JSONDeserializer.java,262,5,warning,NPathComplexity,"NPath Complexity is 60,047,202,355,200 (max allowed is 200)."
+src/main/java/nonapi/io/github/classgraph/json/JSONObject.java,1,0,warning,NewlineAtEndOfFile,File does not end with a newline.
+src/main/java/nonapi/io/github/classgraph/json/JSONObject.java,78,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 21 (max allowed is 15).
+src/main/java/nonapi/io/github/classgraph/json/JSONObject.java,78,5,warning,NPathComplexity,"NPath Complexity is 9,528 (max allowed is 200)."
+src/main/java/nonapi/io/github/classgraph/json/JSONParser.java,1,0,warning,NewlineAtEndOfFile,File does not end with a newline.
+src/main/java/nonapi/io/github/classgraph/json/JSONParser.java,98,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 31 (max allowed is 15).
+src/main/java/nonapi/io/github/classgraph/json/JSONParser.java,98,5,warning,JavaNCSS,NCSS for this method is 89 (max allowed is 80).
+src/main/java/nonapi/io/github/classgraph/json/JSONParser.java,98,5,warning,MethodLength,Method parseString length is 105 lines (max allowed is 100).
+src/main/java/nonapi/io/github/classgraph/json/JSONParser.java,98,5,warning,NPathComplexity,"NPath Complexity is 3,136 (max allowed is 200)."
+src/main/java/nonapi/io/github/classgraph/json/JSONParser.java,227,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 28 (max allowed is 15).
+src/main/java/nonapi/io/github/classgraph/json/JSONParser.java,227,5,warning,NPathComplexity,"NPath Complexity is 100,800 (max allowed is 200)."
+src/main/java/nonapi/io/github/classgraph/json/JSONReference.java,1,0,warning,NewlineAtEndOfFile,File does not end with a newline.
+src/main/java/nonapi/io/github/classgraph/json/JSONSerializer.java,1,0,warning,FileLength,File length is 667 lines (max allowed is 600).
+src/main/java/nonapi/io/github/classgraph/json/JSONSerializer.java,260,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 30 (max allowed is 15).
+src/main/java/nonapi/io/github/classgraph/json/JSONSerializer.java,260,5,warning,MethodLength,Method toJSONGraph length is 158 lines (max allowed is 100).
+src/main/java/nonapi/io/github/classgraph/json/JSONSerializer.java,260,5,warning,NPathComplexity,"NPath Complexity is 6,636 (max allowed is 200)."
+src/main/java/nonapi/io/github/classgraph/json/JSONUtils.java,216,5,warning,NPathComplexity,NPath Complexity is 304 (max allowed is 200).
+src/main/java/nonapi/io/github/classgraph/json/JSONUtils.java,342,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 19 (max allowed is 15).
+src/main/java/nonapi/io/github/classgraph/json/JSONUtils.java,343,9,warning,BooleanExpressionComplexity,Boolean expression complexity is 18 (max allowed is 4).
+src/main/java/nonapi/io/github/classgraph/json/JSONUtils.java,384,9,warning,BooleanExpressionComplexity,Boolean expression complexity is 11 (max allowed is 4).
+src/main/java/nonapi/io/github/classgraph/json/JSONUtils.java,442,9,warning,BooleanExpressionComplexity,Boolean expression complexity is 5 (max allowed is 4).
+src/main/java/nonapi/io/github/classgraph/json/ParameterizedTypeImpl.java,1,0,warning,NewlineAtEndOfFile,File does not end with a newline.
+src/main/java/nonapi/io/github/classgraph/json/ReferenceEqualityKey.java,1,0,warning,NewlineAtEndOfFile,File does not end with a newline.
+src/main/java/nonapi/io/github/classgraph/json/TypeResolutions.java,1,0,warning,NewlineAtEndOfFile,File does not end with a newline.
+src/main/java/nonapi/io/github/classgraph/recycler/RecycleOnClose.java,1,0,warning,NewlineAtEndOfFile,File does not end with a newline.
+src/main/java/nonapi/io/github/classgraph/recycler/Resettable.java,1,0,warning,NewlineAtEndOfFile,File does not end with a newline.
+src/main/java/nonapi/io/github/classgraph/reflection/NarcissusReflectionDriver.java,1,0,warning,NewlineAtEndOfFile,File does not end with a newline.
+src/main/java/nonapi/io/github/classgraph/reflection/ReflectionDriver.java,1,0,warning,FileLength,File length is 635 lines (max allowed is 600).
+src/main/java/nonapi/io/github/classgraph/reflection/StandardReflectionDriver.java,1,0,warning,NewlineAtEndOfFile,File does not end with a newline.
+src/main/java/nonapi/io/github/classgraph/scanspec/AcceptReject.java,1,0,warning,FileLength,File length is 962 lines (max allowed is 600).
+src/main/java/nonapi/io/github/classgraph/scanspec/AcceptReject.java,1,0,warning,NewlineAtEndOfFile,File does not end with a newline.
+src/main/java/nonapi/io/github/classgraph/scanspec/AcceptReject.java,410,9,warning,NPathComplexity,NPath Complexity is 480 (max allowed is 200).
+src/main/java/nonapi/io/github/classgraph/scanspec/AcceptReject.java,918,5,warning,NPathComplexity,NPath Complexity is 486 (max allowed is 200).
+src/main/java/nonapi/io/github/classgraph/scanspec/ScanSpec.java,1,0,warning,FileLength,File length is 601 lines (max allowed is 600).
+src/main/java/nonapi/io/github/classgraph/scanspec/ScanSpec.java,492,5,warning,NPathComplexity,NPath Complexity is 480 (max allowed is 200).
+src/main/java/nonapi/io/github/classgraph/types/ParseException.java,1,0,warning,NewlineAtEndOfFile,File does not end with a newline.
+src/main/java/nonapi/io/github/classgraph/types/Parser.java,1,0,warning,NewlineAtEndOfFile,File does not end with a newline.
+src/main/java/nonapi/io/github/classgraph/types/TypeUtils.java,67,20,warning,BooleanExpressionComplexity,Boolean expression complexity is 8 (max allowed is 4).
+src/main/java/nonapi/io/github/classgraph/types/TypeUtils.java,117,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 21 (max allowed is 15).
+src/main/java/nonapi/io/github/classgraph/types/TypeUtils.java,117,5,warning,NPathComplexity,"NPath Complexity is 64,800 (max allowed is 200)."
+src/main/java/nonapi/io/github/classgraph/utils/FastPathResolver.java,1,0,warning,FileLength,File length is 630 lines (max allowed is 600).
+src/main/java/nonapi/io/github/classgraph/utils/FastPathResolver.java,45,34,warning,ConstantName,Name 'percentMatcher' must match pattern '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.
+src/main/java/nonapi/io/github/classgraph/utils/FastPathResolver.java,56,34,warning,ConstantName,Name 'schemeOneOrTwoSlashMatcher' must match pattern '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.
+src/main/java/nonapi/io/github/classgraph/utils/FastPathResolver.java,64,33,warning,ConstantName,Name 'customWarSeparator' must match pattern '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.
+src/main/java/nonapi/io/github/classgraph/utils/FastPathResolver.java,478,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 45 (max allowed is 15).
+src/main/java/nonapi/io/github/classgraph/utils/FastPathResolver.java,478,5,warning,MethodLength,Method resolve length is 139 lines (max allowed is 100).
+src/main/java/nonapi/io/github/classgraph/utils/FastPathResolver.java,478,5,warning,NPathComplexity,"NPath Complexity is 12,441,600 (max allowed is 200)."
+src/main/java/nonapi/io/github/classgraph/utils/FileUtils.java,1,0,warning,FileLength,"File length is 1,254 lines (max allowed is 600)."
+src/main/java/nonapi/io/github/classgraph/utils/FileUtils.java,189,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 53 (max allowed is 15).
+src/main/java/nonapi/io/github/classgraph/utils/FileUtils.java,189,5,warning,MethodLength,Method sanitizeEntryPath length is 130 lines (max allowed is 100).
+src/main/java/nonapi/io/github/classgraph/utils/FileUtils.java,189,5,warning,NPathComplexity,"NPath Complexity is 6,807,480 (max allowed is 200)."
+src/main/java/nonapi/io/github/classgraph/utils/FileUtils.java,214,21,warning,BooleanExpressionComplexity,Boolean expression complexity is 8 (max allowed is 4).
+src/main/java/nonapi/io/github/classgraph/utils/FileUtils.java,763,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 26 (max allowed is 15).
+src/main/java/nonapi/io/github/classgraph/utils/FileUtils.java,763,5,warning,NPathComplexity,"NPath Complexity is 10,470 (max allowed is 200)."
+src/main/java/nonapi/io/github/classgraph/utils/FileUtils.java,1114,0,warning,LineLength,Line is longer than 116 characters (found 118).
+src/main/java/nonapi/io/github/classgraph/utils/FileUtils.java,1118,0,warning,LineLength,Line is longer than 116 characters (found 117).
+src/main/java/nonapi/io/github/classgraph/utils/FileUtils.java,1172,20,warning,AnonInnerLength,Anonymous inner class length is 68 lines (max allowed is 50).
+src/main/java/nonapi/io/github/classgraph/utils/JarUtils.java,1,0,warning,FileLength,File length is 622 lines (max allowed is 600).
+src/main/java/nonapi/io/github/classgraph/utils/JarUtils.java,130,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 30 (max allowed is 15).
+src/main/java/nonapi/io/github/classgraph/utils/JarUtils.java,130,5,warning,NPathComplexity,"NPath Complexity is 2,544 (max allowed is 200)."
+src/main/java/nonapi/io/github/classgraph/utils/JarUtils.java,178,25,warning,BooleanExpressionComplexity,Boolean expression complexity is 5 (max allowed is 4).
+src/main/java/nonapi/io/github/classgraph/utils/JarUtils.java,571,5,warning,NPathComplexity,NPath Complexity is 216 (max allowed is 200).
+src/main/java/nonapi/io/github/classgraph/utils/LogNode.java,64,33,warning,ConstantName,Name 'log' must match pattern '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.
+src/main/java/nonapi/io/github/classgraph/utils/LogNode.java,96,43,warning,ConstantName,Name 'dateTimeFormatter' must match pattern '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.
+src/main/java/nonapi/io/github/classgraph/utils/LogNode.java,100,40,warning,ConstantName,Name 'nanoFormatter' must match pattern '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.
+src/main/java/nonapi/io/github/classgraph/utils/StringUtils.java,60,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 37 (max allowed is 15).
+src/main/java/nonapi/io/github/classgraph/utils/StringUtils.java,60,5,warning,NPathComplexity,"NPath Complexity is 8,428 (max allowed is 200)."
+src/main/java/nonapi/io/github/classgraph/utils/StringUtils.java,116,30,warning,BooleanExpressionComplexity,Boolean expression complexity is 5 (max allowed is 4).
+src/main/java/nonapi/io/github/classgraph/utils/URLPathEncoder.java,88,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 24 (max allowed is 15).
+src/main/java/nonapi/io/github/classgraph/utils/URLPathEncoder.java,88,5,warning,NPathComplexity,NPath Complexity is 662 (max allowed is 200).
+src/main/java/nonapi/io/github/classgraph/utils/URLPathEncoder.java,209,9,warning,BooleanExpressionComplexity,Boolean expression complexity is 5 (max allowed is 4).
+src/main/java/nonapi/io/github/classgraph/utils/URLPathEncoder.java,291,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 21 (max allowed is 15).
+src/main/java/nonapi/io/github/classgraph/utils/URLPathEncoder.java,291,5,warning,NPathComplexity,"NPath Complexity is 1,299 (max allowed is 200)."
+src/main/java/nonapi/io/github/classgraph/utils/VersionFinder.java,219,5,warning,CyclomaticComplexity,Cyclomatic Complexity is 18 (max allowed is 15).
+src/main/java/nonapi/io/github/classgraph/utils/VersionFinder.java,219,5,warning,NPathComplexity,"NPath Complexity is 1,625 (max allowed is 200)."

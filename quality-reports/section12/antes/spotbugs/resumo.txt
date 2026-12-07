@@ -1,0 +1,31 @@
+SECAO 12 - SPOTBUGS - BASELINE CLASSGRAPH 4.8.196
+========================================================================
+SpotBugs version: 4.10.5
+Total de achados: 373
+
+Achados por tipo (top 15):
+  EI_EXPOSE_REP                                    64
+  RV_RETURN_VALUE_IGNORED_INFERRED                 54
+  IAOM_DO_NOT_INCREASE_METHOD_ACCESSIBILITY        33
+  CT_CONSTRUCTOR_THROW                             29
+  SIC_INNER_SHOULD_BE_STATIC_ANON                  27
+  THROWS_METHOD_THROWS_RUNTIMEEXCEPTION            24
+  THROWS_METHOD_THROWS_CLAUSE_BASIC_EXCEPTION      20
+  PA_PUBLIC_PRIMITIVE_ATTRIBUTE                    15
+  IS2_INCONSISTENT_SYNC                            13
+  DE_MIGHT_IGNORE                                  9
+  BIT_SIGNED_CHECK                                 9
+  DMI_HARDCODED_ABSOLUTE_FILENAME                  9
+  AT_STALE_THREAD_WRITE_OF_PRIMITIVE               8
+  REC_CATCH_EXCEPTION                              5
+  NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE           4
+
+Alvo: ClasspathOrder
+------------------------------------------------------------------------
+  linha  181 EI_EXPOSE_REP                              nonapi.io.github.classgraph.classpath.ClasspathOrder.getOrder() may expose internal representation by returning ClasspathOrder.order
+  linha  190 EI_EXPOSE_REP                              nonapi.io.github.classgraph.classpath.ClasspathOrder.getClasspathEntryUniqueResolvedPaths() may expose internal representation by returning ClasspathOrder.class
+  linha  451 RV_RETURN_VALUE_IGNORED_INFERRED           Return value of nonapi.io.github.classgraph.utils.LogNode.log(String) ignored, is this OK in nonapi.io.github.classgraph.classpath.ClasspathOrder.addClasspathEn
+  linha  487 NP_LOAD_OF_KNOWN_NULL_VALUE                Load of known null value in nonapi.io.github.classgraph.classpath.ClasspathOrder.addClasspathEntry(Object, ClassLoader, ScanSpec, LogNode)
+  linha  588 REC_CATCH_EXCEPTION                        Exception is caught when Exception is not thrown in nonapi.io.github.classgraph.classpath.ClasspathOrder.addClasspathEntry(Object, ClassLoader, ScanSpec, LogNod
+
+CSV: achados.csv

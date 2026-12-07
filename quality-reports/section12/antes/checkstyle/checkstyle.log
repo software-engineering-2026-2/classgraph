@@ -1,0 +1,18 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------< io.github.classgraph.section12:checkstyle-runner >----------
+[INFO] Building ClassGraph Section 12 Checkstyle runner 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- checkstyle:3.6.0:checkstyle (default-cli) @ checkstyle-runner ---
+[WARNING]  Parameter 'inputEncoding' (user property 'encoding') is read-only, must not be used in configuration
+[WARNING]  Parameter 'outputEncoding' (user property 'outputEncoding') is read-only, must not be used in configuration
+[INFO] Rendering content with org.apache.maven.skins:maven-fluido-skin:jar:2.0.0-M9 skin
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  17.073 s
+[INFO] Finished at: 2026-12-07T15:39:09-03:00
+[INFO] ------------------------------------------------------------------------
+EXIT=0

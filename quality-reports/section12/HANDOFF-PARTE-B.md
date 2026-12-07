@@ -4,6 +4,8 @@
 
 Criado em 2026-12-06. Complementa `HANDOFF.md` (contexto geral da Seção 12).
 
+> **Status 2026-12-07:** baseline de comportamento, Checkstyle, PMD, SpotBugs, CK e cloc concluído em `section12/antes/`. O Metrics produção-only ainda está pendente; o XML atual é auxiliar (escopo amplo). Ver [`antes/README.md`](antes/README.md) e [`HANDOFF-PARTE-A.md`](HANDOFF-PARTE-A.md).
+
 ## 0. Modelo de branches (leia antes de editar)
 
 | Branch | Papel | Pode conter |
@@ -90,7 +92,7 @@ Se `git worktree` não funcionar, use dois clones separados. Nunca misture os ar
 
 | Item | Requisito |
 |---|---|
-| JDK | **8 a 20**, preferir **17** (Temurin/Zulu/OpenJDK). JDK 21+ falha no `maven-enforcer-plugin`. |
+| JDK | **8 a 20**, preferir **17** (Temurin/Zulu/OpenJDK). JDK 21+ falha no `maven-enforcer-plugin`. Baseline: Temurin 17.0.21.1 em `/tmp/opencode/jdk17`. Checkstyle 14.3.0 exige JDK 21 e é rodado à parte. |
 | `JAVA_HOME` | Exportado e com `$JAVA_HOME/bin` no `PATH`. |
 | Maven | **Maven Wrapper 3.9.16** já incluído (`./mvnw`); não precisa instalar Maven. |
 | Rede | Acesso a Maven Central e GitHub para baixar wrapper, dependências e ferramentas. |
@@ -103,11 +105,11 @@ Ferramentas e versões de referência:
 
 | Ferramenta | Versão / forma de uso |
 |---|---|
-| Checkstyle | 14.3.0 via `maven-checkstyle-plugin` 3.6.0 |
+| Checkstyle | 14.3.0 via `maven-checkstyle-plugin` 3.6.0 (exige JDK 21) |
 | PMD / CPD | 7.17.0 via `maven-pmd-plugin` 3.28.0 |
 | SpotBugs | 4.10.5 via `spotbugs-maven-plugin` 4.10.5.0 (`effort=Max`, `threshold=Low`) |
 | CK | 0.7.0 (`ck-0.7.0-jar-with-dependencies.jar`) |
-| cloc | 2.11 |
+| cloc | 2.12 (o histórico usava 2.11) |
 | Maven | 3.9.16 (wrapper do projeto) |
 | JDK de build | 17 |
 
@@ -127,7 +129,7 @@ export PATH="$JAVA_HOME/bin:$PATH"
 # Compilação
 ./mvnw -B -DskipTests compile
 
-# Suíte completa (386 arquivos de teste em src/test/java)
+# Suíte completa (776 testes; 386 arquivos em src/test/java)
 ./mvnw -B test
 ```
 
@@ -186,9 +188,9 @@ Pendências de configuração (ver seção 8): Checkstyle bruto/configuração d
 
 ## 7. Tarefas da Parte B (checklist)
 
-- [ ] **B0 — Contexto:** ler `HANDOFF.md` e este arquivo; confirmar `git branch --show-current`; confirmar que `feat/refactorings` está em `8f16afe2` antes do início.
-- [ ] **B1 — Baseline de comportamento:** `compile` + suíte completa no `8f16afe2`; registrar falhas pré-existentes em `section12/antes/`.
-- [ ] **B2 — Baseline de métricas:** rodar o script da Seção 12 com `--out .../section12/antes`; guardar brutos e logs.
+- [x] **B0 — Contexto:** contexto lido; código base confirmado idêntico a `8f16afe2`; a `feat/refactorings` ainda será criada/confirmada pela Parte A.
+- [x] **B1 — Baseline de comportamento:** `compile` + suíte completa no `8f16afe2`; resultados em `section12/antes/comportamento/` (776/0/0/7; direcionados 15/0/0/3).
+- [ ] **B2 — Baseline de métricas:** CK, cloc, Checkstyle, PMD/CPD e SpotBugs concluídos em `section12/antes/`; falta o rerun produção-only do Metrics.
 - [ ] **B3 — Esqueleto do relatório:** preparar a tabela da seção 7 do `HANDOFF.md` e a estrutura 12.1/12.1.x/12.2.
 - [ ] **B4 — CP1:** medir churn/LOC/nº de refactorings da Parte A; decidir se o alvo complementar entra.
 - [ ] **B5 — Alvo complementar (opcional):** se necessário, refatorar `AnnotationInfoList.handleRepeatableAnnotations` na `feat/refactorings`, em commit próprio, com testes direcionados.
@@ -200,9 +202,9 @@ Pendências de configuração (ver seção 8): Checkstyle bruto/configuração d
 
 | Item | Para quê | Status |
 |---|---|---|
-| Checkstyle bruto (XML/HTML/CSV) + configuração/versão da Seção 10.3 | Comparar o alvo e reproduzir os números | PENDENTE |
-| Baseline do Metrics plugin no 4.8.196 | Comparação antes/depois no mesmo escopo | PENDENTE |
-| Confirmação do escopo do baseline | Garantir mesma configuração | PENDENTE |
+| Checkstyle bruto (XML/HTML/CSV) + configuração/versão da Seção 10.3 | Comparar o alvo e reproduzir os números | DISPONÍVEL em `section12/antes/checkstyle/` |
+| Baseline do Metrics plugin no 4.8.196 | Comparação antes/depois no mesmo escopo | AUXILIAR em `section12/antes/metrics/`; rerun produção-only PENDENTE |
+| Confirmação do escopo do baseline | Garantir mesma configuração | CONFIRMADO: produção-only (`src/main/java`) |
 | Testes de caracterização | Decidir se serão adicionados | PENDENTE |
 | Tratamento dos 3 `EmptyCatchBlock` | Decidir se entram ou ficam de fora | PENDENTE |
 | Destino do PR | Fork do curso ou upstream | PENDENTE |
@@ -226,7 +228,7 @@ Regras:
 
 ## 10. Limitações e riscos
 
-- **JDK 21+** é bloqueado pelo enforcer; usar JDK 8–20 (preferir 17).
+- **JDK 21+** é bloqueado pelo enforcer; usar JDK 8–20 (preferir 17). O baseline usou JDK 17 em `/tmp/opencode/jdk17`; Checkstyle exige JDK 21.
 - Sem `matplotlib`/`pandas`: não gerar figuras; os CSVs ficam prontos para uso externo.
 - SonarQube está fora do escopo da Seção 12.
 - Testes de path/UNC podem variar por SO; registrar diferenças.
@@ -237,7 +239,7 @@ Regras:
 
 ## 11. Entregáveis e definição de pronto
 
-- `quality-reports/section12/antes/` com comportamento e métricas brutas do `8f16afe2`.
+- `quality-reports/section12/antes/` com comportamento e métricas brutas do `8f16afe2` — **pronto** (exceto Metrics produção-only).
 - `quality-reports/section12/depois/` com as mesmas métricas no branch integrado.
 - Tabela §7 do `HANDOFF.md` preenchida, com análise crítica.
 - Relatório da Seção 12 com 12.1 (uma subseção por modificação, com diff) e 12.2 (ferramentas e relatórios).

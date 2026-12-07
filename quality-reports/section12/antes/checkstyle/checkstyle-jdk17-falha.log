@@ -1,0 +1,164 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------< io.github.classgraph.section12:checkstyle-runner >----------
+[INFO] Building ClassGraph Section 12 Checkstyle runner 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- checkstyle:3.6.0:checkstyle (default-cli) @ checkstyle-runner ---
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/puppycrawl/tools/checkstyle/14.3.0/checkstyle-14.3.0.pom
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/puppycrawl/tools/checkstyle/14.3.0/checkstyle-14.3.0.pom (261 kB at 283 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/puppycrawl/tools/checkstyle/14.3.0/checkstyle-14.3.0.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/puppycrawl/tools/checkstyle/14.3.0/checkstyle-14.3.0.jar (2.3 MB at 2.6 MB/s)
+[WARNING] Error injecting: org.apache.maven.plugins.checkstyle.CheckstyleReport
+java.lang.UnsupportedClassVersionError: com/puppycrawl/tools/checkstyle/api/AuditListener has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0
+    at java.lang.ClassLoader.defineClass1 (Native Method)
+    at java.lang.ClassLoader.defineClass (ClassLoader.java:1017)
+    at java.security.SecureClassLoader.defineClass (SecureClassLoader.java:150)
+    at java.net.URLClassLoader.defineClass (URLClassLoader.java:524)
+    at java.net.URLClassLoader$1.run (URLClassLoader.java:427)
+    at java.net.URLClassLoader$1.run (URLClassLoader.java:421)
+    at java.security.AccessController.doPrivileged (AccessController.java:712)
+    at java.net.URLClassLoader.findClass (URLClassLoader.java:420)
+    at org.codehaus.plexus.classworlds.realm.ClassRealm.findClassInternal (ClassRealm.java:243)
+    at org.codehaus.plexus.classworlds.realm.ClassRealm.loadClassFromSelf (ClassRealm.java:338)
+    at org.codehaus.plexus.classworlds.strategy.SelfFirstStrategy.loadClass (SelfFirstStrategy.java:36)
+    at org.codehaus.plexus.classworlds.realm.ClassRealm.unsynchronizedLoadClass (ClassRealm.java:211)
+    at org.codehaus.plexus.classworlds.realm.ClassRealm.loadClass (ClassRealm.java:202)
+    at org.codehaus.plexus.classworlds.realm.ClassRealm.loadClass (ClassRealm.java:198)
+    at java.lang.Class.getDeclaredConstructors0 (Native Method)
+    at java.lang.Class.privateGetDeclaredConstructors (Class.java:3375)
+    at java.lang.Class.getDeclaredConstructors (Class.java:2557)
+    at com.google.inject.spi.InjectionPoint.forConstructorOf (InjectionPoint.java:299)
+    at com.google.inject.internal.ConstructorBindingImpl.create (ConstructorBindingImpl.java:121)
+    at com.google.inject.internal.InjectorImpl.createUninitializedBinding (InjectorImpl.java:715)
+    at com.google.inject.internal.InjectorImpl.createJustInTimeBinding (InjectorImpl.java:941)
+    at com.google.inject.internal.InjectorImpl.createJustInTimeBindingRecursive (InjectorImpl.java:863)
+    at com.google.inject.internal.InjectorImpl.getJustInTimeBinding (InjectorImpl.java:300)
+    at com.google.inject.internal.InjectorImpl.getBindingOrThrow (InjectorImpl.java:223)
+    at com.google.inject.internal.InjectorImpl.getProviderOrThrow (InjectorImpl.java:1093)
+    at com.google.inject.internal.InjectorImpl.getProvider (InjectorImpl.java:1122)
+    at com.google.inject.internal.InjectorImpl.getProvider (InjectorImpl.java:1087)
+    at com.google.inject.internal.InjectorImpl.getInstance (InjectorImpl.java:1139)
+    at org.eclipse.sisu.space.AbstractDeferredClass.get (AbstractDeferredClass.java:45)
+    at com.google.inject.internal.ProviderInternalFactory.provision (ProviderInternalFactory.java:86)
+    at com.google.inject.internal.InternalFactoryToInitializableAdapter.provision (InternalFactoryToInitializableAdapter.java:57)
+    at com.google.inject.internal.ProviderInternalFactory$1.call (ProviderInternalFactory.java:67)
+    at com.google.inject.internal.ProvisionListenerStackCallback$Provision.provision (ProvisionListenerStackCallback.java:109)
+    at com.google.inject.internal.ProvisionListenerStackCallback$Provision.provision (ProvisionListenerStackCallback.java:124)
+    at com.google.inject.internal.ProvisionListenerStackCallback.provision (ProvisionListenerStackCallback.java:66)
+    at com.google.inject.internal.ProviderInternalFactory.circularGet (ProviderInternalFactory.java:62)
+    at com.google.inject.internal.InternalFactoryToInitializableAdapter.get (InternalFactoryToInitializableAdapter.java:47)
+    at com.google.inject.internal.InjectorImpl$1.get (InjectorImpl.java:1101)
+    at org.eclipse.sisu.inject.Guice4$2.get (Guice4.java:184)
+    at org.eclipse.sisu.inject.LazyBeanEntry.getValue (LazyBeanEntry.java:71)
+    at org.eclipse.sisu.plexus.LazyPlexusBean.getValue (LazyPlexusBean.java:48)
+    at org.codehaus.plexus.DefaultPlexusContainer.lookup (DefaultPlexusContainer.java:246)
+    at org.codehaus.plexus.DefaultPlexusContainer.lookup (DefaultPlexusContainer.java:240)
+    at org.apache.maven.plugin.internal.DefaultMavenPluginManager.getConfiguredMojo (DefaultMavenPluginManager.java:503)
+    at org.apache.maven.plugin.DefaultBuildPluginManager.executeMojo (DefaultBuildPluginManager.java:114)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute2 (MojoExecutor.java:328)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute (MojoExecutor.java:316)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:212)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:174)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.access$000 (MojoExecutor.java:75)
+    at org.apache.maven.lifecycle.internal.MojoExecutor$1.run (MojoExecutor.java:162)
+    at org.apache.maven.plugin.DefaultMojosExecutionStrategy.execute (DefaultMojosExecutionStrategy.java:39)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:159)
+    at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject (LifecycleModuleBuilder.java:105)
+    at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject (LifecycleModuleBuilder.java:73)
+    at org.apache.maven.lifecycle.internal.builder.singlethreaded.SingleThreadedBuilder.build (SingleThreadedBuilder.java:53)
+    at org.apache.maven.lifecycle.internal.LifecycleStarter.execute (LifecycleStarter.java:118)
+    at org.apache.maven.DefaultMaven.doExecute (DefaultMaven.java:261)
+    at org.apache.maven.DefaultMaven.doExecute (DefaultMaven.java:173)
+    at org.apache.maven.DefaultMaven.execute (DefaultMaven.java:101)
+    at org.apache.maven.cli.MavenCli.execute (MavenCli.java:919)
+    at org.apache.maven.cli.MavenCli.doMain (MavenCli.java:285)
+    at org.apache.maven.cli.MavenCli.main (MavenCli.java:207)
+    at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0 (Native Method)
+    at jdk.internal.reflect.NativeMethodAccessorImpl.invoke (NativeMethodAccessorImpl.java:77)
+    at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke (DelegatingMethodAccessorImpl.java:43)
+    at java.lang.reflect.Method.invoke (Method.java:569)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.launchEnhanced (Launcher.java:255)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.launch (Launcher.java:201)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.mainWithExitCode (Launcher.java:362)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.main (Launcher.java:314)
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.885 s
+[INFO] Finished at: 2026-12-07T15:38:40-03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-checkstyle-plugin:3.6.0:checkstyle (default-cli) on project checkstyle-runner: Execution default-cli of goal org.apache.maven.plugins:maven-checkstyle-plugin:3.6.0:checkstyle failed: An API incompatibility was encountered while executing org.apache.maven.plugins:maven-checkstyle-plugin:3.6.0:checkstyle: java.lang.UnsupportedClassVersionError: com/puppycrawl/tools/checkstyle/api/AuditListener has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0
+[ERROR] -----------------------------------------------------
+[ERROR] realm =    plugin>org.apache.maven.plugins:maven-checkstyle-plugin:3.6.0
+[ERROR] strategy = org.codehaus.plexus.classworlds.strategy.SelfFirstStrategy
+[ERROR] urls[0] = file:/home/rafael/.m2/repository/org/apache/maven/plugins/maven-checkstyle-plugin/3.6.0/maven-checkstyle-plugin-3.6.0.jar
+[ERROR] urls[1] = file:/home/rafael/.m2/repository/com/puppycrawl/tools/checkstyle/14.3.0/checkstyle-14.3.0.jar
+[ERROR] urls[2] = file:/home/rafael/.m2/repository/commons-logging/commons-logging/1.4.0/commons-logging-1.4.0.jar
+[ERROR] urls[3] = file:/home/rafael/.m2/repository/info/picocli/picocli/4.7.7/picocli-4.7.7.jar
+[ERROR] urls[4] = file:/home/rafael/.m2/repository/org/antlr/antlr4-runtime/4.13.2/antlr4-runtime-4.13.2.jar
+[ERROR] urls[5] = file:/home/rafael/.m2/repository/commons-beanutils/commons-beanutils/1.11.0/commons-beanutils-1.11.0.jar
+[ERROR] urls[6] = file:/home/rafael/.m2/repository/commons-collections/commons-collections/3.2.2/commons-collections-3.2.2.jar
+[ERROR] urls[7] = file:/home/rafael/.m2/repository/com/google/guava/guava/33.7.1-jre/guava-33.7.1-jre.jar
+[ERROR] urls[8] = file:/home/rafael/.m2/repository/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar
+[ERROR] urls[9] = file:/home/rafael/.m2/repository/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar
+[ERROR] urls[10] = file:/home/rafael/.m2/repository/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar
+[ERROR] urls[11] = file:/home/rafael/.m2/repository/com/google/errorprone/error_prone_annotations/2.50.0/error_prone_annotations-2.50.0.jar
+[ERROR] urls[12] = file:/home/rafael/.m2/repository/com/google/j2objc/j2objc-annotations/3.1/j2objc-annotations-3.1.jar
+[ERROR] urls[13] = file:/home/rafael/.m2/repository/org/reflections/reflections/0.10.2/reflections-0.10.2.jar
+[ERROR] urls[14] = file:/home/rafael/.m2/repository/org/javassist/javassist/3.28.0-GA/javassist-3.28.0-GA.jar
+[ERROR] urls[15] = file:/home/rafael/.m2/repository/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.jar
+[ERROR] urls[16] = file:/home/rafael/.m2/repository/org/slf4j/slf4j-simple/2.0.20/slf4j-simple-2.0.20.jar
+[ERROR] urls[17] = file:/home/rafael/.m2/repository/net/sf/saxon/Saxon-HE/12.9/Saxon-HE-12.9.jar
+[ERROR] urls[18] = file:/home/rafael/.m2/repository/org/xmlresolver/xmlresolver/5.3.3/xmlresolver-5.3.3.jar
+[ERROR] urls[19] = file:/home/rafael/.m2/repository/org/xmlresolver/xmlresolver/5.3.3/xmlresolver-5.3.3-data.jar
+[ERROR] urls[20] = file:/home/rafael/.m2/repository/org/apache/maven/reporting/maven-reporting-api/4.0.0/maven-reporting-api-4.0.0.jar
+[ERROR] urls[21] = file:/home/rafael/.m2/repository/org/apache/maven/reporting/maven-reporting-impl/4.0.0/maven-reporting-impl-4.0.0.jar
+[ERROR] urls[22] = file:/home/rafael/.m2/repository/org/apache/maven/shared/maven-shared-utils/3.4.2/maven-shared-utils-3.4.2.jar
+[ERROR] urls[23] = file:/home/rafael/.m2/repository/org/apache/maven/doxia/doxia-site-model/2.0.0/doxia-site-model-2.0.0.jar
+[ERROR] urls[24] = file:/home/rafael/.m2/repository/org/apache/maven/doxia/doxia-site-renderer/2.0.0/doxia-site-renderer-2.0.0.jar
+[ERROR] urls[25] = file:/home/rafael/.m2/repository/org/apache/maven/doxia/doxia-skin-model/2.0.0/doxia-skin-model-2.0.0.jar
+[ERROR] urls[26] = file:/home/rafael/.m2/repository/org/apache/maven/doxia/doxia-module-xhtml5/2.0.0/doxia-module-xhtml5-2.0.0.jar
+[ERROR] urls[27] = file:/home/rafael/.m2/repository/org/codehaus/plexus/plexus-velocity/2.2.0/plexus-velocity-2.2.0.jar
+[ERROR] urls[28] = file:/home/rafael/.m2/repository/org/apache/velocity/velocity-engine-core/2.4/velocity-engine-core-2.4.jar
+[ERROR] urls[29] = file:/home/rafael/.m2/repository/org/apache/velocity/tools/velocity-tools-generic/3.1/velocity-tools-generic-3.1.jar
+[ERROR] urls[30] = file:/home/rafael/.m2/repository/org/apache/commons/commons-digester3/3.2/commons-digester3-3.2.jar
+[ERROR] urls[31] = file:/home/rafael/.m2/repository/com/github/cliftonlabs/json-simple/3.0.2/json-simple-3.0.2.jar
+[ERROR] urls[32] = file:/home/rafael/.m2/repository/org/apache/maven/doxia/doxia-module-apt/2.0.0/doxia-module-apt-2.0.0.jar
+[ERROR] urls[33] = file:/home/rafael/.m2/repository/org/apache/maven/doxia/doxia-module-xdoc/2.0.0/doxia-module-xdoc-2.0.0.jar
+[ERROR] urls[34] = file:/home/rafael/.m2/repository/org/apache/maven/maven-archiver/3.6.2/maven-archiver-3.6.2.jar
+[ERROR] urls[35] = file:/home/rafael/.m2/repository/org/codehaus/plexus/plexus-archiver/4.9.2/plexus-archiver-4.9.2.jar
+[ERROR] urls[36] = file:/home/rafael/.m2/repository/org/codehaus/plexus/plexus-io/3.4.2/plexus-io-3.4.2.jar
+[ERROR] urls[37] = file:/home/rafael/.m2/repository/org/apache/commons/commons-compress/1.26.1/commons-compress-1.26.1.jar
+[ERROR] urls[38] = file:/home/rafael/.m2/repository/commons-codec/commons-codec/1.16.1/commons-codec-1.16.1.jar
+[ERROR] urls[39] = file:/home/rafael/.m2/repository/org/iq80/snappy/snappy/0.4/snappy-0.4.jar
+[ERROR] urls[40] = file:/home/rafael/.m2/repository/org/tukaani/xz/1.9/xz-1.9.jar
+[ERROR] urls[41] = file:/home/rafael/.m2/repository/com/github/luben/zstd-jni/1.5.5-11/zstd-jni-1.5.5-11.jar
+[ERROR] urls[42] = file:/home/rafael/.m2/repository/org/eclipse/sisu/org.eclipse.sisu.inject/0.9.0.M3/org.eclipse.sisu.inject-0.9.0.M3.jar
+[ERROR] urls[43] = file:/home/rafael/.m2/repository/org/apache/maven/doxia/doxia-sink-api/2.0.0/doxia-sink-api-2.0.0.jar
+[ERROR] urls[44] = file:/home/rafael/.m2/repository/org/apache/maven/doxia/doxia-core/2.0.0/doxia-core-2.0.0.jar
+[ERROR] urls[45] = file:/home/rafael/.m2/repository/commons-io/commons-io/2.17.0/commons-io-2.17.0.jar
+[ERROR] urls[46] = file:/home/rafael/.m2/repository/org/apache/commons/commons-text/1.12.0/commons-text-1.12.0.jar
+[ERROR] urls[47] = file:/home/rafael/.m2/repository/org/apache/maven/doxia/doxia-integration-tools/2.0.0/doxia-integration-tools-2.0.0.jar
+[ERROR] urls[48] = file:/home/rafael/.m2/repository/org/codehaus/plexus/plexus-interpolation/1.27/plexus-interpolation-1.27.jar
+[ERROR] urls[49] = file:/home/rafael/.m2/repository/org/codehaus/plexus/plexus-component-annotations/2.2.0/plexus-component-annotations-2.2.0.jar
+[ERROR] urls[50] = file:/home/rafael/.m2/repository/org/codehaus/plexus/plexus-resources/1.3.0/plexus-resources-1.3.0.jar
+[ERROR] urls[51] = file:/home/rafael/.m2/repository/org/codehaus/plexus/plexus-utils/4.0.1/plexus-utils-4.0.1.jar
+[ERROR] urls[52] = file:/home/rafael/.m2/repository/org/codehaus/plexus/plexus-xml/3.0.1/plexus-xml-3.0.1.jar
+[ERROR] urls[53] = file:/home/rafael/.m2/repository/org/codehaus/plexus/plexus-i18n/1.0-beta-10/plexus-i18n-1.0-beta-10.jar
+[ERROR] urls[54] = file:/home/rafael/.m2/repository/org/apache/commons/commons-lang3/3.17.0/commons-lang3-3.17.0.jar
+[ERROR] urls[55] = file:/home/rafael/.m2/repository/javax/xml/bind/jaxb-api/2.3.1/jaxb-api-2.3.1.jar
+[ERROR] urls[56] = file:/home/rafael/.m2/repository/javax/activation/javax.activation-api/1.2.0/javax.activation-api-1.2.0.jar
+[ERROR] Number of foreign imports: 1
+[ERROR] import: Entry[import  from realm ClassRealm[maven.api, parent: null]]
+[ERROR] 
+[ERROR] -----------------------------------------------------
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/PluginContainerException
+EXIT=1
