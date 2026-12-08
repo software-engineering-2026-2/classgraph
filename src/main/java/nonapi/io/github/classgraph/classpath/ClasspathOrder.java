@@ -261,24 +261,32 @@ public class ClasspathOrder {
     }
 
     /**
-     * Test to see if a classpath element passes the user's filters, testing both the path and, if it differs, the
-     * resolved path.
+     * Test to see if a classpath element path has been filtered out by the user.
      *
-     * @param classpathElementURL
-     *            the classpath element URL, or null if the classpath element was not given as a URL
+     * @param classpathElementPath
+     *            the classpath element path
+     * @return true, if not filtered out
+     */
+    private boolean filter(final String classpathElementPath) {
+        return filter(null, classpathElementPath);
+    }
+
+    /**
+     * Test to see if a classpath element path passes the user's filters, testing both the path and, if it differs,
+     * the resolved path.
+     *
      * @param classpathElementPath
      *            the classpath element path
      * @param classpathElementPathResolved
      *            the resolved classpath element path
      * @return true, if not filtered out
      */
-    private boolean passesFilters(final URL classpathElementURL, final String classpathElementPath,
-            final String classpathElementPathResolved) {
-        if (!filter(classpathElementURL, classpathElementPath)) {
+    private boolean passesFilters(final String classpathElementPath, final String classpathElementPathResolved) {
+        if (!filter(classpathElementPath)) {
             return false;
         }
         return classpathElementPath.equals(classpathElementPathResolved)
-                || filter(classpathElementURL, classpathElementPathResolved);
+                || filter(classpathElementPathResolved);
     }
 
     /**
@@ -322,8 +330,6 @@ public class ClasspathOrder {
     /**
      * Add all entries in a wildcarded classpath directory.
      *
-     * @param pathElementURL
-     *            the URL of the path element, or null
      * @param pathElementStr
      *            the directory path, with the wildcard suffix removed
      * @param classLoader
@@ -334,13 +340,13 @@ public class ClasspathOrder {
      *            the LogNode instance to use if logging in verbose mode, or null
      * @return true, if the directory could be listed
      */
-    private boolean addWildcardedDirEntries(final URL pathElementURL, final String pathElementStr,
-            final ClassLoader classLoader, final ScanSpec scanSpec, final LogNode log) {
+    private boolean addWildcardedDirEntries(final String pathElementStr, final ClassLoader classLoader,
+            final ScanSpec scanSpec, final LogNode log) {
         // Has wildcard path element (allowable for local classpaths as of JDK 6)
         // Apply classpath element filters, if any
         final String baseDirPath = pathElementStr;
         final String baseDirPathResolved = FastPathResolver.resolveFilePath(FileUtils.currDirPath(), baseDirPath);
-        if (!passesFilters(pathElementURL, baseDirPath, baseDirPathResolved)) {
+        if (!passesFilters(baseDirPath, baseDirPathResolved)) {
             if (log != null) {
                 log.log("Classpath element did not match filter criterion, skipping: " + pathElementStr);
             }
@@ -413,8 +419,6 @@ public class ClasspathOrder {
     /**
      * Add a non-wildcarded (standard) classpath element.
      *
-     * @param pathElementURL
-     *            the URL of the path element, or null
      * @param pathElementStr
      *            the path element in string format
      * @param classLoader
@@ -425,8 +429,8 @@ public class ClasspathOrder {
      *            the LogNode instance to use if logging in verbose mode, or null
      * @return true, if added and unique
      */
-    private boolean addStandardClasspathEntry(final URL pathElementURL, final String pathElementStr,
-            final ClassLoader classLoader, final ScanSpec scanSpec, final LogNode log) {
+    private boolean addStandardClasspathEntry(final String pathElementStr, final ClassLoader classLoader,
+            final ScanSpec scanSpec, final LogNode log) {
         // Non-wildcarded (standard) classpath element
         final boolean hasGlobCharacter = pathElementStr.indexOf('*') >= 0;
         if (hasGlobCharacter) {
@@ -438,7 +442,7 @@ public class ClasspathOrder {
         }
         final String pathElementResolved = FastPathResolver.resolveFilePath(FileUtils.currDirPath(),
                 pathElementStr);
-        if (!passesFilters(pathElementURL, pathElementStr, pathElementResolved)) {
+        if (!passesFilters(pathElementStr, pathElementResolved)) {
             if (log != null) {
                 log.log("Classpath element did not match filter criterion, skipping: " + pathElementStr
                         + (pathElementStr.equals(pathElementResolved) ? "" : " -> " + pathElementResolved));
@@ -739,9 +743,9 @@ public class ClasspathOrder {
                     log);
         }
         if (hasWildcardSuffix) {
-            return addWildcardedDirEntries(pathElementURL, pathElementStr, classLoader, scanSpec, log);
+            return addWildcardedDirEntries(pathElementStr, classLoader, scanSpec, log);
         }
-        return addStandardClasspathEntry(pathElementURL, pathElementStr, classLoader, scanSpec, log);
+        return addStandardClasspathEntry(pathElementStr, classLoader, scanSpec, log);
     }
 
     /**
