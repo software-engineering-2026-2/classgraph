@@ -355,21 +355,10 @@ public class ClasspathOrder {
 
         // Check the path before the "/*" suffix is a directory
         final File baseDir = new File(baseDirPathResolved);
-        if (!baseDir.exists()) {
+        final String baseDirError = getWildcardedDirError(baseDir, pathElementStr);
+        if (baseDirError != null) {
             if (log != null) {
-                log.log("Directory does not exist for wildcard classpath element: " + pathElementStr);
-            }
-            return false;
-        }
-        if (!FileUtils.canRead(baseDir)) {
-            if (log != null) {
-                log.log("Cannot read directory for wildcard classpath element: " + pathElementStr);
-            }
-            return false;
-        }
-        if (!baseDir.isDirectory()) {
-            if (log != null) {
-                log.log("Wildcard is appended to something other than a directory: " + pathElementStr);
+                log.log(baseDirError);
             }
             return false;
         }
@@ -385,6 +374,28 @@ public class ClasspathOrder {
             addWildcardedDirEntry(fileInDir, classLoader, scanSpec, dirLog);
         }
         return true;
+    }
+
+    /**
+     * Check whether a wildcarded classpath directory can be listed.
+     *
+     * @param baseDir
+     *            the directory before the "/*" suffix
+     * @param pathElementStr
+     *            the wildcarded path element
+     * @return an error message if the directory cannot be listed, or null if it can
+     */
+    private static String getWildcardedDirError(final File baseDir, final String pathElementStr) {
+        if (!baseDir.exists()) {
+            return "Directory does not exist for wildcard classpath element: " + pathElementStr;
+        }
+        if (!FileUtils.canRead(baseDir)) {
+            return "Cannot read directory for wildcard classpath element: " + pathElementStr;
+        }
+        if (!baseDir.isDirectory()) {
+            return "Wildcard is appended to something other than a directory: " + pathElementStr;
+        }
+        return null;
     }
 
     /**
@@ -451,24 +462,44 @@ public class ClasspathOrder {
         }
         final boolean isUncPath = pathElementResolved.startsWith("//");
         if (isUncPath) {
-            // Handle Windows UNC paths (#705).
-            // File supports UNC paths directly:
-            // https://wiki.eclipse.org/Eclipse/UNC_Paths#Programming_with_UNC_paths
             try {
-                final File file = new File(pathElementResolved);
-                if (addClasspathEntry(file, pathElementResolved, classLoader, scanSpec)) {
-                    logFoundClasspathElement(log, pathElementResolved, pathElementStr, pathElementResolved);
-                    return true;
-                } else {
-                    logIgnoringDuplicateClasspathElement(log, pathElementStr, pathElementStr, pathElementResolved);
-                    return false;
-                }
+                return addUncClasspathEntry(pathElementStr, pathElementResolved, classLoader, scanSpec, log);
             } catch (final Exception e) {
                 // Fall through
             }
         }
         if (addClasspathEntry(pathElementResolved, pathElementResolved, classLoader, scanSpec)) {
             logFoundClasspathElement(log, pathElementStr, pathElementStr, pathElementResolved);
+            return true;
+        } else {
+            logIgnoringDuplicateClasspathElement(log, pathElementStr, pathElementStr, pathElementResolved);
+            return false;
+        }
+    }
+
+    /**
+     * Add a Windows UNC classpath entry.
+     *
+     * @param pathElementStr
+     *            the path element in string format
+     * @param pathElementResolved
+     *            the resolved classpath element path
+     * @param classLoader
+     *            the classloader
+     * @param scanSpec
+     *            the scan spec
+     * @param log
+     *            the LogNode instance to use if logging in verbose mode, or null
+     * @return true if added, or false if it was a duplicate
+     */
+    private boolean addUncClasspathEntry(final String pathElementStr, final String pathElementResolved,
+            final ClassLoader classLoader, final ScanSpec scanSpec, final LogNode log) {
+        // Handle Windows UNC paths (#705).
+        // File supports UNC paths directly:
+        // https://wiki.eclipse.org/Eclipse/UNC_Paths#Programming_with_UNC_paths
+        final File file = new File(pathElementResolved);
+        if (addClasspathEntry(file, pathElementResolved, classLoader, scanSpec)) {
+            logFoundClasspathElement(log, pathElementResolved, pathElementStr, pathElementResolved);
             return true;
         } else {
             logIgnoringDuplicateClasspathElement(log, pathElementStr, pathElementStr, pathElementResolved);
@@ -659,37 +690,61 @@ public class ClasspathOrder {
         if (!m1.find()) {
             return null;
         }
-        URL pathElementURL = null;
-        try {
-            pathElementURL = pathElement instanceof URL ? (URL) pathElement
-                    : pathElement instanceof URI ? ((URI) pathElement).toURL()
-                            : pathElement instanceof Path ? ((Path) pathElement).toUri().toURL()
-                                    : pathElement instanceof File ? ((File) pathElement).toURI().toURL() : null;
-        } catch (final MalformedURLException | IllegalArgumentException | IOError | SecurityException e2) {
-            // Fall through
-        }
+        // Path element string is URL with scheme other than `[jar:]file:`, so need to actually
+        // parse URL, since the scheme may be a custom scheme
+        URL pathElementURL = toClasspathElementURLFromPathElement(pathElement);
         if (pathElementURL == null) {
-            // Escape percentage characters in URLs (#255)
-            final String urlStr = pathElementStr.replace("%", "%25");
-            try {
-                pathElementURL = new URL(urlStr);
-            } catch (final MalformedURLException e) {
-                try {
-                    pathElementURL = new File(urlStr).toURI().toURL();
-                } catch (final MalformedURLException | IllegalArgumentException | IOError | SecurityException e1) {
-                    // Final fallback -- try just using the raw string as a URL
-                    try {
-                        pathElementURL = new URL(pathElementStr);
-                    } catch (final MalformedURLException e2) {
-                        // Fall through
-                    }
-                }
-            }
+            pathElementURL = toClasspathElementURLFromString(pathElementStr);
         }
         if (pathElementURL == null && log != null) {
             log.log("Failed to convert classpath element to URL: " + pathElement);
         }
         return pathElementURL;
+    }
+
+    /**
+     * Convert a {@link URL}, {@link URI}, {@link Path} or {@link File} path element to a {@link URL}.
+     *
+     * @param pathElement
+     *            the path element
+     * @return the {@link URL} of the path element, or null if it is not one of the supported types or could not
+     *         be converted
+     */
+    private static URL toClasspathElementURLFromPathElement(final Object pathElement) {
+        try {
+            return pathElement instanceof URL ? (URL) pathElement
+                    : pathElement instanceof URI ? ((URI) pathElement).toURL()
+                            : pathElement instanceof Path ? ((Path) pathElement).toUri().toURL()
+                                    : pathElement instanceof File ? ((File) pathElement).toURI().toURL() : null;
+        } catch (final MalformedURLException | IllegalArgumentException | IOError | SecurityException e) {
+            return null;
+        }
+    }
+
+    /**
+     * Convert a path element string to a {@link URL}, trying a few fallbacks.
+     *
+     * @param pathElementStr
+     *            the path element in string format
+     * @return the {@link URL} of the path element, or null if it could not be converted
+     */
+    private static URL toClasspathElementURLFromString(final String pathElementStr) {
+        // Escape percentage characters in URLs (#255)
+        final String urlStr = pathElementStr.replace("%", "%25");
+        try {
+            return new URL(urlStr);
+        } catch (final MalformedURLException e) {
+            try {
+                return new File(urlStr).toURI().toURL();
+            } catch (final MalformedURLException | IllegalArgumentException | IOError | SecurityException e1) {
+                // Final fallback -- try just using the raw string as a URL
+                try {
+                    return new URL(pathElementStr);
+                } catch (final MalformedURLException e2) {
+                    return null;
+                }
+            }
+        }
     }
 
     /**
