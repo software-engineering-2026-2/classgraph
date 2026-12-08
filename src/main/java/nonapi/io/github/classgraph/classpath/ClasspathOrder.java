@@ -312,14 +312,10 @@ public class ClasspathOrder {
         final Object classpathElementObj = pathElement instanceof File ? pathElementStr
                 : pathElementURL != null ? pathElementURL : pathElement;
         if (!addClasspathEntry(classpathElementObj, pathElementStr, classLoader, scanSpec)) {
-            if (log != null) {
-                log.log("Ignoring duplicate classpath element: " + pathElementStr);
-            }
+            logIgnoringDuplicateClasspathElement(log, pathElementStr, pathElementStr, pathElementStr);
             return false;
         }
-        if (log != null) {
-            log.log("Found classpath element: " + pathElementStr);
-        }
+        logFoundClasspathElement(log, pathElementStr, pathElementStr, pathElementStr);
         return true;
     }
 
@@ -408,16 +404,52 @@ public class ClasspathOrder {
         final String fileInDirPathResolved = FastPathResolver.resolveFilePath(FileUtils.currDirPath(),
                 fileInDirPath);
         if (!addClasspathEntry(fileInDirPathResolved, fileInDirPathResolved, classLoader, scanSpec)) {
-            if (dirLog != null) {
-                dirLog.log("Ignoring duplicate classpath element: " + fileInDirPath
-                        + (fileInDirPath.equals(fileInDirPathResolved) ? ""
-                                : " -> " + fileInDirPathResolved));
-            }
+            logIgnoringDuplicateClasspathElement(dirLog, fileInDirPath, fileInDirPath, fileInDirPathResolved);
             return;
         }
-        if (dirLog != null) {
-            dirLog.log("Found classpath element: " + fileInDirPath
-                    + (fileInDirPath.equals(fileInDirPathResolved) ? "" : " -> " + fileInDirPathResolved));
+        logFoundClasspathElement(dirLog, fileInDirPath, fileInDirPath, fileInDirPathResolved);
+    }
+
+    /**
+     * Log that a classpath element was found.
+     *
+     * @param log
+     *            the LogNode instance to use if logging in verbose mode, or null
+     * @param classpathElementPathDisplay
+     *            the path to display in the message
+     * @param classpathElementPath
+     *            the classpath element path, used to decide whether to append the resolved path
+     * @param classpathElementPathResolved
+     *            the resolved classpath element path
+     */
+    private static void logFoundClasspathElement(final LogNode log, final String classpathElementPathDisplay,
+            final String classpathElementPath, final String classpathElementPathResolved) {
+        if (log != null) {
+            log.log("Found classpath element: " + classpathElementPathDisplay
+                    + (classpathElementPath.equals(classpathElementPathResolved) ? ""
+                            : " -> " + classpathElementPathResolved));
+        }
+    }
+
+    /**
+     * Log that a classpath element was a duplicate.
+     *
+     * @param log
+     *            the LogNode instance to use if logging in verbose mode, or null
+     * @param classpathElementPathDisplay
+     *            the path to display in the message
+     * @param classpathElementPath
+     *            the classpath element path, used to decide whether to append the resolved path
+     * @param classpathElementPathResolved
+     *            the resolved classpath element path
+     */
+    private static void logIgnoringDuplicateClasspathElement(final LogNode log,
+            final String classpathElementPathDisplay, final String classpathElementPath,
+            final String classpathElementPathResolved) {
+        if (log != null) {
+            log.log("Ignoring duplicate classpath element: " + classpathElementPathDisplay
+                    + (classpathElementPath.equals(classpathElementPathResolved) ? ""
+                            : " -> " + classpathElementPathResolved));
         }
     }
 
@@ -671,18 +703,11 @@ public class ClasspathOrder {
                 try {
                     final File file = new File(pathElementResolved);
                     if (addClasspathEntry(file, pathElementResolved, classLoader, scanSpec)) {
-                        if (log != null) {
-                            log.log("Found classpath element: " + file
-                                    + (pathElementStr.equals(pathElementResolved) ? ""
-                                            : " -> " + pathElementResolved));
-                        }
+                        logFoundClasspathElement(log, pathElementResolved, pathElementStr, pathElementResolved);
                         return true;
                     } else {
-                        if (log != null) {
-                            log.log("Ignoring duplicate classpath element: " + pathElementStr
-                                    + (pathElementStr.equals(pathElementResolved) ? ""
-                                            : " -> " + pathElementResolved));
-                        }
+                        logIgnoringDuplicateClasspathElement(log, pathElementStr, pathElementStr,
+                                pathElementResolved);
                         return false;
                     }
                 } catch (final Exception e) {
@@ -690,16 +715,10 @@ public class ClasspathOrder {
                 }
             }
             if (addClasspathEntry(pathElementResolved, pathElementResolved, classLoader, scanSpec)) {
-                if (log != null) {
-                    log.log("Found classpath element: " + pathElementStr
-                            + (pathElementStr.equals(pathElementResolved) ? "" : " -> " + pathElementResolved));
-                }
+                logFoundClasspathElement(log, pathElementStr, pathElementStr, pathElementResolved);
                 return true;
             } else {
-                if (log != null) {
-                    log.log("Ignoring duplicate classpath element: " + pathElementStr
-                            + (pathElementStr.equals(pathElementResolved) ? "" : " -> " + pathElementResolved));
-                }
+                logIgnoringDuplicateClasspathElement(log, pathElementStr, pathElementStr, pathElementResolved);
                 return false;
             }
         }
