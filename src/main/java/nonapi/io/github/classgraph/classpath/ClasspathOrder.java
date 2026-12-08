@@ -261,6 +261,27 @@ public class ClasspathOrder {
     }
 
     /**
+     * Test to see if a classpath element passes the user's filters, testing both the path and, if it differs, the
+     * resolved path.
+     *
+     * @param classpathElementURL
+     *            the classpath element URL, or null if the classpath element was not given as a URL
+     * @param classpathElementPath
+     *            the classpath element path
+     * @param classpathElementPathResolved
+     *            the resolved classpath element path
+     * @return true, if not filtered out
+     */
+    private boolean passesFilters(final URL classpathElementURL, final String classpathElementPath,
+            final String classpathElementPathResolved) {
+        if (!filter(classpathElementURL, classpathElementPath)) {
+            return false;
+        }
+        return classpathElementPath.equals(classpathElementPathResolved)
+                || filter(classpathElementURL, classpathElementPathResolved);
+    }
+
+    /**
      * Add a system classpath entry.
      *
      * @param pathEntry
@@ -509,8 +530,7 @@ public class ClasspathOrder {
             final String baseDirPath = pathElementStr;
             final String baseDirPathResolved = FastPathResolver.resolveFilePath(FileUtils.currDirPath(),
                     baseDirPath);
-            if (!filter(pathElementURL, baseDirPath)
-                    || (!baseDirPathResolved.equals(baseDirPath) && !filter(pathElementURL, baseDirPathResolved))) {
+            if (!passesFilters(pathElementURL, baseDirPath, baseDirPathResolved)) {
                 if (log != null) {
                     log.log("Classpath element did not match filter criterion, skipping: " + pathElementStr);
                 }
@@ -581,8 +601,7 @@ public class ClasspathOrder {
             }
             final String pathElementResolved = FastPathResolver.resolveFilePath(FileUtils.currDirPath(),
                     pathElementStr);
-            if (!filter(pathElementURL, pathElementStr) || (!pathElementResolved.equals(pathElementStr)
-                    && !filter(pathElementURL, pathElementResolved))) {
+            if (!passesFilters(pathElementURL, pathElementStr, pathElementResolved)) {
                 if (log != null) {
                     log.log("Classpath element did not match filter criterion, skipping: " + pathElementStr
                             + (pathElementStr.equals(pathElementResolved) ? "" : " -> " + pathElementResolved));
