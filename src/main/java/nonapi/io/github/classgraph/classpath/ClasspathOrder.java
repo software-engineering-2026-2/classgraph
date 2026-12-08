@@ -282,6 +282,48 @@ public class ClasspathOrder {
     }
 
     /**
+     * Add a classpath element that was given as a {@link URL}, {@link URI}, {@link File} or {@link Path}.
+     *
+     * @param pathElement
+     *            the path element
+     * @param pathElementURL
+     *            the URL of the path element, or null
+     * @param pathElementStr
+     *            the path element in string format
+     * @param classLoader
+     *            the classloader
+     * @param scanSpec
+     *            the scan spec
+     * @param log
+     *            the LogNode instance to use if logging in verbose mode, or null
+     * @return true, if added and unique
+     */
+    private boolean addUrlOrFileClasspathEntry(final Object pathElement, final URL pathElementURL,
+            final String pathElementStr, final ClassLoader classLoader, final ScanSpec scanSpec,
+            final LogNode log) {
+        if (!filter(pathElementURL, pathElementStr)) {
+            if (log != null) {
+                log.log("Classpath element did not match filter criterion, skipping: " + pathElementStr);
+            }
+            return false;
+        }
+        // For URL objects, use the object itself (so that URL scheme handling can be undertaken later);
+        // for URI and Path objects, convert to URL; for File objects, use the toString result (the path)
+        final Object classpathElementObj = pathElement instanceof File ? pathElementStr
+                : pathElementURL != null ? pathElementURL : pathElement;
+        if (!addClasspathEntry(classpathElementObj, pathElementStr, classLoader, scanSpec)) {
+            if (log != null) {
+                log.log("Ignoring duplicate classpath element: " + pathElementStr);
+            }
+            return false;
+        }
+        if (log != null) {
+            log.log("Found classpath element: " + pathElementStr);
+        }
+        return true;
+    }
+
+    /**
      * Add a system classpath entry.
      *
      * @param pathEntry
@@ -501,28 +543,8 @@ public class ClasspathOrder {
         }
         if (pathElementURL != null || pathElement instanceof URI || pathElement instanceof File
                 || pathElement instanceof Path) {
-            if (!filter(pathElementURL, pathElementStr)) {
-                if (log != null) {
-                    log.log("Classpath element did not match filter criterion, skipping: " + pathElementStr);
-                }
-                return false;
-            }
-            // For URL objects, use the object itself (so that URL scheme handling can be undertaken later);
-            // for URI and Path objects, convert to URL; for File objects, use the toString result (the path)
-            final Object classpathElementObj;
-            classpathElementObj = pathElement instanceof File ? pathElementStr
-                    : pathElementURL != null ? pathElementURL : pathElement;
-            if (addClasspathEntry(classpathElementObj, pathElementStr, classLoader, scanSpec)) {
-                if (log != null) {
-                    log.log("Found classpath element: " + pathElementStr);
-                }
-                return true;
-            } else {
-                if (log != null) {
-                    log.log("Ignoring duplicate classpath element: " + pathElementStr);
-                }
-                return false;
-            }
+            return addUrlOrFileClasspathEntry(pathElement, pathElementURL, pathElementStr, classLoader, scanSpec,
+                    log);
         }
         if (hasWildcardSuffix) {
             // Has wildcard path element (allowable for local classpaths as of JDK 6)
