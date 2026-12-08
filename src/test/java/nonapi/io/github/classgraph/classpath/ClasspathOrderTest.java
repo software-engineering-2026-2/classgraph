@@ -2,6 +2,7 @@ package nonapi.io.github.classgraph.classpath;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.io.File;
 import java.io.IOException;
 import java.net.URI;
 import java.net.URL;
@@ -104,5 +105,80 @@ public class ClasspathOrderTest {
         }
         assertThat(urls).extracting(URL::toString).containsExactly(dirA.toFile().toURI().toString(),
                 dirB.toFile().toURI().toString());
+    }
+
+    /**
+     * A classpath element added more than once is only recorded once, and the second attempt is reported as a
+     * duplicate.
+     */
+    @Test
+    public void aDuplicateClasspathEntryIsAddedOnlyOnce(@TempDir final Path tempDir) throws IOException {
+        final Path dir = classpathElementDir(tempDir, "dup");
+        final ScanSpec scanSpec = new ScanSpec();
+        final ClasspathOrder classpathOrder = new ClasspathOrder(scanSpec, new ReflectionUtils());
+        assertThat(classpathOrder.addClasspathEntry(dir.toString(), null, scanSpec, null)).isTrue();
+        assertThat(classpathOrder.addClasspathEntry(dir.toString(), null, scanSpec, null)).isFalse();
+        assertThat(classpathOrder.getOrder()).hasSize(1);
+        assertThat(classpathOrder.getClasspathEntryUniqueResolvedPaths()).hasSize(1);
+    }
+
+    /**
+     * A classpath element can be given as a {@link String}, {@link File}, {@link Path}, {@link URI} or
+     * {@link URL}.
+     */
+    @Test
+    public void everyClasspathEntryTypeIsAccepted(@TempDir final Path tempDir) throws Exception {
+        final Path dir = classpathElementDir(tempDir, "types");
+        assertClasspathEntryAdded(dir.toString());
+        assertClasspathEntryAdded(dir.toFile());
+        assertClasspathEntryAdded(dir);
+        assertClasspathEntryAdded(dir.toUri());
+        assertClasspathEntryAdded(dir.toUri().toURL());
+    }
+
+    private static void assertClasspathEntryAdded(final Object entry) {
+        final ScanSpec scanSpec = new ScanSpec();
+        final ClasspathOrder classpathOrder = new ClasspathOrder(scanSpec, new ReflectionUtils());
+        assertThat(classpathOrder.addClasspathEntry(entry, null, scanSpec, null)).as("entry: %s", entry).isTrue();
+        assertThat(classpathOrder.getOrder()).as("order for entry: %s", entry).hasSize(1);
+    }
+
+    /**
+     * A wildcarded directory adds each of the entries directly below it, and only those entries.
+     */
+    @Test
+    public void aWildcardedDirectoryAddsItsEntries(@TempDir final Path tempDir) throws IOException {
+        final Path baseDir = Files.createDirectory(tempDir.resolve("wild"));
+        classpathElementDir(baseDir, "one");
+        classpathElementDir(baseDir, "two");
+        final ScanSpec scanSpec = new ScanSpec();
+        final ClasspathOrder classpathOrder = new ClasspathOrder(scanSpec, new ReflectionUtils());
+        assertThat(classpathOrder.addClasspathEntry(baseDir.toString() + File.separator + "*", null, scanSpec,
+                null)).isTrue();
+        assertThat(classpathOrder.getOrder()).hasSize(2);
+    }
+
+    /**
+     * A wildcarded directory that does not exist is rejected, and nothing is added to the classpath order.
+     */
+    @Test
+    public void aWildcardedDirectoryThatDoesNotExistIsRejected(@TempDir final Path tempDir) {
+        final Path missingDir = tempDir.resolve("missing");
+        final ScanSpec scanSpec = new ScanSpec();
+        final ClasspathOrder classpathOrder = new ClasspathOrder(scanSpec, new ReflectionUtils());
+        assertThat(classpathOrder.addClasspathEntry(missingDir.toString() + File.separator + "*", null, scanSpec,
+                null)).isFalse();
+        assertThat(classpathOrder.getOrder()).isEmpty();
+    }
+
+    /**
+     * A single asterisk is a wildcard for the entries directly below the current directory.
+     */
+    @Test
+    public void aSingleAsteriskAddsTheCurrentDirectoryEntries() {
+        final ScanSpec scanSpec = new ScanSpec();
+        final ClasspathOrder classpathOrder = new ClasspathOrder(scanSpec, new ReflectionUtils());
+        assertThat(classpathOrder.addClasspathEntry("*", null, scanSpec, null)).isTrue();
+        assertThat(classpathOrder.getOrder()).isNotEmpty();
     }
 }
