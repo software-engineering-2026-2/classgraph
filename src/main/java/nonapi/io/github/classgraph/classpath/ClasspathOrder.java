@@ -324,6 +324,104 @@ public class ClasspathOrder {
     }
 
     /**
+     * Add all entries in a wildcarded classpath directory.
+     *
+     * @param pathElementURL
+     *            the URL of the path element, or null
+     * @param pathElementStr
+     *            the directory path, with the wildcard suffix removed
+     * @param classLoader
+     *            the classloader
+     * @param scanSpec
+     *            the scan spec
+     * @param log
+     *            the LogNode instance to use if logging in verbose mode, or null
+     * @return true, if the directory could be listed
+     */
+    private boolean addWildcardedDirEntries(final URL pathElementURL, final String pathElementStr,
+            final ClassLoader classLoader, final ScanSpec scanSpec, final LogNode log) {
+        // Has wildcard path element (allowable for local classpaths as of JDK 6)
+        // Apply classpath element filters, if any
+        final String baseDirPath = pathElementStr;
+        final String baseDirPathResolved = FastPathResolver.resolveFilePath(FileUtils.currDirPath(), baseDirPath);
+        if (!passesFilters(pathElementURL, baseDirPath, baseDirPathResolved)) {
+            if (log != null) {
+                log.log("Classpath element did not match filter criterion, skipping: " + pathElementStr);
+            }
+            return false;
+        }
+
+        // Check the path before the "/*" suffix is a directory
+        final File baseDir = new File(baseDirPathResolved);
+        if (!baseDir.exists()) {
+            if (log != null) {
+                log.log("Directory does not exist for wildcard classpath element: " + pathElementStr);
+            }
+            return false;
+        }
+        if (!FileUtils.canRead(baseDir)) {
+            if (log != null) {
+                log.log("Cannot read directory for wildcard classpath element: " + pathElementStr);
+            }
+            return false;
+        }
+        if (!baseDir.isDirectory()) {
+            if (log != null) {
+                log.log("Wildcard is appended to something other than a directory: " + pathElementStr);
+            }
+            return false;
+        }
+
+        // Add all elements in the requested directory to the classpath
+        final LogNode dirLog = log == null ? null
+                : log.log("Adding classpath elements from wildcarded directory: " + pathElementStr);
+        final File[] baseDirFiles = baseDir.listFiles();
+        if (baseDirFiles == null) {
+            return false;
+        }
+        for (final File fileInDir : baseDirFiles) {
+            addWildcardedDirEntry(fileInDir, classLoader, scanSpec, dirLog);
+        }
+        return true;
+    }
+
+    /**
+     * Add a single entry of a wildcarded classpath directory.
+     *
+     * @param fileInDir
+     *            the directory entry
+     * @param classLoader
+     *            the classloader
+     * @param scanSpec
+     *            the scan spec
+     * @param dirLog
+     *            the LogNode instance to use if logging in verbose mode, or null
+     */
+    private void addWildcardedDirEntry(final File fileInDir, final ClassLoader classLoader,
+            final ScanSpec scanSpec, final LogNode dirLog) {
+        final String name = fileInDir.getName();
+        if (name.equals(".") || name.equals("..")) {
+            return;
+        }
+        // Add each directory entry as a classpath element
+        final String fileInDirPath = fileInDir.getPath();
+        final String fileInDirPathResolved = FastPathResolver.resolveFilePath(FileUtils.currDirPath(),
+                fileInDirPath);
+        if (!addClasspathEntry(fileInDirPathResolved, fileInDirPathResolved, classLoader, scanSpec)) {
+            if (dirLog != null) {
+                dirLog.log("Ignoring duplicate classpath element: " + fileInDirPath
+                        + (fileInDirPath.equals(fileInDirPathResolved) ? ""
+                                : " -> " + fileInDirPathResolved));
+            }
+            return;
+        }
+        if (dirLog != null) {
+            dirLog.log("Found classpath element: " + fileInDirPath
+                    + (fileInDirPath.equals(fileInDirPathResolved) ? "" : " -> " + fileInDirPathResolved));
+        }
+    }
+
+    /**
      * Add a system classpath entry.
      *
      * @param pathEntry
@@ -547,71 +645,7 @@ public class ClasspathOrder {
                     log);
         }
         if (hasWildcardSuffix) {
-            // Has wildcard path element (allowable for local classpaths as of JDK 6)
-            // Apply classpath element filters, if any 
-            final String baseDirPath = pathElementStr;
-            final String baseDirPathResolved = FastPathResolver.resolveFilePath(FileUtils.currDirPath(),
-                    baseDirPath);
-            if (!passesFilters(pathElementURL, baseDirPath, baseDirPathResolved)) {
-                if (log != null) {
-                    log.log("Classpath element did not match filter criterion, skipping: " + pathElementStr);
-                }
-                return false;
-            }
-
-            // Check the path before the "/*" suffix is a directory 
-            final File baseDir = new File(baseDirPathResolved);
-            if (!baseDir.exists()) {
-                if (log != null) {
-                    log.log("Directory does not exist for wildcard classpath element: " + pathElementStr);
-                }
-                return false;
-            }
-            if (!FileUtils.canRead(baseDir)) {
-                if (log != null) {
-                    log.log("Cannot read directory for wildcard classpath element: " + pathElementStr);
-                }
-                return false;
-            }
-            if (!baseDir.isDirectory()) {
-                if (log != null) {
-                    log.log("Wildcard is appended to something other than a directory: " + pathElementStr);
-                }
-                return false;
-            }
-
-            // Add all elements in the requested directory to the classpath
-            final LogNode dirLog = log == null ? null
-                    : log.log("Adding classpath elements from wildcarded directory: " + pathElementStr);
-            final File[] baseDirFiles = baseDir.listFiles();
-            if (baseDirFiles != null) {
-                for (final File fileInDir : baseDirFiles) {
-                    final String name = fileInDir.getName();
-                    if (!name.equals(".") && !name.equals("..")) {
-                        // Add each directory entry as a classpath element
-                        final String fileInDirPath = fileInDir.getPath();
-                        final String fileInDirPathResolved = FastPathResolver
-                                .resolveFilePath(FileUtils.currDirPath(), fileInDirPath);
-                        if (addClasspathEntry(fileInDirPathResolved, fileInDirPathResolved, classLoader,
-                                scanSpec)) {
-                            if (dirLog != null) {
-                                dirLog.log("Found classpath element: " + fileInDirPath
-                                        + (fileInDirPath.equals(fileInDirPathResolved) ? ""
-                                                : " -> " + fileInDirPathResolved));
-                            }
-                        } else {
-                            if (dirLog != null) {
-                                dirLog.log("Ignoring duplicate classpath element: " + fileInDirPath
-                                        + (fileInDirPath.equals(fileInDirPathResolved) ? ""
-                                                : " -> " + fileInDirPathResolved));
-                            }
-                        }
-                    }
-                }
-                return true;
-            } else {
-                return false;
-            }
+            return addWildcardedDirEntries(pathElementURL, pathElementStr, classLoader, scanSpec, log);
         } else {
             // Non-wildcarded (standard) classpath element
             if (pathElementStr.indexOf('*') >= 0) {
