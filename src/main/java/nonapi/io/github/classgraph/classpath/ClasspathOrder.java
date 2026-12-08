@@ -359,6 +359,81 @@ public class ClasspathOrder {
     }
 
     /**
+     * Convert a path element to a string.
+     *
+     * @param pathElement
+     *            the path element
+     * @return the path element in string format
+     */
+    private static String pathElementToString(final Object pathElement) {
+        if (pathElement instanceof Path) {
+            try {
+                // Path objects have to be converted to URIs before calling .toString(), otherwise scheme is dropped
+                String pathElementStr = ((Path) pathElement).toUri().toString();
+                // Windows paths ("C:\x\y") are encoded as "file:///C:/x/y" by Path.toUri().toString(),
+                // but then Paths.get() can't handle paths of the form "///C:/x/y"
+                if (pathElementStr.startsWith("file:///")) {
+                    pathElementStr = ((Path) pathElement).toFile().toString();
+                }
+                return pathElementStr;
+            } catch (final IOError | SecurityException e) {
+                return pathElement.toString();
+            }
+        }
+        return pathElement.toString();
+    }
+
+    /**
+     * Convert a path element string with a URL scheme to a {@link URL}.
+     *
+     * @param pathElement
+     *            the original path element, used for URL objects and for logging
+     * @param pathElementStr
+     *            the path element in string format
+     * @param log
+     *            the LogNode instance to use if logging in verbose mode, or null
+     * @return the {@link URL} of the path element, or null if it could not be converted
+     */
+    private static URL toClasspathElementURL(final Object pathElement, final String pathElementStr,
+            final LogNode log) {
+        final Matcher m1 = schemeMatcher.matcher(pathElementStr);
+        if (!m1.find()) {
+            return null;
+        }
+        URL pathElementURL = null;
+        try {
+            pathElementURL = pathElement instanceof URL ? (URL) pathElement
+                    : pathElement instanceof URI ? ((URI) pathElement).toURL()
+                            : pathElement instanceof Path ? ((Path) pathElement).toUri().toURL()
+                                    : pathElement instanceof File ? ((File) pathElement).toURI().toURL() : null;
+        } catch (final MalformedURLException | IllegalArgumentException | IOError | SecurityException e2) {
+            // Fall through
+        }
+        if (pathElementURL == null) {
+            // Escape percentage characters in URLs (#255)
+            final String urlStr = pathElementStr.replace("%", "%25");
+            try {
+                pathElementURL = new URL(urlStr);
+            } catch (final MalformedURLException e) {
+                try {
+                    pathElementURL = new File(urlStr).toURI().toURL();
+                } catch (final MalformedURLException | IllegalArgumentException | IOError | SecurityException e1) {
+                    // Final fallback -- try just using the raw string as a URL
+                    try {
+                        pathElementURL = new URL(pathElementStr);
+                    } catch (final MalformedURLException e2) {
+                        // Fall through
+                    }
+                }
+            }
+        }
+        if (pathElementURL == null && log != null) {
+            log.log("Failed to convert classpath element to URL: " + pathElement);
+        }
+        return pathElementURL;
+    }
+
+    /**
      * Add a classpath element relative to a base file. May be called by a ClassLoaderHandler to add classpath
      * elements that it knows about. ClassLoaders will be called in order.
      *
@@ -379,22 +454,7 @@ public class ClasspathOrder {
         if (pathElement == null) {
             return false;
         }
-        String pathElementStr;
-        if (pathElement instanceof Path) {
-            try {
-                // Path objects have to be converted to URIs before calling .toString(), otherwise scheme is dropped 
-                pathElementStr = ((Path) pathElement).toUri().toString();
-                // Windows paths ("C:\x\y") are encoded as "file:///C:/x/y" by Path.toUri().toString(),
-                // but then Paths.get() can't handle paths of the form "///C:/x/y"
-                if (pathElementStr.startsWith("file:///")) {
-                    pathElementStr = ((Path) pathElement).toFile().toString();
-                }
-            } catch (IOError | SecurityException e) {
-                pathElementStr = pathElement.toString();
-            }
-        } else {
-            pathElementStr = pathElement.toString();
-        }
+        String pathElementStr = pathElementToString(pathElement);
         if (pathElementStr.isEmpty()) {
             // Check for an empty path element before resolving it, not after: resolving an empty path against the
             // current directory yields the current directory, which would silently turn an empty classpath entry
@@ -414,44 +474,9 @@ public class ClasspathOrder {
             pathElementStr = "";
             // Leave pathElementURL null, so that wildcards can be handled below
         } else {
-            final Matcher m1 = schemeMatcher.matcher(pathElementStr);
-            if (m1.find()) {
-                // Path element string is URL with scheme other than `[jar:]file:`, so need to actually
-                // parse URL, since the scheme may be a custom scheme
-                try {
-                    pathElementURL = pathElement instanceof URL ? (URL) pathElement
-                            : pathElement instanceof URI ? ((URI) pathElement).toURL()
-                                    : pathElement instanceof Path ? ((Path) pathElement).toUri().toURL()
-                                            : pathElement instanceof File ? ((File) pathElement).toURI().toURL()
-                                                    : null;
-                } catch (final MalformedURLException | IllegalArgumentException | IOError | SecurityException e2) {
-                    // Fall through
-                }
-                if (pathElementURL == null) {
-                    // Escape percentage characters in URLs (#255)
-                    final String urlStr = pathElementStr.replace("%", "%25");
-                    try {
-                        pathElementURL = new URL(urlStr);
-                    } catch (final MalformedURLException e) {
-                        try {
-                            pathElementURL = new File(urlStr).toURI().toURL();
-                        } catch (final MalformedURLException | IllegalArgumentException | IOError
-                                | SecurityException e1) {
-                            // Final fallback -- try just using the raw string as a URL
-                            try {
-                                pathElementURL = new URL(pathElementStr);
-                            } catch (final MalformedURLException e2) {
-                                // Fall through
-                            }
-                        }
-                    }
-                }
-                if (pathElementURL == null) {
-                    if (log != null) {
-                        log.log("Failed to convert classpath element to URL: " + pathElement);
-                    }
-                }
-            }
+            // Path element string is URL with scheme other than `[jar:]file:`, so need to actually
+            // parse URL, since the scheme may be a custom scheme
+            pathElementURL = toClasspathElementURL(pathElement, pathElementStr, log);
         }
         if (pathElementURL != null || pathElement instanceof URI || pathElement instanceof File
                 || pathElement instanceof Path) {
