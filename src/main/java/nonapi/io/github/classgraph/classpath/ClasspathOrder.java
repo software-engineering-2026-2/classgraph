@@ -411,6 +411,68 @@ public class ClasspathOrder {
     }
 
     /**
+     * Add a non-wildcarded (standard) classpath element.
+     *
+     * @param pathElementURL
+     *            the URL of the path element, or null
+     * @param pathElementStr
+     *            the path element in string format
+     * @param classLoader
+     *            the classloader
+     * @param scanSpec
+     *            the scan spec
+     * @param log
+     *            the LogNode instance to use if logging in verbose mode, or null
+     * @return true, if added and unique
+     */
+    private boolean addStandardClasspathEntry(final URL pathElementURL, final String pathElementStr,
+            final ClassLoader classLoader, final ScanSpec scanSpec, final LogNode log) {
+        // Non-wildcarded (standard) classpath element
+        final boolean hasGlobCharacter = pathElementStr.indexOf('*') >= 0;
+        if (hasGlobCharacter) {
+            if (log != null) {
+                log.log("Wildcard classpath elements can only end with a suffix of \"/*\", "
+                        + "can't use globs elsewhere in the path: " + pathElementStr);
+            }
+            return false;
+        }
+        final String pathElementResolved = FastPathResolver.resolveFilePath(FileUtils.currDirPath(),
+                pathElementStr);
+        if (!passesFilters(pathElementURL, pathElementStr, pathElementResolved)) {
+            if (log != null) {
+                log.log("Classpath element did not match filter criterion, skipping: " + pathElementStr
+                        + (pathElementStr.equals(pathElementResolved) ? "" : " -> " + pathElementResolved));
+            }
+            return false;
+        }
+        final boolean isUncPath = pathElementResolved.startsWith("//");
+        if (isUncPath) {
+            // Handle Windows UNC paths (#705).
+            // File supports UNC paths directly:
+            // https://wiki.eclipse.org/Eclipse/UNC_Paths#Programming_with_UNC_paths
+            try {
+                final File file = new File(pathElementResolved);
+                if (addClasspathEntry(file, pathElementResolved, classLoader, scanSpec)) {
+                    logFoundClasspathElement(log, pathElementResolved, pathElementStr, pathElementResolved);
+                    return true;
+                } else {
+                    logIgnoringDuplicateClasspathElement(log, pathElementStr, pathElementStr, pathElementResolved);
+                    return false;
+                }
+            } catch (final Exception e) {
+                // Fall through
+            }
+        }
+        if (addClasspathEntry(pathElementResolved, pathElementResolved, classLoader, scanSpec)) {
+            logFoundClasspathElement(log, pathElementStr, pathElementStr, pathElementResolved);
+            return true;
+        } else {
+            logIgnoringDuplicateClasspathElement(log, pathElementStr, pathElementStr, pathElementResolved);
+            return false;
+        }
+    }
+
+    /**
      * Log that a classpath element was found.
      *
      * @param log
@@ -678,50 +740,8 @@ public class ClasspathOrder {
         }
         if (hasWildcardSuffix) {
             return addWildcardedDirEntries(pathElementURL, pathElementStr, classLoader, scanSpec, log);
-        } else {
-            // Non-wildcarded (standard) classpath element
-            if (pathElementStr.indexOf('*') >= 0) {
-                if (log != null) {
-                    log.log("Wildcard classpath elements can only end with a suffix of \"/*\", "
-                            + "can't use globs elsewhere in the path: " + pathElementStr);
-                }
-                return false;
-            }
-            final String pathElementResolved = FastPathResolver.resolveFilePath(FileUtils.currDirPath(),
-                    pathElementStr);
-            if (!passesFilters(pathElementURL, pathElementStr, pathElementResolved)) {
-                if (log != null) {
-                    log.log("Classpath element did not match filter criterion, skipping: " + pathElementStr
-                            + (pathElementStr.equals(pathElementResolved) ? "" : " -> " + pathElementResolved));
-                }
-                return false;
-            }
-            if (pathElementResolved.startsWith("//")) {
-                // Handle Windows UNC paths (#705).
-                // File supports UNC paths directly:
-                // https://wiki.eclipse.org/Eclipse/UNC_Paths#Programming_with_UNC_paths
-                try {
-                    final File file = new File(pathElementResolved);
-                    if (addClasspathEntry(file, pathElementResolved, classLoader, scanSpec)) {
-                        logFoundClasspathElement(log, pathElementResolved, pathElementStr, pathElementResolved);
-                        return true;
-                    } else {
-                        logIgnoringDuplicateClasspathElement(log, pathElementStr, pathElementStr,
-                                pathElementResolved);
-                        return false;
-                    }
-                } catch (final Exception e) {
-                    // Fall through
-                }
-            }
-            if (addClasspathEntry(pathElementResolved, pathElementResolved, classLoader, scanSpec)) {
-                logFoundClasspathElement(log, pathElementStr, pathElementStr, pathElementResolved);
-                return true;
-            } else {
-                logIgnoringDuplicateClasspathElement(log, pathElementStr, pathElementStr, pathElementResolved);
-                return false;
-            }
         }
+        return addStandardClasspathEntry(pathElementURL, pathElementStr, classLoader, scanSpec, log);
     }
 
     /**
