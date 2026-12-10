@@ -1,0 +1,29 @@
+SECAO 12 - CLOC - DEPOIS
+========================================================================
+cloc 2.12
+Escopo: src/main/java
+Comando: /tmp/opencode/cloc /tmp/opencode/classgraph-after/src/main/java
+
+Producao: 141 arquivos, 4.081 linhas em branco, 25.243 comentarios,
+27.433 linhas de codigo.
+Total: 141 arquivos, 27.433 linhas de codigo.
+
+Comparacao com o baseline (producao):
+  linhas de codigo: 27.402 -> 27.433 (+31)
+  comentarios:      25.090 -> 25.243 (+153)
+  linhas em branco:  4.067 ->  4.081 (+14)
+  delta padrao:      +198 linhas (producao)
+
+Teste alterado (ClasspathOrderTest.java):
+  antes:  9 em branco, 35 comentarios, 64 linhas de codigo
+  depois: 15 em branco, 52 comentarios, 117 linhas de codigo
+  delta: +6 em branco, +17 comentarios, +53 linhas de codigo (+76 no total)
+
+Sintese do churn de codigo:
+  producao: +31
+  testes:   +53
+  total:    +84 linhas de codigo
+  O delta padrao total (+274) inclui +153 de comentarios/Javadoc na producao,
+  +17 nos testes, +14 em branco na producao e +6 em branco nos testes.
+
+Arquivos gerados: cloc-main.txt, cloc-summary.csv, cloc-by-file.csv, cloc.log

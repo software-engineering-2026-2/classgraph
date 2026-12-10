@@ -1,0 +1,696 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<checkstyle version="14.3.0">
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/PotentiallyUnmodifiableList.java">
+<error line="219" column="16" severity="warning" message="Anonymous inner class length is 74 lines (max allowed is 50)." source="com.puppycrawl.tools.checkstyle.checks.sizes.AnonInnerLengthCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/MethodTypeSignature.java">
+<error line="1" severity="warning" message="File does not end with a newline." source="com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck"/>
+<error line="334" column="5" severity="warning" message="Cyclomatic Complexity is 16 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="334" column="5" severity="warning" message="NPath Complexity is 1,200 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="389" severity="warning" message="Line is longer than 116 characters (found 117)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/ClasspathElementZip.java">
+<error line="1" severity="warning" message="File length is 892 lines (max allowed is 600)." source="com.puppycrawl.tools.checkstyle.checks.sizes.FileLengthCheck"/>
+<error line="151" column="5" severity="warning" message="Cyclomatic Complexity is 36 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="151" column="5" severity="warning" message="NPath Complexity is 6,064,800 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="151" column="5" severity="warning" message="Method open length is 169 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+<error line="286" severity="warning" message="Line is longer than 116 characters (found 118)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="359" column="5" severity="warning" message="Method newResource length is 156 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+<error line="360" column="16" severity="warning" message="Anonymous inner class length is 154 lines (max allowed is 50)." source="com.puppycrawl.tools.checkstyle.checks.sizes.AnonInnerLengthCheck"/>
+<error line="387" column="13" severity="warning" message="NPath Complexity is 513 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="586" column="5" severity="warning" message="Cyclomatic Complexity is 49 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="586" column="5" severity="warning" message="NPath Complexity is 2,216,161,824 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="586" column="5" severity="warning" message="Method scanPaths length is 173 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/ClassGraphException.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/ClassTypeSignature.java">
+<error line="1" severity="warning" message="File does not end with a newline." source="com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck"/>
+<error line="320" column="5" severity="warning" message="Cyclomatic Complexity is 24 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="320" column="5" severity="warning" message="NPath Complexity is 69,120 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/MethodInfo.java">
+<error line="1" severity="warning" message="File length is 1,156 lines (max allowed is 600)." source="com.puppycrawl.tools.checkstyle.checks.sizes.FileLengthCheck"/>
+<error line="136" column="5" severity="warning" message="More than 8 parameters (found 14)." source="com.puppycrawl.tools.checkstyle.checks.sizes.ParameterNumberCheck"/>
+<error line="508" column="5" severity="warning" message="Cyclomatic Complexity is 40 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="508" column="5" severity="warning" message="NPath Complexity is 200,475,001 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="508" column="5" severity="warning" message="Method getParameterInfo length is 150 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+<error line="838" column="5" severity="warning" message="NPath Complexity is 720 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="885" column="5" severity="warning" message="NPath Complexity is 1,008 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="994" column="5" severity="warning" message="Cyclomatic Complexity is 44 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="994" column="5" severity="warning" message="NCSS for this method is 94 (max allowed is 80)." source="com.puppycrawl.tools.checkstyle.checks.metrics.JavaNCSSCheck"/>
+<error line="994" column="5" severity="warning" message="NPath Complexity is 78,654,240 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="994" column="5" severity="warning" message="Executable statement count is 81 (max allowed is 80)." source="com.puppycrawl.tools.checkstyle.checks.sizes.ExecutableStatementCountCheck"/>
+<error line="994" column="5" severity="warning" message="Method toString length is 161 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/ReferenceTypeSignature.java">
+<error line="1" severity="warning" message="File does not end with a newline." source="com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/Classfile.java">
+<error line="1" severity="warning" message="File length is 2,306 lines (max allowed is 600)." source="com.puppycrawl.tools.checkstyle.checks.sizes.FileLengthCheck"/>
+<error line="29" column="1" severity="warning" message="NCSS for this file is 1,078 (max allowed is 1,000)." source="com.puppycrawl.tools.checkstyle.checks.metrics.JavaNCSSCheck"/>
+<error line="62" column="1" severity="warning" message="NCSS for this class is 1,056 (max allowed is 600)." source="com.puppycrawl.tools.checkstyle.checks.metrics.JavaNCSSCheck"/>
+<error line="298" column="5" severity="warning" message="Cyclomatic Complexity is 16 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="326" column="29" severity="warning" message="Nested if-else depth is 4 (max allowed is 3)." source="com.puppycrawl.tools.checkstyle.checks.coding.NestedIfDepthCheck"/>
+<error line="400" column="5" severity="warning" message="Cyclomatic Complexity is 27 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="400" column="5" severity="warning" message="NPath Complexity is 70,200 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="485" column="5" severity="warning" message="Cyclomatic Complexity is 26 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="485" column="5" severity="warning" message="NPath Complexity is 470,220 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="485" column="5" severity="warning" message="Method link length is 106 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+<error line="626" column="5" severity="warning" message="Cyclomatic Complexity is 21 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="626" column="5" severity="warning" message="NPath Complexity is 918 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="884" column="5" severity="warning" message="Cyclomatic Complexity is 20 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="954" column="5" severity="warning" message="Cyclomatic Complexity is 17 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="1138" column="5" severity="warning" message="Cyclomatic Complexity is 28 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="1138" column="5" severity="warning" message="NPath Complexity is 1,187 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="1226" column="5" severity="warning" message="Cyclomatic Complexity is 39 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="1226" column="5" severity="warning" message="NCSS for this method is 106 (max allowed is 80)." source="com.puppycrawl.tools.checkstyle.checks.metrics.JavaNCSSCheck"/>
+<error line="1226" column="5" severity="warning" message="NPath Complexity is 6,708 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="1226" column="5" severity="warning" message="Method readConstantPoolEntries length is 171 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+<error line="1484" column="5" severity="warning" message="Cyclomatic Complexity is 32 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="1484" column="5" severity="warning" message="Method readFields length is 114 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+<error line="1609" column="5" severity="warning" message="Cyclomatic Complexity is 58 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="1609" column="5" severity="warning" message="NCSS for this method is 216 (max allowed is 80)." source="com.puppycrawl.tools.checkstyle.checks.metrics.JavaNCSSCheck"/>
+<error line="1609" column="5" severity="warning" message="NPath Complexity is 349 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="1609" column="5" severity="warning" message="Executable statement count is 137 (max allowed is 80)." source="com.puppycrawl.tools.checkstyle.checks.sizes.ExecutableStatementCountCheck"/>
+<error line="1609" column="5" severity="warning" message="Method readMethods length is 336 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+<error line="1793" column="68" severity="warning" message="Anonymous inner class length is 81 lines (max allowed is 50)." source="com.puppycrawl.tools.checkstyle.checks.sizes.AnonInnerLengthCheck"/>
+<error line="1794" column="37" severity="warning" message="Cyclomatic Complexity is 18 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="1800" column="45" severity="warning" message="Nested if-else depth is 4 (max allowed is 3)." source="com.puppycrawl.tools.checkstyle.checks.coding.NestedIfDepthCheck"/>
+<error line="1812" column="45" severity="warning" message="Nested if-else depth is 4 (max allowed is 3)." source="com.puppycrawl.tools.checkstyle.checks.coding.NestedIfDepthCheck"/>
+<error line="1817" column="49" severity="warning" message="Nested if-else depth is 5 (max allowed is 3)." source="com.puppycrawl.tools.checkstyle.checks.coding.NestedIfDepthCheck"/>
+<error line="1820" column="53" severity="warning" message="Nested if-else depth is 6 (max allowed is 3)." source="com.puppycrawl.tools.checkstyle.checks.coding.NestedIfDepthCheck"/>
+<error line="1826" column="53" severity="warning" message="Nested if-else depth is 6 (max allowed is 3)." source="com.puppycrawl.tools.checkstyle.checks.coding.NestedIfDepthCheck"/>
+<error line="1858" column="45" severity="warning" message="Nested if-else depth is 4 (max allowed is 3)." source="com.puppycrawl.tools.checkstyle.checks.coding.NestedIfDepthCheck"/>
+<error line="1866" column="45" severity="warning" message="Nested if-else depth is 4 (max allowed is 3)." source="com.puppycrawl.tools.checkstyle.checks.coding.NestedIfDepthCheck"/>
+<error line="1956" column="5" severity="warning" message="Cyclomatic Complexity is 39 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="1956" column="5" severity="warning" message="NCSS for this method is 121 (max allowed is 80)." source="com.puppycrawl.tools.checkstyle.checks.metrics.JavaNCSSCheck"/>
+<error line="1956" column="5" severity="warning" message="Method readClassAttributes length is 204 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+<error line="2019" column="59" severity="warning" message="Anonymous inner class length is 57 lines (max allowed is 50)." source="com.puppycrawl.tools.checkstyle.checks.sizes.AnonInnerLengthCheck"/>
+<error line="2038" column="41" severity="warning" message="Nested if-else depth is 4 (max allowed is 3)." source="com.puppycrawl.tools.checkstyle.checks.coding.NestedIfDepthCheck"/>
+<error line="2044" severity="warning" message="Line is longer than 116 characters (found 119)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="2046" column="41" severity="warning" message="Nested if-else depth is 4 (max allowed is 3)." source="com.puppycrawl.tools.checkstyle.checks.coding.NestedIfDepthCheck"/>
+<error line="2058" column="41" severity="warning" message="Nested if-else depth is 4 (max allowed is 3)." source="com.puppycrawl.tools.checkstyle.checks.coding.NestedIfDepthCheck"/>
+<error line="2060" column="45" severity="warning" message="Nested if-else depth is 5 (max allowed is 3)." source="com.puppycrawl.tools.checkstyle.checks.coding.NestedIfDepthCheck"/>
+<error line="2066" column="45" severity="warning" message="Nested if-else depth is 5 (max allowed is 3)." source="com.puppycrawl.tools.checkstyle.checks.coding.NestedIfDepthCheck"/>
+<error line="2200" column="5" severity="warning" message="Cyclomatic Complexity is 23 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="2200" column="5" severity="warning" message="NPath Complexity is 165,942 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="2200" column="5" severity="warning" message="Method Classfile length is 101 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+<error line="2200" column="5" severity="warning" message="More than 8 parameters (found 11)." source="com.puppycrawl.tools.checkstyle.checks.sizes.ParameterNumberCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/FieldInfoList.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/ClassGraph.java">
+<error line="1" severity="warning" message="File length is 1,988 lines (max allowed is 600)." source="com.puppycrawl.tools.checkstyle.checks.sizes.FileLengthCheck"/>
+<error line="135" column="49" severity="warning" message="Name &apos;CIRCUMVENT_ENCAPSULATION&apos; must match pattern &apos;^[a-z][a-zA-Z0-9]*$&apos;." source="com.puppycrawl.tools.checkstyle.checks.naming.StaticVariableNameCheck"/>
+<error line="1173" column="5" severity="warning" message="Cyclomatic Complexity is 19 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/TypeParameter.java">
+<error line="1" severity="warning" message="File does not end with a newline." source="com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck"/>
+<error line="242" column="5" severity="warning" message="NPath Complexity is 360 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/ClassInfoList.java">
+<error line="1" severity="warning" message="File length is 886 lines (max allowed is 600)." source="com.puppycrawl.tools.checkstyle.checks.sizes.FileLengthCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/ArrayClassInfo.java">
+<error line="31" column="8" severity="warning" message="Unused import - java.util.Map." source="com.puppycrawl.tools.checkstyle.checks.imports.UnusedImportsCheck"/>
+<error line="32" column="8" severity="warning" message="Unused import - java.util.Set." source="com.puppycrawl.tools.checkstyle.checks.imports.UnusedImportsCheck"/>
+<error line="34" column="8" severity="warning" message="Unused import - nonapi.io.github.classgraph.utils.LogNode." source="com.puppycrawl.tools.checkstyle.checks.imports.UnusedImportsCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/Scanner.java">
+<error line="1" severity="warning" message="File length is 1,391 lines (max allowed is 600)." source="com.puppycrawl.tools.checkstyle.checks.sizes.FileLengthCheck"/>
+<error line="86" column="1" severity="warning" message="Class Data Abstraction Coupling is 23 (max allowed is 20) classes [ClassfileScanWorkUnit, ClassfileScannerWorkUnitProcessor, ClasspathElement.ChildClasspathElement, ClasspathElementDir, ClasspathElementModule, ClasspathElementZip, ClasspathEntryWorkUnit, ClasspathFinder, Comparator, ConcurrentHashMap, ConcurrentLinkedQueue, ExecutionException, File, IOException, InterruptionChecker, NestedJarHandler, NewInstanceFactory, ScanResult, SimpleEntry, SingletonMap, URI, URL, WorkUnitProcessor]." source="com.puppycrawl.tools.checkstyle.checks.metrics.ClassDataAbstractionCouplingCheck"/>
+<error line="86" column="1" severity="warning" message="Class Fan-Out Complexity is 48 (max allowed is 40)." source="com.puppycrawl.tools.checkstyle.checks.metrics.ClassFanOutComplexityCheck"/>
+<error line="157" column="5" severity="warning" message="Cyclomatic Complexity is 20 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="157" column="5" severity="warning" message="NPath Complexity is 2,907 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="157" column="5" severity="warning" message="Method Scanner length is 107 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+<error line="157" column="5" severity="warning" message="More than 8 parameters (found 10)." source="com.puppycrawl.tools.checkstyle.checks.sizes.ParameterNumberCheck"/>
+<error line="223" severity="warning" message="Line is longer than 116 characters (found 144)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="249" severity="warning" message="Line is longer than 116 characters (found 144)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="420" column="5" severity="warning" message="Cyclomatic Complexity is 25 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="420" column="5" severity="warning" message="NPath Complexity is 8,772 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="420" column="5" severity="warning" message="Method normalizeClasspathEntry length is 127 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+<error line="579" column="5" severity="warning" message="Method newClasspathEntryWorkUnitProcessor length is 109 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+<error line="581" column="16" severity="warning" message="Anonymous inner class length is 107 lines (max allowed is 50)." source="com.puppycrawl.tools.checkstyle.checks.sizes.AnonInnerLengthCheck"/>
+<error line="582" column="13" severity="warning" message="Method processWorkUnit length is 102 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+<error line="1040" column="5" severity="warning" message="Cyclomatic Complexity is 18 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="1040" column="5" severity="warning" message="NPath Complexity is 2,736 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="1040" column="5" severity="warning" message="Method performScan length is 110 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+<error line="1166" column="5" severity="warning" message="Cyclomatic Complexity is 21 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="1166" column="5" severity="warning" message="Method openClasspathElementsThenScan length is 119 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/MethodInfoList.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/PackageInfoList.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/AnnotationInfoList.java">
+<error line="199" column="5" severity="warning" message="Cyclomatic Complexity is 17 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="224" column="33" severity="warning" message="Nested if-else depth is 4 (max allowed is 3)." source="com.puppycrawl.tools.checkstyle.checks.coding.NestedIfDepthCheck"/>
+<error line="229" column="37" severity="warning" message="Nested if-else depth is 5 (max allowed is 3)." source="com.puppycrawl.tools.checkstyle.checks.coding.NestedIfDepthCheck"/>
+<error line="232" column="41" severity="warning" message="Nested if-else depth is 6 (max allowed is 3)." source="com.puppycrawl.tools.checkstyle.checks.coding.NestedIfDepthCheck"/>
+<error line="234" column="45" severity="warning" message="Nested if-else depth is 7 (max allowed is 3)." source="com.puppycrawl.tools.checkstyle.checks.coding.NestedIfDepthCheck"/>
+<error line="238" column="45" severity="warning" message="Nested if-else depth is 7 (max allowed is 3)." source="com.puppycrawl.tools.checkstyle.checks.coding.NestedIfDepthCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/ModuleInfoList.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/ClassRefTypeSignature.java">
+<error line="157" severity="warning" message="Line is longer than 116 characters (found 117)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="202" column="5" severity="warning" message="Cyclomatic Complexity is 18 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="202" column="5" severity="warning" message="NPath Complexity is 240 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="237" column="20" severity="warning" message="Boolean expression complexity is 5 (max allowed is 4)." source="com.puppycrawl.tools.checkstyle.checks.metrics.BooleanExpressionComplexityCheck"/>
+<error line="433" column="5" severity="warning" message="Cyclomatic Complexity is 22 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="433" column="5" severity="warning" message="NPath Complexity is 2,856 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/ObjectTypedValueWrapper.java">
+<error line="1" severity="warning" message="File does not end with a newline." source="com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck"/>
+<error line="1" severity="warning" message="File length is 687 lines (max allowed is 600)." source="com.puppycrawl.tools.checkstyle.checks.sizes.FileLengthCheck"/>
+<error line="127" column="5" severity="warning" message="Cyclomatic Complexity is 25 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="201" column="5" severity="warning" message="Cyclomatic Complexity is 30 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="292" column="5" severity="warning" message="Cyclomatic Complexity is 34 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="292" column="5" severity="warning" message="NPath Complexity is 378 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="372" column="5" severity="warning" message="Cyclomatic Complexity is 40 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="372" column="5" severity="warning" message="NCSS for this method is 92 (max allowed is 80)." source="com.puppycrawl.tools.checkstyle.checks.metrics.JavaNCSSCheck"/>
+<error line="372" column="5" severity="warning" message="NPath Complexity is 212 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="372" column="5" severity="warning" message="Method convertWrapperArraysToPrimitiveArrays length is 149 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+<error line="610" column="5" severity="warning" message="Cyclomatic Complexity is 24 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="638" column="5" severity="warning" message="Cyclomatic Complexity is 23 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/Resource.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/TypeSignature.java">
+<error line="1" severity="warning" message="File does not end with a newline." source="com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck"/>
+<error line="73" severity="warning" message="Line is longer than 116 characters (found 117)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/ClassGraphClassLoader.java">
+<error line="139" column="5" severity="warning" message="Cyclomatic Complexity is 48 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="139" column="5" severity="warning" message="NPath Complexity is 86,016,000 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="139" column="5" severity="warning" message="Method findClass length is 168 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+<error line="295" column="25" severity="warning" message="Nested if-else depth is 4 (max allowed is 3)." source="com.puppycrawl.tools.checkstyle.checks.coding.NestedIfDepthCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/ArrayTypeSignature.java">
+<error line="1" severity="warning" message="File does not end with a newline." source="com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/ScanResultObject.java">
+<error line="1" severity="warning" message="File does not end with a newline." source="com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/AnnotationEnumValue.java">
+<error line="1" severity="warning" message="File does not end with a newline." source="com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/ClassRefOrTypeVariableSignature.java">
+<error line="1" severity="warning" message="File does not end with a newline." source="com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/ModulePathInfo.java">
+<error line="1" severity="warning" message="File does not end with a newline." source="com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck"/>
+<error line="111" column="39" severity="warning" message="Name &apos;argSwitches&apos; must match pattern &apos;^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$&apos;." source="com.puppycrawl.tools.checkstyle.checks.naming.ConstantNameCheck"/>
+<error line="121" column="42" severity="warning" message="Name &apos;argPartSeparatorChars&apos; must match pattern &apos;^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$&apos;." source="com.puppycrawl.tools.checkstyle.checks.naming.ConstantNameCheck"/>
+<error line="195" column="5" severity="warning" message="NPath Complexity is 486 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/AnnotationParameterValue.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/ClassInfo.java">
+<error line="1" severity="warning" message="File length is 3,988 lines (max allowed is 600)." source="com.puppycrawl.tools.checkstyle.checks.sizes.FileLengthCheck"/>
+<error line="67" column="1" severity="warning" message="Class Fan-Out Complexity is 45 (max allowed is 40)." source="com.puppycrawl.tools.checkstyle.checks.metrics.ClassFanOutComplexityCheck"/>
+<error line="67" column="1" severity="warning" message="NCSS for this class is 956 (max allowed is 600)." source="com.puppycrawl.tools.checkstyle.checks.metrics.JavaNCSSCheck"/>
+<error line="371" column="5" severity="warning" message="NPath Complexity is 384 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="471" severity="warning" message="Line is longer than 116 characters (found 118)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="478" severity="warning" message="Line is longer than 116 characters (found 117)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="863" column="5" severity="warning" message="Cyclomatic Complexity is 29 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="863" column="5" severity="warning" message="NPath Complexity is 360 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="907" column="39" severity="warning" message="Boolean expression complexity is 10 (max allowed is 4)." source="com.puppycrawl.tools.checkstyle.checks.metrics.BooleanExpressionComplexityCheck"/>
+<error line="964" column="5" severity="warning" message="Cyclomatic Complexity is 28 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="964" column="5" severity="warning" message="NPath Complexity is 952 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="981" column="16" severity="warning" message="Boolean expression complexity is 5 (max allowed is 4)." source="com.puppycrawl.tools.checkstyle.checks.metrics.BooleanExpressionComplexityCheck"/>
+<error line="1828" column="5" severity="warning" message="NPath Complexity is 280 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="2409" column="5" severity="warning" message="Cyclomatic Complexity is 17 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="2426" column="17" severity="warning" message="Boolean expression complexity is 6 (max allowed is 4)." source="com.puppycrawl.tools.checkstyle.checks.metrics.BooleanExpressionComplexityCheck"/>
+<error line="3920" column="5" severity="warning" message="Cyclomatic Complexity is 26 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="3920" column="5" severity="warning" message="NPath Complexity is 115,670 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/ClassMemberInfo.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/ResourceList.java">
+<error line="1" severity="warning" message="File length is 696 lines (max allowed is 600)." source="com.puppycrawl.tools.checkstyle.checks.sizes.FileLengthCheck"/>
+<error line="95" severity="warning" message="Line is longer than 116 characters (found 124)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/ModuleReaderProxy.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/AnnotationClassRef.java">
+<error line="1" severity="warning" message="File does not end with a newline." source="com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/ScanResult.java">
+<error line="1" severity="warning" message="File length is 1,887 lines (max allowed is 600)." source="com.puppycrawl.tools.checkstyle.checks.sizes.FileLengthCheck"/>
+<error line="75" column="1" severity="warning" message="NCSS for this class is 615 (max allowed is 600)." source="com.puppycrawl.tools.checkstyle.checks.metrics.JavaNCSSCheck"/>
+<error line="177" column="53" severity="warning" message="Name &apos;collectedScanResults&apos; must match pattern &apos;^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$&apos;." source="com.puppycrawl.tools.checkstyle.checks.naming.ConstantNameCheck"/>
+<error line="180" column="40" severity="warning" message="Name &apos;initialized&apos; must match pattern &apos;^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$&apos;." source="com.puppycrawl.tools.checkstyle.checks.naming.ConstantNameCheck"/>
+<error line="311" column="5" severity="warning" message="More than 8 parameters (found 10)." source="com.puppycrawl.tools.checkstyle.checks.sizes.ParameterNumberCheck"/>
+<error line="344" column="29" severity="warning" message="Nested if-else depth is 4 (max allowed is 3)." source="com.puppycrawl.tools.checkstyle.checks.coding.NestedIfDepthCheck"/>
+<error line="347" column="33" severity="warning" message="Nested if-else depth is 5 (max allowed is 3)." source="com.puppycrawl.tools.checkstyle.checks.coding.NestedIfDepthCheck"/>
+<error line="1649" column="5" severity="warning" message="NPath Complexity is 208 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="1694" column="5" severity="warning" message="NPath Complexity is 351 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="1810" column="5" severity="warning" message="NPath Complexity is 385 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/TypeVariableSignature.java">
+<error line="1" severity="warning" message="File does not end with a newline." source="com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck"/>
+<error line="55" severity="warning" message="Line is longer than 116 characters (found 117)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="175" severity="warning" message="Line is longer than 116 characters (found 118)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="296" severity="warning" message="Line is longer than 116 characters (found 120)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="337" column="5" severity="warning" message="Cyclomatic Complexity is 16 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="337" column="5" severity="warning" message="NPath Complexity is 2,594 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/MethodParameterInfo.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/AnnotationInfo.java">
+<error line="130" column="5" severity="warning" message="Cyclomatic Complexity is 26 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="130" column="5" severity="warning" message="NPath Complexity is 38,916 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="287" severity="warning" message="Line is longer than 116 characters (found 139)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="349" column="9" severity="warning" message="Cyclomatic Complexity is 41 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="349" column="9" severity="warning" message="NCSS for this method is 112 (max allowed is 80)." source="com.puppycrawl.tools.checkstyle.checks.metrics.JavaNCSSCheck"/>
+<error line="349" column="9" severity="warning" message="NPath Complexity is 4,070 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="349" column="9" severity="warning" message="Method invoke length is 133 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/ClasspathElementDir.java">
+<error line="1" severity="warning" message="File length is 759 lines (max allowed is 600)." source="com.puppycrawl.tools.checkstyle.checks.sizes.FileLengthCheck"/>
+<error line="107" column="5" severity="warning" message="Cyclomatic Complexity is 17 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="295" column="5" severity="warning" message="Method newResource length is 140 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+<error line="302" column="16" severity="warning" message="Anonymous inner class length is 133 lines (max allowed is 50)." source="com.puppycrawl.tools.checkstyle.checks.sizes.AnonInnerLengthCheck"/>
+<error line="459" column="5" severity="warning" message="Cyclomatic Complexity is 51 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="459" column="5" severity="warning" message="NCSS for this method is 95 (max allowed is 80)." source="com.puppycrawl.tools.checkstyle.checks.metrics.JavaNCSSCheck"/>
+<error line="459" column="5" severity="warning" message="NPath Complexity is 367,477,442 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="459" column="5" severity="warning" message="Method scanPathRecursively length is 194 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/ModuleInfo.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/HasName.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/ModuleRef.java">
+<error line="86" column="5" severity="warning" message="NPath Complexity is 768 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/BaseTypeSignature.java">
+<error line="1" severity="warning" message="File does not end with a newline." source="com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/MappableInfoList.java">
+<error line="1" severity="warning" message="File does not end with a newline." source="com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/ClasspathElementModule.java">
+<error line="135" column="5" severity="warning" message="Method newResource length is 158 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+<error line="136" column="16" severity="warning" message="Anonymous inner class length is 156 lines (max allowed is 50)." source="com.puppycrawl.tools.checkstyle.checks.sizes.AnonInnerLengthCheck"/>
+<error line="192" severity="warning" message="Line is longer than 116 characters (found 117)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="313" column="5" severity="warning" message="Cyclomatic Complexity is 34 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="313" column="5" severity="warning" message="NPath Complexity is 1,399,824 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="313" column="5" severity="warning" message="Method scanPaths length is 133 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/HierarchicalTypeSignature.java">
+<error line="1" severity="warning" message="File does not end with a newline." source="com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/InfoList.java">
+<error line="85" severity="warning" message="Line is longer than 116 characters (found 124)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/GraphvizDotfileGenerator.java">
+<error line="1" severity="warning" message="File length is 801 lines (max allowed is 600)." source="com.puppycrawl.tools.checkstyle.checks.sizes.FileLengthCheck"/>
+<error line="65" severity="warning" message="Line is longer than 116 characters (found 117)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="138" column="5" severity="warning" message="Cyclomatic Complexity is 25 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="321" column="5" severity="warning" message="Cyclomatic Complexity is 51 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="321" column="5" severity="warning" message="NCSS for this method is 141 (max allowed is 80)." source="com.puppycrawl.tools.checkstyle.checks.metrics.JavaNCSSCheck"/>
+<error line="321" column="5" severity="warning" message="NPath Complexity is 479,324,160 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="321" column="5" severity="warning" message="Executable statement count is 128 (max allowed is 80)." source="com.puppycrawl.tools.checkstyle.checks.sizes.ExecutableStatementCountCheck"/>
+<error line="321" column="5" severity="warning" message="Method labelClassNodeHTML length is 239 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+<error line="444" column="17" severity="warning" message="Boolean expression complexity is 7 (max allowed is 4)." source="com.puppycrawl.tools.checkstyle.checks.metrics.BooleanExpressionComplexityCheck"/>
+<error line="522" column="37" severity="warning" message="Nested if-else depth is 4 (max allowed is 3)." source="com.puppycrawl.tools.checkstyle.checks.coding.NestedIfDepthCheck"/>
+<error line="590" column="5" severity="warning" message="Cyclomatic Complexity is 32 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="590" column="5" severity="warning" message="NPath Complexity is 502,048 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="590" column="5" severity="warning" message="Method generateGraphVizDotFile length is 124 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+<error line="590" column="19" severity="warning" message="More than 8 parameters (found 10)." source="com.puppycrawl.tools.checkstyle.checks.sizes.ParameterNumberCheck"/>
+<error line="737" column="5" severity="warning" message="Cyclomatic Complexity is 16 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="737" column="5" severity="warning" message="NPath Complexity is 2,895 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/ClasspathElement.java">
+<error line="1" severity="warning" message="File length is 763 lines (max allowed is 600)." source="com.puppycrawl.tools.checkstyle.checks.sizes.FileLengthCheck"/>
+<error line="582" severity="warning" message="Line is longer than 116 characters (found 119)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/TypeArgument.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/FieldInfo.java">
+<error line="428" column="5" severity="warning" message="Cyclomatic Complexity is 27 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="428" column="5" severity="warning" message="NPath Complexity is 2,016 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/AnnotationParameterValueList.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/CloseableByteBuffer.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/PackageInfo.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/reflection/ReflectionDriver.java">
+<error line="1" severity="warning" message="File length is 635 lines (max allowed is 600)." source="com.puppycrawl.tools.checkstyle.checks.sizes.FileLengthCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/reflection/NarcissusReflectionDriver.java">
+<error line="1" severity="warning" message="File does not end with a newline." source="com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/reflection/ReflectionUtils.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/reflection/StandardReflectionDriver.java">
+<error line="1" severity="warning" message="File does not end with a newline." source="com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/recycler/Resettable.java">
+<error line="1" severity="warning" message="File does not end with a newline." source="com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/recycler/RecycleOnClose.java">
+<error line="1" severity="warning" message="File does not end with a newline." source="com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/recycler/Recycler.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/scanspec/ScanSpec.java">
+<error line="1" severity="warning" message="File length is 601 lines (max allowed is 600)." source="com.puppycrawl.tools.checkstyle.checks.sizes.FileLengthCheck"/>
+<error line="492" column="5" severity="warning" message="NPath Complexity is 480 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/scanspec/AcceptReject.java">
+<error line="1" severity="warning" message="File does not end with a newline." source="com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck"/>
+<error line="1" severity="warning" message="File length is 962 lines (max allowed is 600)." source="com.puppycrawl.tools.checkstyle.checks.sizes.FileLengthCheck"/>
+<error line="410" column="9" severity="warning" message="NPath Complexity is 480 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="918" column="5" severity="warning" message="NPath Complexity is 486 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/utils/ProxyingInputStream.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/utils/FastPathResolver.java">
+<error line="1" severity="warning" message="File length is 630 lines (max allowed is 600)." source="com.puppycrawl.tools.checkstyle.checks.sizes.FileLengthCheck"/>
+<error line="45" column="34" severity="warning" message="Name &apos;percentMatcher&apos; must match pattern &apos;^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$&apos;." source="com.puppycrawl.tools.checkstyle.checks.naming.ConstantNameCheck"/>
+<error line="56" column="34" severity="warning" message="Name &apos;schemeOneOrTwoSlashMatcher&apos; must match pattern &apos;^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$&apos;." source="com.puppycrawl.tools.checkstyle.checks.naming.ConstantNameCheck"/>
+<error line="64" column="33" severity="warning" message="Name &apos;customWarSeparator&apos; must match pattern &apos;^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$&apos;." source="com.puppycrawl.tools.checkstyle.checks.naming.ConstantNameCheck"/>
+<error line="478" column="5" severity="warning" message="Cyclomatic Complexity is 45 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="478" column="5" severity="warning" message="NPath Complexity is 12,441,600 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="478" column="5" severity="warning" message="Method resolve length is 139 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/utils/URLPathEncoder.java">
+<error line="88" column="5" severity="warning" message="Cyclomatic Complexity is 24 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="88" column="5" severity="warning" message="NPath Complexity is 662 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="209" column="9" severity="warning" message="Boolean expression complexity is 5 (max allowed is 4)." source="com.puppycrawl.tools.checkstyle.checks.metrics.BooleanExpressionComplexityCheck"/>
+<error line="291" column="5" severity="warning" message="Cyclomatic Complexity is 21 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="291" column="5" severity="warning" message="NPath Complexity is 1,299 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/utils/JarUtils.java">
+<error line="1" severity="warning" message="File length is 622 lines (max allowed is 600)." source="com.puppycrawl.tools.checkstyle.checks.sizes.FileLengthCheck"/>
+<error line="130" column="5" severity="warning" message="Cyclomatic Complexity is 30 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="130" column="5" severity="warning" message="NPath Complexity is 2,544 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="178" column="25" severity="warning" message="Boolean expression complexity is 5 (max allowed is 4)." source="com.puppycrawl.tools.checkstyle.checks.metrics.BooleanExpressionComplexityCheck"/>
+<error line="571" column="5" severity="warning" message="NPath Complexity is 216 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/utils/LinkedIdentitySet.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/utils/StringUtils.java">
+<error line="60" column="5" severity="warning" message="Cyclomatic Complexity is 37 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="60" column="5" severity="warning" message="NPath Complexity is 8,428 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="116" column="30" severity="warning" message="Boolean expression complexity is 5 (max allowed is 4)." source="com.puppycrawl.tools.checkstyle.checks.metrics.BooleanExpressionComplexityCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/utils/VersionFinder.java">
+<error line="219" column="5" severity="warning" message="Cyclomatic Complexity is 18 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="219" column="5" severity="warning" message="NPath Complexity is 1,625 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/utils/FileUtils.java">
+<error line="1" severity="warning" message="File length is 1,254 lines (max allowed is 600)." source="com.puppycrawl.tools.checkstyle.checks.sizes.FileLengthCheck"/>
+<error line="189" column="5" severity="warning" message="Cyclomatic Complexity is 53 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="189" column="5" severity="warning" message="NPath Complexity is 6,807,480 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="189" column="5" severity="warning" message="Method sanitizeEntryPath length is 130 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+<error line="214" column="21" severity="warning" message="Boolean expression complexity is 8 (max allowed is 4)." source="com.puppycrawl.tools.checkstyle.checks.metrics.BooleanExpressionComplexityCheck"/>
+<error line="763" column="5" severity="warning" message="Cyclomatic Complexity is 26 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="763" column="5" severity="warning" message="NPath Complexity is 10,470 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="1114" severity="warning" message="Line is longer than 116 characters (found 118)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="1118" severity="warning" message="Line is longer than 116 characters (found 117)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="1172" column="20" severity="warning" message="Anonymous inner class length is 68 lines (max allowed is 50)." source="com.puppycrawl.tools.checkstyle.checks.sizes.AnonInnerLengthCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/utils/LogNode.java">
+<error line="64" column="33" severity="warning" message="Name &apos;log&apos; must match pattern &apos;^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$&apos;." source="com.puppycrawl.tools.checkstyle.checks.naming.ConstantNameCheck"/>
+<error line="96" column="43" severity="warning" message="Name &apos;dateTimeFormatter&apos; must match pattern &apos;^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$&apos;." source="com.puppycrawl.tools.checkstyle.checks.naming.ConstantNameCheck"/>
+<error line="100" column="40" severity="warning" message="Name &apos;nanoFormatter&apos; must match pattern &apos;^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$&apos;." source="com.puppycrawl.tools.checkstyle.checks.naming.ConstantNameCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/utils/CollectionUtils.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/utils/Assert.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/fastzipfilereader/FastZipEntry.java">
+<error line="131" column="5" severity="warning" message="Cyclomatic Complexity is 18 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="131" column="5" severity="warning" message="NPath Complexity is 513 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="131" column="5" severity="warning" message="More than 8 parameters (found 11)." source="com.puppycrawl.tools.checkstyle.checks.sizes.ParameterNumberCheck"/>
+<error line="348" severity="warning" message="Line is longer than 116 characters (found 117)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/fastzipfilereader/ZipEntryNameCodec.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/fastzipfilereader/PhysicalZipFile.java">
+<error line="1" severity="warning" message="File does not end with a newline." source="com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck"/>
+<error line="47" severity="warning" message="Line is longer than 116 characters (found 117)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="172" severity="warning" message="Line is longer than 116 characters (found 118)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/fastzipfilereader/NestedJarHandler.java">
+<error line="1" severity="warning" message="File length is 1,495 lines (max allowed is 600)." source="com.puppycrawl.tools.checkstyle.checks.sizes.FileLengthCheck"/>
+<error line="90" column="1" severity="warning" message="Class Data Abstraction Coupling is 22 (max allowed is 20) classes [ArraySlice, AtomicBoolean, BufferedOutputStream, CloseableUrlConnection, ConcurrentHashMap, EOFException, File, FileOutputStream, FileSlice, IOException, InputStream, LogicalZipFile, PhysicalZipFile, RecyclableInflater, Recycler, Runnable, SimpleEntry, SingletonMap, URI, URL, ZipException, ZipFileSlice]." source="com.puppycrawl.tools.checkstyle.checks.metrics.ClassDataAbstractionCouplingCheck"/>
+<error line="90" column="1" severity="warning" message="Class Fan-Out Complexity is 44 (max allowed is 40)." source="com.puppycrawl.tools.checkstyle.checks.metrics.ClassFanOutComplexityCheck"/>
+<error line="171" column="13" severity="warning" message="Anonymous inner class length is 225 lines (max allowed is 50)." source="com.puppycrawl.tools.checkstyle.checks.sizes.AnonInnerLengthCheck"/>
+<error line="172" column="17" severity="warning" message="Cyclomatic Complexity is 29 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="172" column="17" severity="warning" message="NPath Complexity is 65,608 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="172" column="17" severity="warning" message="Method newInstance length is 221 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+<error line="561" severity="warning" message="Line is longer than 116 characters (found 117)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="693" column="5" severity="warning" message="Cyclomatic Complexity is 20 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="693" column="5" severity="warning" message="NPath Complexity is 17,192 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="693" column="5" severity="warning" message="Method downloadJarFromURL length is 101 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+<error line="949" column="5" severity="warning" message="NCSS for this method is 92 (max allowed is 80)." source="com.puppycrawl.tools.checkstyle.checks.metrics.JavaNCSSCheck"/>
+<error line="949" column="5" severity="warning" message="Method openInflaterInputStream length is 176 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+<error line="961" column="16" severity="warning" message="Anonymous inner class length is 163 lines (max allowed is 50)." source="com.puppycrawl.tools.checkstyle.checks.sizes.AnonInnerLengthCheck"/>
+<error line="1284" column="5" severity="warning" message="NPath Complexity is 303 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="1341" column="5" severity="warning" message="Cyclomatic Complexity is 29 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="1341" column="5" severity="warning" message="NPath Complexity is 592,705 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="1341" column="5" severity="warning" message="Method close length is 129 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/fastzipfilereader/LogicalZipFile.java">
+<error line="1" severity="warning" message="File length is 1,001 lines (max allowed is 600)." source="com.puppycrawl.tools.checkstyle.checks.sizes.FileLengthCheck"/>
+<error line="137" column="33" severity="warning" message="Name &apos;toLowerCase&apos; must match pattern &apos;^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$&apos;." source="com.puppycrawl.tools.checkstyle.checks.naming.ConstantNameCheck"/>
+<error line="182" column="5" severity="warning" message="Cyclomatic Complexity is 26 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="182" column="5" severity="warning" message="NPath Complexity is 3,816 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="297" column="5" severity="warning" message="Cyclomatic Complexity is 39 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="297" column="5" severity="warning" message="NCSS for this method is 86 (max allowed is 80)." source="com.puppycrawl.tools.checkstyle.checks.metrics.JavaNCSSCheck"/>
+<error line="297" column="5" severity="warning" message="NPath Complexity is 494 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="297" column="5" severity="warning" message="Method parseManifest length is 136 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+<error line="449" column="5" severity="warning" message="Cyclomatic Complexity is 113 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="449" column="5" severity="warning" message="NCSS for this method is 269 (max allowed is 80)." source="com.puppycrawl.tools.checkstyle.checks.metrics.JavaNCSSCheck"/>
+<error line="449" column="5" severity="warning" message="NPath Complexity is 101,782,379,098,385,496,192 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="449" column="5" severity="warning" message="Executable statement count is 209 (max allowed is 80)." source="com.puppycrawl.tools.checkstyle.checks.sizes.ExecutableStatementCountCheck"/>
+<error line="449" column="5" severity="warning" message="Method readCentralDirectory length is 540 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+<error line="921" severity="warning" message="Line is longer than 116 characters (found 117)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/fastzipfilereader/ZipFileSlice.java">
+<error line="1" severity="warning" message="File does not end with a newline." source="com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck"/>
+<error line="173" severity="warning" message="Line is longer than 116 characters (found 117)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/classpath/ClassLoaderOrder.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/classpath/ClasspathFinder.java">
+<error line="142" column="5" severity="warning" message="Cyclomatic Complexity is 50 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="142" column="5" severity="warning" message="NCSS for this method is 89 (max allowed is 80)." source="com.puppycrawl.tools.checkstyle.checks.metrics.JavaNCSSCheck"/>
+<error line="142" column="5" severity="warning" message="NPath Complexity is 2,634,159,528 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="142" column="5" severity="warning" message="Method ClasspathFinder length is 218 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/classpath/ClassLoaderFinder.java">
+<error line="123" column="5" severity="warning" message="NPath Complexity is 1,158 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="123" column="5" severity="warning" message="Method ClassLoaderFinder length is 103 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/classpath/CallStackInfo.java">
+<error line="158" severity="warning" message="Line is longer than 116 characters (found 118)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="299" column="5" severity="warning" message="Cyclomatic Complexity is 32 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="299" column="5" severity="warning" message="NPath Complexity is 25,500 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="299" column="5" severity="warning" message="Method read length is 102 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+<error line="306" column="9" severity="warning" message="Boolean expression complexity is 11 (max allowed is 4)." source="com.puppycrawl.tools.checkstyle.checks.metrics.BooleanExpressionComplexityCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/classpath/ClasspathOrder.java">
+<error line="1" severity="warning" message="File length is 905 lines (max allowed is 600)." source="com.puppycrawl.tools.checkstyle.checks.sizes.FileLengthCheck"/>
+<error line="74" column="34" severity="warning" message="Name &apos;schemeMatcher&apos; must match pattern &apos;^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$&apos;." source="com.puppycrawl.tools.checkstyle.checks.naming.ConstantNameCheck"/>
+<error line="208" severity="warning" message="Line is longer than 116 characters (found 117)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="585" column="5" severity="warning" message="Cyclomatic Complexity is 20 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/classpath/ModuleFinder.java">
+<error line="157" column="5" severity="warning" message="Cyclomatic Complexity is 18 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="157" column="5" severity="warning" message="NPath Complexity is 960 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="301" column="5" severity="warning" message="Cyclomatic Complexity is 22 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="301" column="5" severity="warning" message="NPath Complexity is 1,248 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/classpath/SystemJarFinder.java">
+<error line="173" column="5" severity="warning" message="Cyclomatic Complexity is 22 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="173" column="5" severity="warning" message="NPath Complexity is 1,980 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/concurrency/SimpleThreadFactory.java">
+<error line="44" column="40" severity="warning" message="Name &apos;threadIdx&apos; must match pattern &apos;^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$&apos;." source="com.puppycrawl.tools.checkstyle.checks.naming.ConstantNameCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/concurrency/WorkQueue.java">
+<error line="378" severity="warning" message="Line is longer than 116 characters (found 117)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/concurrency/InterruptionChecker.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/concurrency/AutoCloseableExecutorService.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/concurrency/SingletonMap.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/classloaderhandler/ClassGraphClassLoaderHandler.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/classloaderhandler/URLClassLoaderHandler.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/classloaderhandler/PlexusClassWorldsClassRealmClassLoaderHandler.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/classloaderhandler/FelixClassLoaderHandler.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/classloaderhandler/WebsphereLibertyClassLoaderHandler.java">
+<error line="129" column="5" severity="warning" message="NPath Complexity is 864 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/classloaderhandler/TomcatWebappClassLoaderBaseHandler.java">
+<error line="97" column="5" severity="warning" message="Cyclomatic Complexity is 19 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="97" column="5" severity="warning" message="NPath Complexity is 472 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="154" severity="warning" message="Line is longer than 116 characters (found 117)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/classloaderhandler/AntClassLoaderHandler.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/classloaderhandler/CxfContainerClassLoaderHandler.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/classloaderhandler/JPMSClassLoaderHandler.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/classloaderhandler/EquinoxClassLoaderHandler.java">
+<error line="104" column="29" severity="warning" message="Nested if-else depth is 4 (max allowed is 3)." source="com.puppycrawl.tools.checkstyle.checks.coding.NestedIfDepthCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/classloaderhandler/EquinoxContextFinderClassLoaderHandler.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/classloaderhandler/QuarkusClassLoaderHandler.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/classloaderhandler/ClassLoaderHandlerRegistry.java">
+<error line="41" column="1" severity="warning" message="Class Data Abstraction Coupling is 21 (max allowed is 20) classes [AntClassLoaderHandler, ClassGraphClassLoaderHandler, ClassLoaderHandlerRegistryEntry, CxfContainerClassLoaderHandler, EquinoxClassLoaderHandler, EquinoxContextFinderClassLoaderHandler, FallbackClassLoaderHandler, FelixClassLoaderHandler, JBossClassLoaderHandler, JPMSClassLoaderHandler, OSGiDefaultClassLoaderHandler, ParentLastDelegationOrderTestClassLoaderHandler, PlexusClassWorldsClassRealmClassLoaderHandler, QuarkusClassLoaderHandler, SpringBootRestartClassLoaderHandler, TomcatWebappClassLoaderBaseHandler, URLClassLoaderHandler, UnoOneJarClassLoaderHandler, WeblogicClassLoaderHandler, WebsphereLibertyClassLoaderHandler, WebsphereTraditionalClassLoaderHandler]." source="com.puppycrawl.tools.checkstyle.checks.metrics.ClassDataAbstractionCouplingCheck"/>
+<error line="93" severity="warning" message="Line is longer than 116 characters (found 119)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/classloaderhandler/UnoOneJarClassLoaderHandler.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/classloaderhandler/OSGiDefaultClassLoaderHandler.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/classloaderhandler/WebsphereTraditionalClassLoaderHandler.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/classloaderhandler/ParentLastDelegationOrderTestClassLoaderHandler.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/classloaderhandler/ClassLoaderHandler.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/classloaderhandler/FallbackClassLoaderHandler.java">
+<error line="63" column="5" severity="warning" message="Method findClasspathOrder length is 118 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/classloaderhandler/SpringBootRestartClassLoaderHandler.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/classloaderhandler/WeblogicClassLoaderHandler.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/classloaderhandler/JBossClassLoaderHandler.java">
+<error line="180" severity="warning" message="Line is longer than 116 characters (found 117)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/fileslice/ArraySlice.java">
+<error line="1" severity="warning" message="File does not end with a newline." source="com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/fileslice/FileSlice.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/fileslice/reader/SequentialReader.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/fileslice/reader/RandomAccessReader.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/fileslice/reader/RandomAccessArrayReader.java">
+<error line="167" column="9" severity="warning" message="Boolean expression complexity is 7 (max allowed is 4)." source="com.puppycrawl.tools.checkstyle.checks.metrics.BooleanExpressionComplexityCheck"/>
+<error line="182" column="9" severity="warning" message="Boolean expression complexity is 15 (max allowed is 4)." source="com.puppycrawl.tools.checkstyle.checks.metrics.BooleanExpressionComplexityCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/fileslice/reader/RandomAccessFileChannelReader.java">
+<error line="187" column="9" severity="warning" message="Boolean expression complexity is 7 (max allowed is 4)." source="com.puppycrawl.tools.checkstyle.checks.metrics.BooleanExpressionComplexityCheck"/>
+<error line="203" column="9" severity="warning" message="Boolean expression complexity is 15 (max allowed is 4)." source="com.puppycrawl.tools.checkstyle.checks.metrics.BooleanExpressionComplexityCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/fileslice/reader/ClassfileReader.java">
+<error line="189" column="5" severity="warning" message="NPath Complexity is 1,440 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="362" column="9" severity="warning" message="Boolean expression complexity is 7 (max allowed is 4)." source="com.puppycrawl.tools.checkstyle.checks.metrics.BooleanExpressionComplexityCheck"/>
+<error line="379" column="9" severity="warning" message="Boolean expression complexity is 15 (max allowed is 4)." source="com.puppycrawl.tools.checkstyle.checks.metrics.BooleanExpressionComplexityCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/fileslice/reader/RandomAccessByteBufferReader.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/fileslice/Slice.java">
+<error line="175" column="5" severity="warning" message="Method open length is 108 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+<error line="176" column="44" severity="warning" message="Anonymous inner class length is 105 lines (max allowed is 50)." source="com.puppycrawl.tools.checkstyle.checks.sizes.AnonInnerLengthCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/fileslice/PathSlice.java">
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/json/JSONParser.java">
+<error line="1" severity="warning" message="File does not end with a newline." source="com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck"/>
+<error line="98" column="5" severity="warning" message="Cyclomatic Complexity is 31 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="98" column="5" severity="warning" message="NCSS for this method is 89 (max allowed is 80)." source="com.puppycrawl.tools.checkstyle.checks.metrics.JavaNCSSCheck"/>
+<error line="98" column="5" severity="warning" message="NPath Complexity is 3,136 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="98" column="5" severity="warning" message="Method parseString length is 105 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+<error line="227" column="5" severity="warning" message="Cyclomatic Complexity is 28 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="227" column="5" severity="warning" message="NPath Complexity is 100,800 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/json/JSONUtils.java">
+<error line="216" column="5" severity="warning" message="NPath Complexity is 304 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="342" column="5" severity="warning" message="Cyclomatic Complexity is 19 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="343" column="9" severity="warning" message="Boolean expression complexity is 18 (max allowed is 4)." source="com.puppycrawl.tools.checkstyle.checks.metrics.BooleanExpressionComplexityCheck"/>
+<error line="384" column="9" severity="warning" message="Boolean expression complexity is 11 (max allowed is 4)." source="com.puppycrawl.tools.checkstyle.checks.metrics.BooleanExpressionComplexityCheck"/>
+<error line="442" column="9" severity="warning" message="Boolean expression complexity is 5 (max allowed is 4)." source="com.puppycrawl.tools.checkstyle.checks.metrics.BooleanExpressionComplexityCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/json/ParameterizedTypeImpl.java">
+<error line="1" severity="warning" message="File does not end with a newline." source="com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/json/JSONArray.java">
+<error line="1" severity="warning" message="File does not end with a newline." source="com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/json/ClassFields.java">
+<error line="1" severity="warning" message="File does not end with a newline." source="com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck"/>
+<error line="112" column="5" severity="warning" message="Cyclomatic Complexity is 20 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="112" column="5" severity="warning" message="NPath Complexity is 1,432 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="112" column="5" severity="warning" message="Method ClassFields length is 114 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+<error line="194" severity="warning" message="Line is longer than 116 characters (found 118)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="198" severity="warning" message="Line is longer than 116 characters (found 118)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/json/TypeResolutions.java">
+<error line="1" severity="warning" message="File does not end with a newline." source="com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/json/ReferenceEqualityKey.java">
+<error line="1" severity="warning" message="File does not end with a newline." source="com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/json/Id.java">
+<error line="1" severity="warning" message="File does not end with a newline." source="com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/json/FieldTypeInfo.java">
+<error line="1" severity="warning" message="File does not end with a newline." source="com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck"/>
+<error line="134" column="5" severity="warning" message="Cyclomatic Complexity is 19 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="256" column="5" severity="warning" message="Cyclomatic Complexity is 24 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/json/JSONReference.java">
+<error line="1" severity="warning" message="File does not end with a newline." source="com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/json/JSONSerializer.java">
+<error line="1" severity="warning" message="File length is 667 lines (max allowed is 600)." source="com.puppycrawl.tools.checkstyle.checks.sizes.FileLengthCheck"/>
+<error line="260" column="5" severity="warning" message="Cyclomatic Complexity is 30 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="260" column="5" severity="warning" message="NPath Complexity is 6,636 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="260" column="5" severity="warning" message="Method toJSONGraph length is 158 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/json/ClassFieldCache.java">
+<error line="1" severity="warning" message="File does not end with a newline." source="com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck"/>
+<error line="159" column="5" severity="warning" message="Cyclomatic Complexity is 33 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/json/JSONDeserializer.java">
+<error line="1" severity="warning" message="File length is 818 lines (max allowed is 600)." source="com.puppycrawl.tools.checkstyle.checks.sizes.FileLengthCheck"/>
+<error line="70" column="5" severity="warning" message="Cyclomatic Complexity is 64 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="70" column="5" severity="warning" message="NCSS for this method is 111 (max allowed is 80)." source="com.puppycrawl.tools.checkstyle.checks.metrics.JavaNCSSCheck"/>
+<error line="70" column="5" severity="warning" message="NPath Complexity is 5,568 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="70" column="5" severity="warning" message="Method jsonBasicValueToObject length is 142 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+<error line="262" column="5" severity="warning" message="Cyclomatic Complexity is 86 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="262" column="5" severity="warning" message="NCSS for this method is 180 (max allowed is 80)." source="com.puppycrawl.tools.checkstyle.checks.metrics.JavaNCSSCheck"/>
+<error line="262" column="5" severity="warning" message="NPath Complexity is 60,047,202,355,200 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+<error line="262" column="5" severity="warning" message="Executable statement count is 133 (max allowed is 80)." source="com.puppycrawl.tools.checkstyle.checks.sizes.ExecutableStatementCountCheck"/>
+<error line="262" column="5" severity="warning" message="Method populateObjectFromJsonObject length is 343 lines (max allowed is 100)." source="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/json/JSONObject.java">
+<error line="1" severity="warning" message="File does not end with a newline." source="com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck"/>
+<error line="78" column="5" severity="warning" message="Cyclomatic Complexity is 21 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="78" column="5" severity="warning" message="NPath Complexity is 9,528 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/types/Parser.java">
+<error line="1" severity="warning" message="File does not end with a newline." source="com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/types/TypeUtils.java">
+<error line="67" column="20" severity="warning" message="Boolean expression complexity is 8 (max allowed is 4)." source="com.puppycrawl.tools.checkstyle.checks.metrics.BooleanExpressionComplexityCheck"/>
+<error line="117" column="5" severity="warning" message="Cyclomatic Complexity is 21 (max allowed is 15)." source="com.puppycrawl.tools.checkstyle.checks.metrics.CyclomaticComplexityCheck"/>
+<error line="117" column="5" severity="warning" message="NPath Complexity is 64,800 (max allowed is 200)." source="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/types/ParseException.java">
+<error line="1" severity="warning" message="File does not end with a newline." source="com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck"/>
+</file>
+</checkstyle>

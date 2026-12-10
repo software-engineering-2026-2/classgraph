@@ -1,37 +1,25 @@
 # Seção 12 — Evolução / Refatoração — ClassGraph 4.8.196
 
-> **Status:** esqueleto do relatório (2026-12-07). O baseline “antes” está
-> completo em [`antes/README.md`](antes/README.md). As seções marcadas com
-> `[PREENCHER]` dependem da Parte A (`feat/refactorings`) e da medição “depois”.
-> O Metrics produção-only ainda está pendente; não usar o XML de escopo amplo
-> como valor final.
+> **Status em 2026-12-10:** Parte A integrada em `feat/refactorings` no commit
+> `f1a656c1`; medição “depois” concluída em `depois/`; relatório preenchido.
+> O Metrics produção-only continua **PENDENTE (Kayamori/IDE)** e o destino do PR
+> permanece em aberto. Baseline: `8f16afe2` (tag `classgraph-4.8.196`).
 
 ## 1. Contexto e objetivo
 
-- Projeto: ClassGraph **4.8.196**, commit base **`8f16afe2`** (tag
-  `classgraph-4.8.196`).
-- Objetivo: refatorar um problema de manutenibilidade já diagnosticado na
-  Seção 10, com pelo menos 5 refactorings do catálogo de Fowler e cerca de 100
-  LOC de mudança.
+- Projeto: ClassGraph **4.8.196**, commit base **`8f16afe2`**.
+- Objetivo: refatorar um problema de manutenibilidade diagnosticado na Seção 10,
+  aplicando pelo menos 5 refactorings do catálogo de Fowler.
 - Alvo principal:
   `nonapi.io.github.classgraph.classpath.ClasspathOrder.addClasspathEntry(Object, ClassLoader, ScanSpec, LogNode)`,
-  em `src/main/java/nonapi/io/github/classgraph/classpath/ClasspathOrder.java:377-606`.
-- Alvo complementar opcional:
-  `io.github.classgraph.AnnotationInfoList.handleRepeatableAnnotations`
-  (`AnnotationInfoList.java:199`), se o churn/número de refactorings ficar
-  abaixo do alvo.
-
-### 1.1 Mapa smell → refactoring
-
-| Smell / sintoma | Fonte | Refactoring Fowler |
-|---|---|---|
-| Long Method / Complex Method | Checkstyle (`MethodLength` 229, `CyclomaticComplexity` 72, `NPathComplexity` 817.240.320), CK (WMC 72, LOC 189) | Extract Method |
-| Condicionais aninhadas | Checkstyle `NestedIfDepth` 4 (linha 530), CK aninhamento 6 | Replace Nested Conditional with Guard Clauses |
-| `CollapsibleIfStatements` | PMD (450–452) | Consolidate Conditional Expression / Decompose Conditional |
-| `EmptyCatchBlock` | PMD (427–429, 443–445, 588–590) | decisão separada; preservar comportamento/log |
-| `NP_LOAD_OF_KNOWN_NULL_VALUE` | SpotBugs (487) | simplificação de guard clause / Replace Temp with Query |
-| Blocos/logs repetidos | inspeção do método | Consolidate Duplicate Conditional Fragments |
-| Variáveis temporárias | inspeção do método | Replace Temp with Query / Introduce Explaining Variable |
+  em `src/main/java/nonapi/io/github/classgraph/classpath/ClasspathOrder.java`.
+- A Parte A entregou 9 commits: 1 de testes de caracterização (`135e532e`) e 8 de
+  refatoração (`1f8f1e2e` … `f1a656c1`). A Parte B mediu o “depois”, consolidou
+  as métricas e escreveu este relatório.
+- Resultado geral: a suíte passou de **776/0/0/7** para **781/0/0/7**; os testes
+  direcionados passaram de **15/0/0/3** para **20/0/0/3**. O método alvo caiu de
+  **189 para 30 LOC** e de **WMC 72 para 11**. O custo foi churn alto e aumento de
+  alguns avisos estruturais, detalhados abaixo.
 
 ## 2. Baseline “antes”
 
@@ -47,91 +35,398 @@ idênticos ao base. Artefatos brutos, summaries e checksums em
 | Checkstyle 14.3.0 | `src/main/java` | **418 warnings, 0 erros**; 93 arquivos com avisos |
 | PMD 7.17.0 | `src/main/java` | **185 achados**; 4 no alvo |
 | SpotBugs 4.10.5 | `src/main/java` | **373 achados**; 5 no alvo |
-| CK 0.7.0 | `ClasspathOrder` | WMC 134; LOC 379; LCOM* 0,7912; aninhamento 6 |
+| CK 0.7.0 | `ClasspathOrder` | WMC 134; LOC 379; NOM 13; LCOM* 0,7912; aninhamento 6 |
 | CK 0.7.0 | `addClasspathEntry` | WMC 72; LOC 189; 4 parâmetros; aninhamento 6 |
-| cloc 2.12 | `src/main/java` | 141 arquivos; 27.402 linhas de código |
-| Metrics | escopo amplo | auxiliar; rerun produção-only pendente |
+| cloc 2.12 | `src/main/java` | 141 arquivos; **27.402** LOC; 25.090 comentários; 4.067 em branco |
+| Metrics | produção-only | **PENDENTE (Kayamori/IDE)**; XML de escopo amplo é auxiliar |
+
+### 2.1 Churn e a diferença entre **+31** e **+84**
+
+O diff final tem **2 arquivos, 473 inserções e 199 remoções** (`672` linhas
+alteradas no total; `596` na produção). Desse montante, o delta líquido padrão
+(todas as linhas) é **+198 na produção** e **+274 no total**. O cloc mostra que
+boa parte é comentário/Javadoc:
+
+| Recorte (cloc) | Antes | Depois | Δ |
+|---|---:|---:|---:|
+| Código de produção | 27.402 | 27.433 | **+31** |
+| Código do teste alterado (`ClasspathOrderTest.java`) | 64 | 117 | **+53** |
+| **Código total (produção + teste alterado)** | 27.466 | 27.550 | **+84** |
+| Comentários na produção | 25.090 | 25.243 | +153 |
+| Em branco na produção | 4.067 | 4.081 | +14 |
+| Comentários no teste | 35 | 52 | +17 |
+| Em branco no teste | 9 | 15 | +6 |
+| **Delta padrão da produção** | — | — | **+198** |
+| **Delta padrão total** | — | — | **+274** |
+
+Leitura correta:
+
+- **+31** é o delta líquido de **código de produção**, sem testes, comentários ou
+  linhas em branco. Não está perto de 100: é cerca de um terço do alvo.
+- **+84** é o mesmo recorte de código, mas incluindo o teste de caracterização:
+  `31 + 53 = 84`. É o valor mais próximo de “cerca de 100 LOC” quando se conta
+  código de produção **e** teste.
+- O delta padrão é **+198/+274**, acima de 100, porque inclui **+153** linhas de
+  comentário/Javadoc na produção, **+17** no teste, **+14** em branco na produção
+  e **+6** em branco no teste.
+- O número `672` é **churn bruto** (soma de inserções e remoções), não delta
+  líquido. Não deve ser comparado diretamente com “100 LOC”.
+
+Portanto: **31 e 84 não competem**; são dois recortes. Se o critério for código
+de produção, o resultado fica abaixo de ~100; se incluir o teste, +84 fica próximo;
+se for o delta padrão, +198/+274 fica acima.
+
+## 3. Medição “depois”
+
+Medição em **2026-12-10** no `f1a656c1`, com o mesmo escopo, JDK 17, JDK 21 para
+Checkstyle, versões e opções do “antes”. Artefatos em [`depois/`](depois/README.md).
+
+| Ferramenta | Escopo | Antes | Depois | Δ | Leitura |
+|---|---|---|---:|---:|---|
+| Testes | suíte completa | 776/0/0/7 | **781/0/0/7** | +5 testes | 5 caracterizações novas |
+| Testes direcionados | 4 classes | 15/0/0/3 | **20/0/0/3** | +5 testes | mesmos 3 skips |
+| Checkstyle | `src/main/java` | 418 | **411** | **−7** | 7 avisos do método alvo removidos |
+| PMD | `src/main/java` | 185 | **182** | **−3** | 2 `EmptyCatchBlock` + 1 `CollapsibleIf` |
+| SpotBugs | `src/main/java` | 373 | **376** | **+3** | `RV_RETURN` +5, `REC_CATCH` −1, `NP` −1 |
+| CPD | `src/main/java` | 0 | **0** | 0 | nenhum bloco duplicado detectado |
+| CK | `ClasspathOrder` | WMC 134; LOC 379 | **WMC 135; LOC 405** | +1/+26 | complexidade redistribuída |
+| CK | `addClasspathEntry` | WMC 72; LOC 189 | **WMC 11; LOC 30** | **−61/−159** | método virou orquestrador |
+| cloc | `src/main/java` | 27.402 | **27.433** | **+31** | código de produção |
+| Metrics | produção-only | PENDENTE | **PENDENTE (Kayamori/IDE)** | — | seção mantida aberta |
+
+### 3.1 Comportamento
+
+- Suíte completa: **781 testes, 0 falhas, 0 erros, 7 skips**; `BUILD SUCCESS`.
+- Direcionados: **20 testes, 0 falhas, 0 erros, 3 skips**; `BUILD SUCCESS`.
+- Os 776 testes originais continuam verdes; os 5 novos testes cobrem duplicatas,
+  tipos de entrada, wildcard válido/ausente e `*` isolado.
+- O teste de `*` é sensível ao ambiente/SO; não houve mudança de comportamento
+  observável nos logs, cujas mensagens foram preservadas.
+
+### 3.2 Checkstyle, PMD e SpotBugs
+
+**Checkstyle:** 418 → **411** (−7). As reduções por regra foram `LineLength`,
+`MethodLength`, `ExecutableStatementCount`, `JavaNCSS`, `CyclomaticComplexity`,
+`NPathComplexity` e `NestedIfDepth`, uma cada. No método alvo, os **7 avisos**
+desapareceram:
+
+| Regra no alvo | Antes | Depois |
+|---|---:|---:|
+| `CyclomaticComplexity` | 72 | **0** |
+| `NPathComplexity` | 817.240.320 | **0** |
+| `MethodLength` | 229 | **0** |
+| `ExecutableStatementCount` | 87 | **0** |
+| `JavaNCSS` | 121 | **0** |
+| `NestedIfDepth` | 4 | **0** |
+| `LineLength` | 1 | **0** |
+
+O arquivo `ClasspathOrder.java` ainda tem 4 avisos estruturais: `FileLength`
+(707 → 905), `ConstantName`, uma `LineLength` antiga e `CyclomaticComplexity 20`
+no overload privado de 4 argumentos (antes na linha 295, agora na 585). O último
+não é novo; apenas mudou de posição.
+
+**PMD:** 185 → **182** (−3). No alvo, 4 → **1**:
+
+| Achado no alvo | Antes | Depois |
+|---|---:|---:|
+| `EmptyCatchBlock` | 3 | **1** |
+| `CollapsibleIfStatements` | 1 | **0** |
+
+O `EmptyCatchBlock` remanescente está em `addStandardClasspathEntry`
+(`ClasspathOrder.java:467-469`) e é um fallback intencional com comentário
+“Fall through”; foi mantido para preservar comportamento. O
+`CollapsibleIfStatements` restante do projeto está fora do alvo.
+
+**SpotBugs:** 373 → **376** (+3). É o principal custo da refatoração:
+
+| Achado no alvo | Antes | Depois |
+|---|---:|---:|
+| `EI_EXPOSE_REP` | 2 | 2 |
+| `RV_RETURN_VALUE_IGNORED_INFERRED` | 1 | **6** |
+| `NP_LOAD_OF_KNOWN_NULL_VALUE` | 1 | **0** |
+| `REC_CATCH_EXCEPTION` | 1 | **0** |
+| **Total no alvo** | **5** | **8** |
+
+Os dois achados de correção/estrutura do alvo foram eliminados: `NP` e `REC_CATCH`.
+Porém, ao extrair os blocos de log para métodos auxiliares, cada auxiliar passou a
+ter sua própria chamada `log.log(...)` com retorno ignorado; o SpotBugs passou a
+reportar 6 `RV_RETURN` no alvo em vez de 1. No projeto, `RV_RETURN` foi de 54 para
+59 e `REC_CATCH` caiu de 5 para 4; o saldo é +3. Isso é um efeito colateral
+mensurável, não uma melhora de SpotBugs.
+
+### 3.3 CK
+
+| Nível | Métrica | Antes | Depois | Leitura |
+|---|---|---:|---:|---|
+| Classe | WMC | 134 | **135** | praticamente estável; complexidade redistribuída |
+| Classe | LOC | 379 | **405** | +26 por Javadoc/auxiliares |
+| Classe | NOM | 13 | **27** | +14 métodos extraídos |
+| Classe | RFC | 49 | **63** | mais métodos no protocolo da classe |
+| Classe | LCOM* | 0,7912 | **0,8730** | coesão piorou um pouco |
+| Classe | aninhamento máximo | 6 | **4** | melhorou |
+| Método | WMC | 72 | **11** | −61 |
+| Método | LOC | 189 | **30** | −159 |
+| Método | parâmetros | 4 | **4** | inalterado |
+| Método | aninhamento | 6 | **1** | −5 |
+| Método | comparações | 23 | **2** | −21 |
+| Método | try/catch | 6 | **0** | −6 |
+| Método | variáveis | 16 | **3** | −13 |
+| Método | métodos invocados | 28 | **12** | −16 |
+
+O aumento de NOM/RFC/LOC/LCOM* é esperado em Extração de Método: a complexidade
+sai do método principal, mas aparece nos auxiliares. O ganho local é forte; o
+ganho de classe é modesto ou até negativo em coesão bruta.
+
+### 3.4 cloc
+
+Produção: **141 arquivos, 27.433 LOC, 25.243 comentários, 4.081 em branco**.
+Contra o baseline: **+31 LOC**, **+153 comentários**, **+14 em branco**.
+O teste alterado foi de 64 para 117 LOC (+53), 35 para 52 comentários (+17) e
+9 para 15 em branco (+6). A diferença entre +31 e +84 é exatamente esse +53 do
+teste; o delta padrão +198/+274 inclui comentários e linhas em branco.
+
+### 3.5 Metrics
+
+A seção de Metrics permanece **aberta**:
+
+> **PENDENTE (Kayamori/IDE).** Não preencher com o XML de escopo amplo de
+> `antes/metrics/`; ele inclui testes/dependências e não é comparável ao recorte
+> produção-only.
 
 ## 12.1 Refatorações realizadas
 
-> Uma subseção por modificação. Cada uma deve registrar o problema, o
-> refactoring, o diff (commit ou `git show`) e o resultado (testes/métricas).
-> Preencher na `feat/refactorings`; não commitar este relatório na branch de
-> código.
+### 12.1.0 Mapa smell → commit → refactoring
 
-### 12.1.1 Extrair `toClasspathElementURL` (Extract Method)
+| Commit | Smell / evidência | Refactoring Fowler | Efeito principal |
+|---|---|---|---|
+| `135e532e` | risco de regressão em URL/URI/File/Path, duplicatas e wildcard | Testes de caracterização | 5 testes + helper; +76 linhas |
+| `1f8f1e2e` | parsing de URL e conversão de path dentro do método longo | Extract Method | `pathElementToString`, `toClasspathElementURL` |
+| `fec816a6` | filtros repetidos e `if` colapsável | Extract Method + Consolidate Conditional Expression | `passesFilters` |
+| `299929da` | ramo URL-like aninhado | Extract Method + Replace Nested Conditional with Guard Clauses | `addUrlOrFileClasspathEntry` |
+| `30a38ddb` | ramo wildcard com muitos `if` | Extract Method + Guard Clauses | `addWildcardedDirEntries`, `addWildcardedDirEntry` |
+| `e8d12ab8` | blocos de log duplicados | Consolidate Duplicate Conditional Fragments + Extract Method | `logFoundClasspathElement`, `logIgnoringDuplicateClasspathElement` |
+| `f99086af` | caminho padrão ainda no método principal | Extract Method + Replace Temp with Query | `addStandardClasspathEntry` |
+| `0f405dbf` | filtros carregavam URL desnecessária | Remove Parameter / Change Function Declaration | overloads de filtro; `NP` eliminado |
+| `f1a656c1` | fallbacks UNC/URL e validação wildcard misturados | Extract Method + Decompose Conditional + Guard Clauses | `addUncClasspathEntry`, `getWildcardedDirError`; NPath do alvo zerado |
 
-- **Problema:** parsing de URL/URI/File/Path e fallbacks concentrado no método
-  principal (região 416–455 no base).
-- **Refactoring:** Extract Method.
-- **Diff:** `[PREENCHER: commit / git show]`
-- **Resultado:** `[PREENCHER: testes direcionados; efeito no método]`
+São **8 commits de refatoração** e **pelo menos 6 tipos** de refactoring do
+catálogo (Extract Method, Consolidate Conditional Expression, Replace Nested
+Conditional with Guard Clauses, Consolidate Duplicate Conditional Fragments,
+Replace Temp with Query, Remove Parameter/Change Function Declaration). O commit
+`f1a656c1` também usa Decompose Conditional.
 
-### 12.1.2 Extrair `passesFilters` e consolidar condições (Extract Method + Consolidate Conditional Expression)
+### 12.1.1 Long Method e complexidade do método
 
-- **Problema:** filtros repetidos (`filter(...)` em 458, 487–488, 559–560) e
-  `CollapsibleIfStatements` em 450–452.
-- **Refactoring:** Extract Method + Consolidate Conditional Expression.
-- **Diff:** `[PREENCHER: commit / git show]`
-- **Resultado:** `[PREENCHER: PMD CollapsibleIfStatements; testes]`
+**Problema:** o método público tinha 229 linhas, complexidade ciclomática 72,
+NPath 817.240.320, WMC 72, LOC 189 e aninhamento 6 (Checkstyle/CK no baseline).
+Era o cheiro dominante da Seção 10.
 
-### 12.1.3 Extrair o ramo URL-like com guard clauses (Extract Method + Guard Clauses)
+**Refatoração:** Extração em cadeia. O método público virou orquestrador:
 
-- **Problema:** ramo URL-like (456–480) aninhado no método principal.
-- **Refactoring:** Extract Method + Replace Nested Conditional with Guard Clauses.
-- **Diff:** `[PREENCHER: commit / git show]`
-- **Resultado:** `[PREENCHER: testes; complexidade do método principal]`
+```java
+public boolean addClasspathEntry(final Object pathElement, final ClassLoader classLoader,
+        final ScanSpec scanSpec, final LogNode log) {
+    if (pathElement == null) {
+        return false;
+    }
+    String pathElementStr = pathElementToString(pathElement);
+    if (pathElementStr.isEmpty()) {
+        return false;
+    }
+    pathElementStr = FastPathResolver.resolveFilePath(FileUtils.currDirPath(), pathElementStr);
+    URL pathElementURL = null;
+    boolean hasWildcardSuffix = false;
+    if (pathElementStr.endsWith("/*") || pathElementStr.endsWith("\\*")) {
+        hasWildcardSuffix = true;
+        pathElementStr = pathElementStr.substring(0, pathElementStr.length() - 2);
+    } else if (pathElementStr.equals("*")) {
+        hasWildcardSuffix = true;
+        pathElementStr = "";
+    } else {
+        pathElementURL = toClasspathElementURL(pathElement, pathElementStr, log);
+    }
+    if (pathElementURL != null || pathElement instanceof URI || pathElement instanceof File
+            || pathElement instanceof Path) {
+        return addUrlOrFileClasspathEntry(pathElement, pathElementURL, pathElementStr, classLoader, scanSpec,
+                log);
+    }
+    if (hasWildcardSuffix) {
+        return addWildcardedDirEntries(pathElementStr, classLoader, scanSpec, log);
+    }
+    return addStandardClasspathEntry(pathElementStr, classLoader, scanSpec, log);
+}
+```
 
-### 12.1.4 Extrair o ramo wildcard com guard clauses (Extract Method + Guard Clauses)
+**Resultado:** WMC **72 → 11**, LOC **189 → 30**, aninhamento **6 → 1**,
+comparações **23 → 2**, try/catch **6 → 0**, variáveis **16 → 3** e métodos
+invocados **28 → 12**. No Checkstyle, os 7 avisos do alvo desapareceram
+(incluindo `CyclomaticComplexity` 72 e `NPathComplexity` 817.240.320).
 
-- **Problema:** ramo wildcard (481–547) com `NestedIfDepth` 4 na linha 530.
-- **Refactoring:** Extract Method + Replace Nested Conditional with Guard Clauses.
-- **Diff:** `[PREENCHER: commit / git show]`
-- **Resultado:** `[PREENCHER: Checkstyle NestedIfDepth; testes]`
+**Custo:** o WMC da classe ficou em **135** (praticamente igual a 134): a
+complexidade foi distribuída, não eliminada. O arquivo cresceu para 905 linhas
+(`FileLength` 707 → 905) e o `ClasspathOrder` passou a ter 27 métodos.
 
-### 12.1.5 Extrair o caminho padrão e trocar temporárias (Extract Method + Replace Temp with Query)
+### 12.1.2 Condicionais aninhadas e decomposição
 
-- **Problema:** caminho padrão (548–605) ainda concentra filtros, duplicatas e
-  log; variáveis temporárias dificultam a leitura.
-- **Refactoring:** Extract Method + Replace Temp with Query / Introduce
-  Explaining Variable.
-- **Diff:** `[PREENCHER: commit / git show]`
-- **Resultado:** `[PREENCHER: Checkstyle do alvo; CK; testes]`
+**Problema:** `NestedIfDepth` 4 no ramo wildcard (linha 530 do baseline) e
+aninhamento máximo 6 no método. O ramo URL-like também concentrava decisões de
+tipo, parsing e fallback.
 
-### 12.1.6 Alvo complementar (opcional, a decidir no CP1)
+**Refatoração:** Guard clauses em `addWildcardedDirEntries`,
+`addWildcardedDirEntry`, `addUrlOrFileClasspathEntry`, `addStandardClasspathEntry`
+e `getWildcardedDirError`; `f1a656c1` decompôs os fallbacks de URL e o tratamento
+UNC.
 
-- **Problema:** `AnnotationInfoList.handleRepeatableAnnotations` tem WMC 17,
-  LOC 44, aninhamento 10 e 5 parâmetros no CK.
-- **Refactoring:** `[PREENCHER: Extract Method / Guard Clauses / Extract Class]`
-- **Diff:** `[PREENCHER: commit / git show]`
-- **Resultado:** `[PREENCHER: CK/Checkstyle; testes]`
+**Resultado:** o aviso `NestedIfDepth` do alvo foi para **0**; o aninhamento CK do
+método caiu de **6 para 1** e o da classe de **6 para 4**. No projeto,
+`NestedIfDepth` caiu de **24 para 23**.
 
-## 12.1.x Análise das métricas pós-refatoração
+### 12.1.3 Código duplicado e fragmentos condicionais
 
-Escopo: produção (`src/main/java`), mesmo JDK/versões/opções do “antes”.
-Metrics com rerun produção-only pendente; os demais valores vêm do baseline.
+**Problema:** filtros repetidos (`filter(...)`) e blocos de log duplicados nos
+ramos; PMD apontava `CollapsibleIfStatements` e três `EmptyCatchBlock` no alvo.
 
-| Nível | Métrica | Antes (4.8.196) | Depois | Δ | Leitura |
-|---|---|---|---|---|---|
-| Projeto | TLOC / NCSS | 27.402 (cloc) / PENDENTE (NCSS) | [PREENCHER] | | |
-| Projeto | NOC / NOI / ciclos | PENDENTE (Metrics) | [PREENCHER] | | |
-| Pacote | CA / CE | PENDENTE (Metrics) | [PREENCHER] | | |
-| Pacote | RMI / RMA / RMD | PENDENTE (Metrics) | [PREENCHER] | | |
-| Classe | WMC / NOM / LCOM / NOF | 134 / 13 / 0,7912 / 7 (CK) | [PREENCHER] | | |
-| Classe | DIT / NSC | 1 / PENDENTE (NSC via Metrics) | [PREENCHER] | | |
-| Método | VG / NBD / PAR / MLOC | 72 (Checkstyle) / PENDENTE / 4 (CK) / 189 (CK) | [PREENCHER] | | |
-| Alvo | WMC, LOC e aninhamento (CK) | 72 / 189 / 6 | [PREENCHER] | | |
-| Alvo | Ciclomática / NPath / linhas (Checkstyle) | 72 / 817.240.320 / 229 | [PREENCHER] | | |
-| Alvo | PMD `EmptyCatchBlock` / `CollapsibleIfStatements` | 3 / 1 | [PREENCHER] | | |
-| Alvo | SpotBugs `NP_LOAD_OF_KNOWN_NULL_VALUE` | 1 | [PREENCHER] | | |
+**Refatoração:** `passesFilters` centraliza a decisão de filtro; `e8d12ab8`
+consolidou os fragmentos condicionais de log em
+`logFoundClasspathElement`/`logIgnoringDuplicateClasspathElement`; `fec816a6`
+consolidou a condição colapsável.
 
-### Análise crítica
+**Resultado:** PMD no alvo **4 → 1**: `CollapsibleIfStatements` **1 → 0** e
+`EmptyCatchBlock` **3 → 1**. O CPD permaneceu em **0 duplicações** nos dois
+momentos, então não há evidência de CPD para “duplicação” — o ganho é o
+`CollapsibleIf` e a eliminação estrutural dos logs repetidos.
 
-`[PREENCHER: quais métricas melhoraram, quais pioraram e quais ficaram estáveis;
-explicar redistribuição de WMC, insensibilidade de métricas de pacote, custo de
-extração de métodos e impacto nos smells.]`
+**Limitação:** o `EmptyCatchBlock` de `addStandardClasspathEntry:467-469`
+permanece; é o `catch` vazio com “Fall through”. Não foi alterado para não mudar
+o comportamento.
 
-## 12.2 Ferramentas, comandos e relatórios
+### 12.1.4 Variáveis temporárias e parâmetro obsoleto
+
+**Problema:** o caminho padrão ainda misturava filtros, resolução de path,
+duplicatas e log; `Replace Temp with Query` era aplicável. Os filtros de wildcard
+e padrão carregavam uma URL que não era necessária.
+
+**Refatoração:** `f99086af` extraiu `addStandardClasspathEntry` e trocou
+temporárias por consultas; `0f405dbf` removeu o parâmetro de URL dos filtros
+(Remove Parameter na 1ª ed.; Change Function Declaration na 2ª ed.).
+
+**Resultado:** o `NP_LOAD_OF_KNOWN_NULL_VALUE` do alvo desapareceu; o método alvo
+ficou com **3 variáveis** (antes 16) e **2 comparações** (antes 23). Os 4
+parâmetros públicos foram mantidos.
+
+### 12.1.5 Testes de caracterização
+
+**Commit:** `135e532e` (+76 linhas; +53 LOC de código no teste).
+
+Os 5 testes novos cobrem:
+
+1. duplicatas de classpath;
+2. todos os tipos de entrada (String, URL, URI, File, Path);
+3. wildcard de diretório válido;
+4. wildcard de diretório ausente;
+5. entrada `*` isolada.
+
+Também foi adicionado o helper `assertClasspathEntryAdded`. A suíte passou de
+**776** para **781** testes e os direcionados de **15** para **20**, sem novas
+falhas/erros. O teste de `*` é sensível ao ambiente; isso está registrado como
+risco.
+
+### 12.1.6 Limitações e smells não resolvidos
+
+- **Metrics produção-only:** PENDENTE (Kayamori/IDE). A seção fica aberta.
+- **`EmptyCatchBlock`:** resta 1 no alvo, em `addStandardClasspathEntry:467-469`.
+- **SpotBugs:** `NP` e `REC_CATCH` do alvo foram removidos, mas
+  `RV_RETURN_VALUE_IGNORED_INFERRED` subiu de 1 para 6 no alvo (54 → 59 no
+  projeto) por causa dos logs extraídos; `EI_EXPOSE_REP` permanece 2 no alvo
+  (64 no projeto).
+- **`FileLength` / Large Class:** o arquivo cresceu de 707 para 905 linhas e a
+  classe foi de 13 para 27 métodos. O smell estrutural não foi resolvido.
+- **Coesão:** LCOM* subiu de 0,7912 para 0,8730; RFC de 49 para 63. A extração
+  melhorou o método, mas não a coesão global da classe.
+- **Churn:** +31 LOC de produção e +84 LOC de código total; o delta padrão é
+  +198/+274. A leitura está detalhada em §2.1.
+- **PR:** segue em aberto; nenhuma decisão de merge/upstream foi tomada.
+
+## 12.2 Análise das métricas pós-refatoração
+
+### 12.2.1 Tabela consolidada
+
+| Nível | Métrica | Antes | Depois | Δ / leitura |
+|---|---|---|---:|---|
+| Projeto | TLOC (cloc) | 27.402 | **27.433** | +31 LOC de produção |
+| Projeto | NOC/NOI/ciclos | PENDENTE (Metrics) | **PENDENTE (Metrics)** | seção aberta |
+| Pacote | CA/CE | PENDENTE (Metrics) | **PENDENTE (Metrics)** | seção aberta |
+| Pacote | RMI/RMA/RMD | PENDENTE (Metrics) | **PENDENTE (Metrics)** | seção aberta |
+| Classe | WMC | 134 | **135** | +1; redistribuição |
+| Classe | NOM | 13 | **27** | +14 métodos |
+| Classe | LCOM* | 0,7912 | **0,8730** | coesão piorou um pouco |
+| Classe | NOF | 7 | **7** | estável |
+| Classe | RFC | 49 | **63** | +14 |
+| Classe | LOC | 379 | **405** | +26 |
+| Classe | aninhamento | 6 | **4** | −2 |
+| Classe | DIT | 1 | **1** | estável |
+| Classe | NSC | PENDENTE (Metrics) | **PENDENTE (Metrics)** | seção aberta |
+| Método | WMC | 72 | **11** | −61 |
+| Método | LOC | 189 | **30** | −159 |
+| Método | PAR | 4 | **4** | estável |
+| Método | aninhamento | 6 | **1** | −5 |
+| Método | comparações | 23 | **2** | −21 |
+| Método | try/catch | 6 | **0** | −6 |
+| Método | variáveis | 16 | **3** | −13 |
+| Método | métodos invocados | 28 | **12** | −16 |
+| Alvo | Checkstyle `CyclomaticComplexity` | 72 | **0** | aviso removido |
+| Alvo | Checkstyle `NPathComplexity` | 817.240.320 | **0** | aviso removido |
+| Alvo | Checkstyle `MethodLength` | 229 | **0** | aviso removido |
+| Alvo | Checkstyle `ExecutableStatementCount` | 87 | **0** | aviso removido |
+| Alvo | Checkstyle `JavaNCSS` | 121 | **0** | aviso removido |
+| Alvo | Checkstyle `NestedIfDepth` | 4 | **0** | aviso removido |
+| Alvo | PMD `EmptyCatchBlock` | 3 | **1** | resta 1 |
+| Alvo | PMD `CollapsibleIfStatements` | 1 | **0** | removido |
+| Alvo | SpotBugs `NP_LOAD_OF_KNOWN_NULL_VALUE` | 1 | **0** | removido |
+| Alvo | SpotBugs `REC_CATCH_EXCEPTION` | 1 | **0** | removido |
+| Alvo | SpotBugs `RV_RETURN_VALUE_IGNORED_INFERRED` | 1 | **6** | piorou |
+| Alvo | SpotBugs `EI_EXPOSE_REP` | 2 | **2** | estável |
+| Alvo | SpotBugs total | 5 | **8** | +3 |
+| Projeto | SpotBugs total | 373 | **376** | +3 |
+| Projeto | PMD total | 185 | **182** | −3 |
+| Projeto | Checkstyle total | 418 | **411** | −7 |
+| Projeto | cloc código | 27.402 | **27.433** | +31 |
+
+### 12.2.2 Análise crítica
+
+**O que melhorou de forma objetiva:**
+
+- O método alvo deixou de ser um “faz-tudo”: WMC 72 → 11, LOC 189 → 30,
+  aninhamento 6 → 1. Os 7 avisos do Checkstyle no método desapareceram.
+- O `CollapsibleIfStatements` e dois dos três `EmptyCatchBlock` do alvo sumiram;
+  o `NP_LOAD_OF_KNOWN_NULL_VALUE` e o `REC_CATCH_EXCEPTION` do alvo também.
+- A suíte ganhou 5 testes de caracterização e continua 100% verde
+  (781/0/0/7; direcionados 20/0/0/3).
+- O delta de código de produção é **+31**; com o teste, **+84**. O número +84 é
+  o que mais se aproxima de “~100 LOC” quando se conta código total; +31 é
+  honestamente abaixo se o recorte for só produção.
+
+**O que piorou ou ficou estável:**
+
+- O SpotBugs total subiu **373 → 376** e o alvo **5 → 8**. A causa é a
+  multiplicação de `RV_RETURN_VALUE_IGNORED_INFERRED` (1 → 6 no alvo) após
+  extrair os logs. É um efeito colateral mensurável; não foi mascarado.
+- O arquivo cresceu para 905 linhas (`FileLength` 707 → 905), a classe passou de
+  13 para 27 métodos, RFC 49 → 63 e LCOM* 0,7912 → 0,8730. A complexidade foi
+  redistribuída; o WMC da classe ficou praticamente igual (134 → 135).
+- O delta padrão é **+198** na produção e **+274** no total, acima de 100. A
+  diferença em relação a +31/+84 é comentário/Javadoc e teste, como detalhado em
+  §2.1.
+- O Metrics de projeto/pacote permanece aberto; não há conclusão sobre CA/CE,
+  RMI/RMA/RMD, NOC/NOI ou ciclos.
+
+**Conclusão:** a refatoração atinge bem o objetivo local de reduzir Long Method,
+complexidade e aninhamento, com testes verdes e menos avisos de Checkstyle/PMD.
+O preço é churn alto, aumento de métodos/FileLength e um SpotBugs pior em
+`RV_RETURN`. O relatório assume esse trade-off em vez de vender apenas o ganho
+do método.
+
+## 12.3 Ferramentas, comandos e relatórios
 
 ### Versões
 
@@ -141,9 +436,10 @@ extração de métodos e impacto nos smells.]`
 | PMD / CPD | 7.17.0 via `maven-pmd-plugin` 3.28.0 |
 | SpotBugs | 4.10.5 via `spotbugs-maven-plugin` 4.10.5.0 (`effort=Max`, `threshold=Low`) |
 | CK | 0.7.0 |
-| cloc | 2.12 (baseline histórico usava 2.11) |
+| cloc | 2.12 |
 | Maven | 3.9.16 (wrapper do projeto) |
-| JDK de build/testes | 17 (Temurin 17.0.21.1) |
+| JDK de build/testes | Temurin 17.0.21.1 |
+| JDK do Checkstyle | OpenJDK 21 |
 
 ### Comandos
 
@@ -156,49 +452,65 @@ export PATH="$JAVA_HOME/bin:$PATH"
 ./mvnw -B -Dtest=ClasspathOrderTest,ClasspathFinderTest,ClassLoaderFinderOrderTest,ClasspathOrderEquinoxSystemBundlesTest test
 ```
 
-- Pipeline completo:
-  `bash quality-reports/section12/comandos-secao12.sh --repo <repo> --out <dir> --label "<rótulo>"`.
-  Ele roda CK, cloc, Checkstyle, PMD/CPD, SpotBugs, testes e chama
-  `scripts/resumo_ferramentas.py` para gerar `achados.csv`/`resumo.txt`.
-  Use `--out` diferente de `section12/antes`; o script bloqueia sobrescrever o
-  baseline.
-- Comandos e logs do baseline: [`antes/README.md`](antes/README.md).
-- Checkstyle exige JDK 21; o runner/configuração está em
-  `scripts/checkstyle/`.
-- O “depois” deve usar o mesmo escopo, opções e exclusões do “antes”. Checklist e
-  estrutura em [`depois/README.md`](depois/README.md); preencher após a
-  integração da Parte A.
+Pipeline completo:
+
+```bash
+bash quality-reports/section12/comandos-secao12.sh \
+  --repo /tmp/opencode/classgraph-after \
+  --out quality-reports/section12/depois \
+  --label "DEPOIS"
+```
+
+- O Checkstyle é rodado com JDK 21; o resumo detecta dinamicamente o intervalo
+  do método alvo (no “depois”, linhas 766–804; no “antes”, 377–606).
+- O script baixa CK e cloc 2.12 para `/tmp/opencode` se necessário.
+- O “depois” usa o mesmo escopo `src/main/java`, `minimumPriority=5`,
+  `effort=Max`, `threshold=Low` e exclusões do “antes”.
 
 ### Relatórios e diffs
 
 - Baseline bruto: [`antes/`](antes/README.md).
-- Checkstyle do alvo: [`antes/checkstyle/resumo.txt`](antes/checkstyle/resumo.txt).
-- PMD do alvo: [`antes/pmd/resumo.txt`](antes/pmd/resumo.txt).
-- SpotBugs do alvo: [`antes/spotbugs/resumo.txt`](antes/spotbugs/resumo.txt).
-- CK do alvo: [`antes/ck/resumo.txt`](antes/ck/resumo.txt).
-- Comportamento: [`antes/comportamento/resumo.txt`](antes/comportamento/resumo.txt).
-- Metrics (auxiliar/pendente): [`antes/metrics/LEIA-ME.md`](antes/metrics/LEIA-ME.md).
-- Diffs por commit: `[PREENCHER: git show <commit>]`.
-- Diff final: `[PREENCHER: git diff 8f16afe2..HEAD]`.
-- Churn: `[PREENCHER: git diff --stat / --numstat]`.
+- Depois bruto: [`depois/`](depois/README.md).
+- Checkstyle do alvo: [`depois/checkstyle/resumo.txt`](depois/checkstyle/resumo.txt).
+- PMD do alvo: [`depois/pmd/resumo.txt`](depois/pmd/resumo.txt).
+- SpotBugs do alvo: [`depois/spotbugs/resumo.txt`](depois/spotbugs/resumo.txt).
+- CK do alvo: [`depois/ck/resumo.txt`](depois/ck/resumo.txt).
+- Comportamento: [`depois/comportamento/resumo.txt`](depois/comportamento/resumo.txt).
+- cloc: [`depois/cloc/resumo.txt`](depois/cloc/resumo.txt).
+- Metrics: **PENDENTE (Kayamori/IDE)**; ver [`antes/metrics/LEIA-ME.md`](antes/metrics/LEIA-ME.md).
+- Diffs por commit: `git show <commit>` (lista em §12.1.0).
+- Diff final: `git diff 8f16afe2..HEAD`.
+- Churn: `git diff --stat 8f16afe2..HEAD` (2 arquivos; 473+/199−; 672 linhas
+  alteradas) e `git diff --numstat`.
+- Checksums: [`depois/SHA256SUMS`](depois/SHA256SUMS).
 
-## 3. Critérios de aceite
+## 4. Critérios de aceite
 
-- [ ] Pelo menos 5 refactorings diferentes do catálogo de Fowler.
-- [ ] Churn em torno de 100 LOC, com delta líquido reportado.
-- [ ] Motivação explícita por smell/ferramenta.
-- [ ] Métricas antes/depois no mesmo escopo e configuração, com análise crítica.
-- [ ] Suíte passando ou com as mesmas falhas do baseline (baseline: 776/0/0/7).
-- [ ] Relatório com problema, solução e diff para cada modificação.
-- [ ] Metrics produção-only do “antes” e do “depois” (pendente externo).
-- [ ] PR apenas se o grupo decidir.
+- [x] Pelo menos 5 refactorings diferentes do catálogo de Fowler — 8 commits,
+  pelo menos 6 tipos.
+- [x] Churn/delta reportado com recortes: +31 LOC de produção, +84 LOC de código
+  total, +198/+274 de delta padrão e 672 de churn bruto. O +31 não atinge ~100;
+  o +84 fica próximo; o delta padrão supera.
+- [x] Motivação explícita por smell/ferramenta.
+- [x] Métricas antes/depois no mesmo escopo, exceto Metrics pendente.
+- [x] Suíte passando: 781/0/0/7 (baseline 776/0/0/7).
+- [x] Relatório com problema, solução e diff para cada modificação.
+- [x] Testes de caracterização adicionados (5).
+- [ ] Metrics produção-only do “antes” e do “depois” — PENDENTE (Kayamori/IDE).
+- [ ] PR — decisão em aberto; nenhum merge/upstream realizado.
 
-## 4. Limitações e riscos
+## 5. Limitações e riscos
 
-- O Metrics de escopo amplo inclui testes/dependências e não serve como “antes”.
-- cloc 2.12 substitui o 2.11 do baseline histórico; os totais batem com TLOC
-  27.402.
-- Métricas de pacote podem ficar estáveis; é esperado em refactoring local.
-- Extração de método tende a aumentar o churn e reduzir pouco o delta líquido.
-- Testes de path/UNC podem variar por SO; registrar diferenças.
-- Logs são comportamento observável; preservar mensagens literalmente.
+- **Metrics:** seção aberta; o XML de escopo amplo inclui testes/dependências e
+  não serve como “depois” produção-only. Não inventar valores.
+- **SpotBugs:** o total piorou (+3) e o alvo piorou (5 → 8) por `RV_RETURN`;
+  registrar como custo, não como ganho.
+- **`EmptyCatchBlock`:** resta 1 no alvo; é fallback intencional.
+- **`FileLength`/Large Class:** arquivo 905 linhas e 27 métodos; o smell
+  estrutural permanece.
+- **Churn:** a extração + Javadoc + testes geram churn alto; o delta líquido de
+  código é +31/+84, mas o padrão é +198/+274. Não comparar 672 com ~100 sem
+  explicar o recorte.
+- **Ambiente:** o teste de `*` é sensível ao SO; os 7 skips são preexistentes.
+- **PR:** sem decisão de fork/upstream; não fazer push/merge de código sem
+  confirmação humana.

@@ -1,0 +1,16 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------< io.github.classgraph:classgraph >-------------------
+[INFO] Building ClassGraph 4.8.196
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- pmd:3.28.0:cpd (default-cli) @ classgraph ---
+[INFO] Rendering content with org.apache.maven.skins:maven-fluido-skin:jar:2.0.0-M9 skin
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  5.753 s
+[INFO] Finished at: 2026-12-10T10:44:36-03:00
+[INFO] ------------------------------------------------------------------------
+EXIT=0

@@ -1,0 +1,34 @@
+SECAO 12 - SPOTBUGS - DEPOIS
+========================================================================
+SpotBugs version: 4.10.5
+Total de achados: 376
+
+Achados por tipo (top 15):
+  EI_EXPOSE_REP                                    64
+  RV_RETURN_VALUE_IGNORED_INFERRED                 59
+  IAOM_DO_NOT_INCREASE_METHOD_ACCESSIBILITY        33
+  CT_CONSTRUCTOR_THROW                             29
+  SIC_INNER_SHOULD_BE_STATIC_ANON                  27
+  THROWS_METHOD_THROWS_RUNTIMEEXCEPTION            24
+  THROWS_METHOD_THROWS_CLAUSE_BASIC_EXCEPTION      20
+  PA_PUBLIC_PRIMITIVE_ATTRIBUTE                    15
+  IS2_INCONSISTENT_SYNC                            13
+  DE_MIGHT_IGNORE                                  9
+  BIT_SIGNED_CHECK                                 9
+  DMI_HARDCODED_ABSOLUTE_FILENAME                  9
+  AT_STALE_THREAD_WRITE_OF_PRIMITIVE               8
+  NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE           4
+  UWF_FIELD_NOT_INITIALIZED_IN_CONSTRUCTOR         4
+
+Alvo: nonapi.io.github.classgraph.classpath.ClasspathOrder
+------------------------------------------------------------------------
+  linha  181 EI_EXPOSE_REP                              nonapi.io.github.classgraph.classpath.ClasspathOrder.getOrder() may expose internal representation by returning ClasspathOrder.order
+  linha  190 EI_EXPOSE_REP                              nonapi.io.github.classgraph.classpath.ClasspathOrder.getClasspathEntryUniqueResolvedPaths() may expose internal representation by returning ClasspathOrder.class
+  linha  314 RV_RETURN_VALUE_IGNORED_INFERRED           Return value of nonapi.io.github.classgraph.utils.LogNode.log(String) ignored, is this OK in nonapi.io.github.classgraph.classpath.ClasspathOrder.addUrlOrFileCl
+  linha  351 RV_RETURN_VALUE_IGNORED_INFERRED           Return value of nonapi.io.github.classgraph.utils.LogNode.log(String) ignored, is this OK in nonapi.io.github.classgraph.classpath.ClasspathOrder.addWildcardedD
+  linha  449 RV_RETURN_VALUE_IGNORED_INFERRED           Return value of nonapi.io.github.classgraph.utils.LogNode.log(String) ignored, is this OK in nonapi.io.github.classgraph.classpath.ClasspathOrder.addStandardCla
+  linha  525 RV_RETURN_VALUE_IGNORED_INFERRED           Return value of nonapi.io.github.classgraph.utils.LogNode.log(String) ignored, is this OK in nonapi.io.github.classgraph.classpath.ClasspathOrder.logFoundClassp
+  linha  547 RV_RETURN_VALUE_IGNORED_INFERRED           Return value of nonapi.io.github.classgraph.utils.LogNode.log(String) ignored, is this OK in nonapi.io.github.classgraph.classpath.ClasspathOrder.logIgnoringDup
+  linha  700 RV_RETURN_VALUE_IGNORED_INFERRED           Return value of nonapi.io.github.classgraph.utils.LogNode.log(String) ignored, is this OK in nonapi.io.github.classgraph.classpath.ClasspathOrder.toClasspathEle
+
+CSV: achados.csv

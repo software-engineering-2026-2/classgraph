@@ -1,0 +1,24 @@
+SECAO 12 - PMD - DEPOIS
+========================================================================
+PMD version: 7.17.0
+Total de achados: 182
+
+Achados por regra:
+  EmptyCatchBlock                          101
+  UselessOverridingMethod                  21
+  UnnecessaryFullyQualifiedName            18
+  UselessParentheses                       13
+  UnnecessaryModifier                      11
+  AvoidUsingOctalValues                    6
+  EmptyControlStatement                    5
+  UnnecessaryImport                        3
+  UnnecessaryReturn                        1
+  CollapsibleIfStatements                  1
+  AvoidThreadGroup                         1
+  JumbledIncrementer                       1
+
+Alvo: src/main/java/nonapi/io/github/classgraph/classpath/ClasspathOrder.java
+------------------------------------------------------------------------
+  linha  467-469  EmptyCatchBlock              Avoid empty catch blocks
+
+CSV: achados.csv

@@ -1,0 +1,20 @@
+== data (UTC) ==
+2026-12-10T13:41:31Z
+== repo ==
+/tmp/opencode/classgraph-after
+== commit ==
+f1a656c1a5d1b7de7c14b6177c71a10ec6ac2eb4
+== branch ==
+feat/refactorings
+== java ==
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
+OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
+== maven ==
+Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)
+Maven home: /home/rafael/.m2/wrapper/dists/apache-maven-3.9.16/56ba1f9f
+Java version: 17.0.21.1, vendor: Eclipse Adoptium, runtime: /tmp/opencode/jdk17
+Default locale: en_US, platform encoding: UTF-8
+OS name: "linux", version: "7.0.0-44-generic", arch: "amd64", family: "unix"
+== out ==
+/home/rafael/classgraph/quality-reports/section12/depois

@@ -4,7 +4,7 @@
 
 Criado em 2026-12-06. Complementa `HANDOFF.md` (contexto geral da Seção 12).
 
-> **Status 2026-12-07:** baseline de comportamento, Checkstyle, PMD, SpotBugs, CK e cloc concluído em `section12/antes/`. O Metrics produção-only ainda está pendente; o XML atual é auxiliar (escopo amplo). Ver [`antes/README.md`](antes/README.md) e [`HANDOFF-PARTE-A.md`](HANDOFF-PARTE-A.md).
+> **Status 2026-12-10:** baseline e medição “depois” concluídos. Parte A integrada em `feat/refactorings` @ `f1a656c1`; suíte `781/0/0/7`; relatório preenchido em [`relatorio-secao12.md`](relatorio-secao12.md). O Metrics produção-only continua pendente (Kayamori/IDE) e o destino do PR está em aberto. Ver [`antes/README.md`](antes/README.md), [`depois/README.md`](depois/README.md) e [`HANDOFF-PARTE-A.md`](HANDOFF-PARTE-A.md).
 
 ## 0. Modelo de branches (leia antes de editar)
 
@@ -186,19 +186,19 @@ bash quality-reports/section12/comandos-secao12.sh \
 - O plugin Eclipse Metrics é externo (Kayamori); o script não o executa.
 - Nunca inventar valores; ausências devem ser registradas como “não disponível”.
 
-Pendência restante: o rerun produção-only do Metrics (Kayamori). Checkstyle e demais ferramentas já foram reproduzidos no baseline.
+Pendência restante: o rerun produção-only do Metrics (Kayamori). Checkstyle e demais ferramentas já foram reproduzidos no baseline e no “depois”.
 
 ## 7. Tarefas da Parte B (checklist)
 
 - [x] **B0 — Contexto:** contexto lido; código base confirmado idêntico a `8f16afe2`; a `feat/refactorings` ainda será criada/confirmada pela Parte A.
 - [x] **B1 — Baseline de comportamento:** `compile` + suíte completa no `8f16afe2`; resultados em `section12/antes/comportamento/` (776/0/0/7; direcionados 15/0/0/3).
 - [ ] **B2 — Baseline de métricas:** CK, cloc, Checkstyle, PMD/CPD e SpotBugs concluídos em `section12/antes/`; falta o rerun produção-only do Metrics.
-- [ ] **B3 — Esqueleto do relatório:** preparar a tabela da seção 7 do `HANDOFF.md` e a estrutura 12.1/12.1.x/12.2.
-- [ ] **B4 — CP1:** medir churn/LOC/nº de refactorings da Parte A; decidir se o alvo complementar entra.
-- [ ] **B5 — Alvo complementar (opcional):** se necessário, refatorar `AnnotationInfoList.handleRepeatableAnnotations` na `feat/refactorings`, em commit próprio, com testes direcionados.
-- [ ] **B6 — Depois:** após o CP2 (integração), rodar a suíte completa e o script com `--out .../section12/depois`.
-- [ ] **B7 — Tabela:** preencher a tabela §7 do `HANDOFF.md` e escrever a análise crítica (o que melhorou, piorou e ficou estável, e por quê).
-- [ ] **B8 — Relatório e diffs:** escrever 12.1.x e 12.2; gerar `git show` por commit e `git diff 8f16afe2..HEAD`; conferir os critérios de aceite.
+- [x] **B3 — Esqueleto do relatório:** estrutura 12.1/12.1.x/12.2 preparada e preenchida.
+- [x] **B4 — CP1:** churn/LOC/nº de refactorings medidos; alvo complementar não entrou (8 refactorings já atendem).
+- [x] **B5 — Alvo complementar (opcional):** não aplicável; decisão de manter apenas a Parte A.
+- [x] **B6 — Depois:** suíte completa e pipeline executados em `section12/depois/` no `f1a656c1`.
+- [x] **B7 — Tabela:** tabela e análise crítica preenchidas no relatório; 31/84 explicados.
+- [x] **B8 — Relatório e diffs:** 12.1.x, 12.2, diffs por commit e diff final documentados; critérios revisados.
 
 ## 8. Pendências que dependem de Rafael / do grupo
 
@@ -207,8 +207,8 @@ Pendência restante: o rerun produção-only do Metrics (Kayamori). Checkstyle e
 | Checkstyle bruto (XML/HTML/CSV) + configuração/versão da Seção 10.3 | Comparar o alvo e reproduzir os números | DISPONÍVEL em `section12/antes/checkstyle/` |
 | Baseline do Metrics plugin no 4.8.196 | Comparação antes/depois no mesmo escopo | AUXILIAR em `section12/antes/metrics/`; rerun produção-only PENDENTE |
 | Confirmação do escopo do baseline | Garantir mesma configuração | CONFIRMADO: produção-only (`src/main/java`) |
-| Testes de caracterização | Decidir se serão adicionados | PENDENTE |
-| Tratamento dos 3 `EmptyCatchBlock` | Decidir se entram ou ficam de fora | PENDENTE |
+| Testes de caracterização | Decidir se serão adicionados | ADICIONADOS em `135e532e` (5 testes) |
+| Tratamento dos 3 `EmptyCatchBlock` | Decidir se entram ou ficam de fora | 2 removidos; 1 remanescente intencional (`addStandardClasspathEntry:467-469`) |
 | Destino do PR | Fork do curso ou upstream | PENDENTE |
 
 Se algo não chegar: regenerar com as ferramentas disponíveis, registrar a limitação e seguir. Não bloquear a entrega por um item opcional.

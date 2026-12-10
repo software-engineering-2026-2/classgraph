@@ -1,0 +1,72 @@
+SECAO 12 - CHECKSTYLE - DEPOIS
+========================================================================
+XML analisado: /home/rafael/classgraph/quality-reports/section12/depois/checkstyle/checkstyle-result.xml
+Versao do Checkstyle no XML: 14.3.0
+
+1. TOTAIS
+------------------------------------------------------------------------
+Total de avisos (warning): 411
+Total de erros (error): 0
+Total de informacoes (info): 0
+Total geral de violacoes: 411
+
+2. ARQUIVOS E FONTES
+------------------------------------------------------------------------
+Entradas <file> no XML: 141
+Arquivos com pelo menos um aviso: 93
+
+3. AVISOS POR REGRA
+------------------------------------------------------------------------
+LineLength                         34
+NewlineAtEndOfFile                 37
+FileLength                         24
+MethodLength                       44
+ParameterNumber                    6
+ExecutableStatementCount           5
+AnonInnerLength                    11
+JavaNCSS                           19
+CyclomaticComplexity               83
+NPathComplexity                    82
+BooleanExpressionComplexity        20
+NestedIfDepth                      23
+ClassFanOutComplexity              3
+ClassDataAbstractionCoupling       3
+UnusedImports                      3
+ConstantName                       13
+StaticVariableName                 1
+
+Regras configuradas com zero avisos:
+FileTabCharacter, NestedTryDepth, AvoidStarImport, RedundantImport, NeedBraces, EmptyStatement, EqualsHashCode, StringLiteralEquality, MultipleVariableDeclarations, OneStatementPerLine, FallThrough, PackageName, TypeName, MethodName, MemberName, LocalVariableName, ParameterName
+
+4. TOP 15 ARQUIVOS COM MAIS AVISOS
+------------------------------------------------------------------------
+    50  src/main/java/io/github/classgraph/Classfile.java
+    20  src/main/java/io/github/classgraph/Scanner.java
+    18  src/main/java/nonapi/io/github/classgraph/fastzipfilereader/NestedJarHandler.java
+    17  src/main/java/io/github/classgraph/ClassInfo.java
+    16  src/main/java/io/github/classgraph/GraphvizDotfileGenerator.java
+    14  src/main/java/nonapi/io/github/classgraph/fastzipfilereader/LogicalZipFile.java
+    12  src/main/java/io/github/classgraph/MethodInfo.java
+    12  src/main/java/io/github/classgraph/ObjectTypedValueWrapper.java
+    11  src/main/java/io/github/classgraph/ClasspathElementZip.java
+    10  src/main/java/io/github/classgraph/ScanResult.java
+    10  src/main/java/nonapi/io/github/classgraph/utils/FileUtils.java
+    10  src/main/java/nonapi/io/github/classgraph/json/JSONDeserializer.java
+     8  src/main/java/io/github/classgraph/ClasspathElementDir.java
+     7  src/main/java/io/github/classgraph/AnnotationInfo.java
+     7  src/main/java/nonapi/io/github/classgraph/utils/FastPathResolver.java
+
+5. ALVO: ClasspathOrder.addClasspathEntry (linhas 766-804)
+------------------------------------------------------------------------
+Avisos no arquivo ClasspathOrder.java: 4
+Avisos dentro do metodo alvo: 0
+
+6. OUTROS AVISOS NO ARQUIVO ALVO
+------------------------------------------------------------------------
+  linha    1  FileLength                   File length is 905 lines (max allowed is 600).
+  linha   74  ConstantName                 Name 'schemeMatcher' must match pattern '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'.
+  linha  208  LineLength                   Line is longer than 116 characters (found 117).
+  linha  585  CyclomaticComplexity         Cyclomatic Complexity is 20 (max allowed is 15).
+
+Arquivos gerados:
+  /home/rafael/classgraph/quality-reports/section12/depois/checkstyle/checkstyle-warnings.csv

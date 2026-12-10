@@ -1,0 +1,63 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------< io.github.classgraph:classgraph >-------------------
+[INFO] Building ClassGraph 4.8.196
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.3:enforce (enforce-versions) @ classgraph ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ classgraph ---
+[INFO] skip non existing resourceDirectory /tmp/opencode/classgraph-after/src/main/resources
+[INFO] 
+[INFO] --- resources:3.5.0:copy-resources (copy-license-to-target) @ classgraph ---
+[INFO] Copying 1 resource from . to target/classes
+[INFO] 
+[INFO] --- resources:3.5.0:copy-resources (copy-license-to-javadocs) @ classgraph ---
+[INFO] Copying 1 resource from . to target/apidocs
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ classgraph ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- enforcer:3.6.3:enforce (check-signatures) @ classgraph ---
+[WARNING] ruleName checkSignatureRule with implementation org.codehaus.mojo.animal_sniffer.enforcer.CheckSignatureRule uses the deprecated Maven Enforcer Plugin API. This will not be supported in a future version of the plugin. Please contact the rule maintainer to upgrade the rule implementation to the current API.
+[INFO] Checking unresolved references to org.codehaus.mojo.signature:java17:1.0
+[INFO] Rule 0: org.codehaus.mojo.animal_sniffer.enforcer.CheckSignatureRule passed
+[INFO] 
+[INFO] --- build-helper:3.6.1:add-test-source (add-test-source) @ classgraph ---
+[INFO] Test Source directory: /tmp/opencode/classgraph-after/src/test/perf added.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ classgraph ---
+[INFO] Copying 56 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ classgraph ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ classgraph ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running nonapi.io.github.classgraph.classpath.ClasspathOrderTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.363 s -- in nonapi.io.github.classgraph.classpath.ClasspathOrderTest
+[INFO] Running nonapi.io.github.classgraph.classpath.ClasspathFinderTest
+[WARNING] Tests run: 8, Failures: 0, Errors: 0, Skipped: 3, Time elapsed: 0.461 s -- in nonapi.io.github.classgraph.classpath.ClasspathFinderTest
+[INFO] Running nonapi.io.github.classgraph.classpath.ClassLoaderFinderOrderTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.040 s -- in nonapi.io.github.classgraph.classpath.ClassLoaderFinderOrderTest
+[INFO] Running nonapi.io.github.classgraph.classpath.ClasspathOrderEquinoxSystemBundlesTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.020 s -- in nonapi.io.github.classgraph.classpath.ClasspathOrderEquinoxSystemBundlesTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 3
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.387 s
+[INFO] Finished at: 2026-12-10T10:43:13-03:00
+[INFO] ------------------------------------------------------------------------
+EXIT=0

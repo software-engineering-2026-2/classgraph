@@ -1,0 +1,7 @@
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  9 15.3M    9 1559k    0     0  1704k      0  0:00:09 --:--:--  0:00:09 1702k 14 15.3M   14 2303k    0     0  1178k      0  0:00:13  0:00:01  0:00:12 1177k 35 15.3M   35 5547k    0     0  1868k      0  0:00:08  0:00:02  0:00:06 1867k 65 15.3M   65  9.9M    0     0  2589k      0  0:00:06  0:00:03  0:00:03 2589k 84 15.3M   84 12.9M    0     0  2692k      0  0:00:05  0:00:04  0:00:01 2692k100 15.3M  100 15.3M    0     0  2903k      0  0:00:05  0:00:05 --:--:-- 3148k
+log4j:WARN No appenders could be found for logger (com.github.mauricioaniche.ck.CK).
+log4j:WARN Please initialize the log4j system properly.
+log4j:WARN See http://logging.apache.org/log4j/1.2/faq.html#noconfig for more info.
+Metrics extracted!!!

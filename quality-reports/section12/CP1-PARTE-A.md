@@ -4,7 +4,8 @@ Data: 2026-12-08
 Base: `8f16afe2` (ClassGraph 4.8.196)  
 Branch de código: `feat/refactorings`  
 HEAD: `f1a656c1`  
-Status: pronto para revisão do B; push realizado.
+Status: pronto para revisão do B; push realizado. Medição oficial do B concluída
+em 2026-12-10 no `f1a656c1`; ver `depois/` e `relatorio-secao12.md`.
 
 ## 1. Resumo
 
@@ -92,7 +93,7 @@ Estes números não substituem a medição oficial do “depois” pelo B.
 |---|---:|---:|
 | Checkstyle — warnings | 418 | 411 |
 | Checkstyle — NPath do alvo | 817.240.320 | 0 |
-| PMD — achados no alvo | 4 | 0 |
+| PMD — achados no alvo | 4 | 0 (local); 1 (oficial) |
 | SpotBugs — `NP_LOAD_OF_KNOWN_NULL_VALUE` | presente | ausente |
 | CK — WMC do alvo | 72 | 11 |
 | CK — LOC do alvo | 189 | 30 |
@@ -103,6 +104,12 @@ Avisos restantes no arquivo são anteriores ou estruturais: `FileLength`,
 privado de 4 argumentos. SpotBugs ainda aponta `EI_EXPOSE_REP` (2) e
 `RV_RETURN_VALUE_IGNORED_INFERRED` (6) no arquivo.
 
+> **Nota do B (medição oficial em `f1a656c1`):** PMD no alvo = **1**
+> (`EmptyCatchBlock` em `addStandardClasspathEntry:467-469`); SpotBugs no alvo
+> = **8** (`EI_EXPOSE_REP` 2 + `RV_RETURN` 6; `NP` e `REC_CATCH` ausentes). O
+> total de SpotBugs sobe 373 → 376. Ver `depois/pmd/resumo.txt` e
+> `depois/spotbugs/resumo.txt`.
+
 ## 6. Conformidade com o handoff
 
 | Critério | Situação |
@@ -112,13 +119,13 @@ privado de 4 argumentos. SpotBugs ainda aponta `EI_EXPOSE_REP` (2) e
 | Nenhum `quality-reports/**` na branch de código | OK |
 | Pelo menos 5 refactorings do catálogo | OK (6 tipos aplicados) |
 | Um refactoring distinto por commit | Atendido no essencial; alguns commits agrupam extrações relacionadas |
-| Churn ~100 LOC | Desvio: 672 linhas alteradas (`473+/199-`); justificado por extração + testes |
+| Churn ~100 LOC | Desvio documentado: 672 alteradas (`473+/199-`); código +31 produção/+84 total; padrão +198/+274 |
 | Suíte completa sem falhas/erros | OK: `781/0/0/7` (776 originais + 5 novos) |
 | Direcionados sem falhas/erros | OK: `20/0/0/3` (15 originais + 5 novos) |
 | Sem warnings novos de compilação | OK (`-Werror`) |
 | Cada commit compila e passa nos direcionados | OK (verificado em worktree temporário) |
 | Não rodar métricas oficiais do “depois” | OK; apenas checagem local em `/tmp` |
-| Push sem confirmação | OK; nenhum push realizado |
+| Push | Realizado; `origin/feat/refactorings` em `f1a656c1` |
 
 ## 7. Pendências para o B
 
@@ -126,7 +133,7 @@ privado de 4 argumentos. SpotBugs ainda aponta `EI_EXPOSE_REP` (2) e
 2. Decidir o alvo complementar (`AnnotationInfoList.handleRepeatableAnnotations`)
    conforme o handoff.
 3. Rodar as métricas oficiais do “depois” no branch integrado.
-4. Autorizar o push de `feat/refactorings`.
+4. Decidir PR/merge; o push de `feat/refactorings` já foi realizado.
 
 ## 8. Comandos para revisão
 

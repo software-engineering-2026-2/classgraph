@@ -1,0 +1,34 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------< io.github.classgraph:classgraph >-------------------
+[INFO] Building ClassGraph 4.8.196
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.3:enforce (enforce-versions) @ classgraph ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ classgraph ---
+[INFO] skip non existing resourceDirectory /tmp/opencode/classgraph-after/src/main/resources
+[INFO] 
+[INFO] --- resources:3.5.0:copy-resources (copy-license-to-target) @ classgraph ---
+[INFO] Copying 1 resource from . to target/classes
+[INFO] 
+[INFO] --- resources:3.5.0:copy-resources (copy-license-to-javadocs) @ classgraph ---
+[INFO] Copying 1 resource from . to target/apidocs
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ classgraph ---
+[INFO] Compiling 141 source files with javac [debug release 8] to target/classes
+[INFO] 
+[INFO] --- enforcer:3.6.3:enforce (check-signatures) @ classgraph ---
+[WARNING] ruleName checkSignatureRule with implementation org.codehaus.mojo.animal_sniffer.enforcer.CheckSignatureRule uses the deprecated Maven Enforcer Plugin API. This will not be supported in a future version of the plugin. Please contact the rule maintainer to upgrade the rule implementation to the current API.
+[INFO] Checking unresolved references to org.codehaus.mojo.signature:java17:1.0
+[INFO] Rule 0: org.codehaus.mojo.animal_sniffer.enforcer.CheckSignatureRule passed
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  16.758 s
+[INFO] Finished at: 2026-12-10T10:41:52-03:00
+[INFO] ------------------------------------------------------------------------
+EXIT=0

@@ -1,0 +1,4 @@
+SECAO 12 - COMPORTAMENTO - DEPOIS
+========================================================================
+Tests run: 781, Failures: 0, Errors: 0, Skipped: 7
+BUILD SUCCESS

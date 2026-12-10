@@ -1,0 +1,665 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pmd xmlns="http://pmd.sourceforge.net/report/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://pmd.sourceforge.net/report/2.0.0 https://pmd.github.io/schema/report_2_0_0.xsd" version="7.17.0" timestamp="2026-12-10T10:44:09.790">
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/AnnotationInfoList.java">
+<violation beginline="362" endline="362" begincolumn="19" endcolumn="37" rule="UnnecessaryFullyQualifiedName" ruleset="Code Style" package="io.github.classgraph" class="AnnotationInfoList" method="getIndirectAnnotations" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#unnecessaryfullyqualifiedname" priority="4">
+Unnecessary qualifier 'AnnotationInfoList': 'EMPTY_LIST' is already in scope because it is declared in an enclosing type
+</violation>
+<violation beginline="420" endline="420" begincolumn="20" endcolumn="38" rule="UnnecessaryFullyQualifiedName" ruleset="Code Style" package="io.github.classgraph" class="AnnotationInfoList" method="getRepeatable" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#unnecessaryfullyqualifiedname" priority="4">
+Unnecessary qualifier 'AnnotationInfoList': 'EMPTY_LIST' is already in scope because it is declared in an enclosing type
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/ArrayClassInfo.java">
+<violation beginline="31" endline="31" begincolumn="1" endcolumn="22" rule="UnnecessaryImport" ruleset="Code Style" package="io.github.classgraph" class="ArrayClassInfo" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'java.util.Map'
+</violation>
+<violation beginline="32" endline="32" begincolumn="1" endcolumn="22" rule="UnnecessaryImport" ruleset="Code Style" package="io.github.classgraph" class="ArrayClassInfo" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'java.util.Set'
+</violation>
+<violation beginline="34" endline="34" begincolumn="1" endcolumn="50" rule="UnnecessaryImport" ruleset="Code Style" package="io.github.classgraph" class="ArrayClassInfo" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'nonapi.io.github.classgraph.utils.LogNode'
+</violation>
+<violation beginline="216" endline="216" begincolumn="20" endcolumn="26" rule="UselessOverridingMethod" ruleset="Design" package="io.github.classgraph" class="ArrayClassInfo" method="equals" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_design.html#uselessoverridingmethod" priority="3">
+Overriding method merely calls super
+</violation>
+<violation beginline="224" endline="224" begincolumn="16" endcolumn="24" rule="UselessOverridingMethod" ruleset="Design" package="io.github.classgraph" class="ArrayClassInfo" method="hashCode" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_design.html#uselessoverridingmethod" priority="3">
+Overriding method merely calls super
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/ArrayTypeSignature.java">
+<violation beginline="137" endline="137" begincolumn="20" endcolumn="33" rule="UnnecessaryFullyQualifiedName" ruleset="Code Style" package="io.github.classgraph" class="ArrayTypeSignature" method="substituteTypeVariables" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#unnecessaryfullyqualifiedname" priority="4">
+Unnecessary qualifier 'TypeSignature': 'toTypeSignatureStr' is already in scope
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/ClassGraph.java">
+<violation beginline="106" endline="106" begincolumn="19" endcolumn="23" rule="UnnecessaryModifier" ruleset="Code Style" package="io.github.classgraph" class="CircumventEncapsulationMethod" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#unnecessarymodifier" priority="3">
+Unnecessary modifier 'static' on enum 'CircumventEncapsulationMethod': nested enums are implicitly static
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/ClassGraphClassLoader.java">
+<violation beginline="149" endline="151" begincolumn="15" endcolumn="14" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" class="ClassGraphClassLoader" method="findClass" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="161" endline="163" begincolumn="19" endcolumn="18" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" class="ClassGraphClassLoader" method="findClass" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="177" endline="179" begincolumn="19" endcolumn="18" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" class="ClassGraphClassLoader" method="findClass" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="202" endline="204" begincolumn="19" endcolumn="18" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" class="ClassGraphClassLoader" method="findClass" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="227" endline="229" begincolumn="15" endcolumn="14" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" class="ClassGraphClassLoader" method="findClass" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="242" endline="244" begincolumn="23" endcolumn="22" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" class="ClassGraphClassLoader" method="findClass" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="405" endline="407" begincolumn="15" endcolumn="14" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" class="ClassGraphClassLoader" method="openBootstrapResource" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/ClassInfo.java">
+<violation beginline="591" endline="591" begincolumn="46" endcolumn="55" rule="UnnecessaryFullyQualifiedName" ruleset="Code Style" package="io.github.classgraph" class="ClassInfo" method="addClassContainment" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#unnecessaryfullyqualifiedname" priority="4">
+Unnecessary qualifier 'ClassInfo': 'getOrCreateClassInfo' is already in scope
+</violation>
+<violation beginline="594" endline="594" begincolumn="46" endcolumn="55" rule="UnnecessaryFullyQualifiedName" ruleset="Code Style" package="io.github.classgraph" class="ClassInfo" method="addClassContainment" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#unnecessaryfullyqualifiedname" priority="4">
+Unnecessary qualifier 'ClassInfo': 'getOrCreateClassInfo' is already in scope
+</violation>
+<violation beginline="1058" endline="1058" begincolumn="17" endcolumn="26" rule="UnnecessaryFullyQualifiedName" ruleset="Code Style" package="io.github.classgraph" class="ClassInfo" method="getAllClasses" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#unnecessaryfullyqualifiedname" priority="4">
+Unnecessary qualifier 'ClassInfo': 'filterClassInfo' is already in scope
+</violation>
+<violation beginline="1073" endline="1073" begincolumn="17" endcolumn="26" rule="UnnecessaryFullyQualifiedName" ruleset="Code Style" package="io.github.classgraph" class="ClassInfo" method="getAllEnums" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#unnecessaryfullyqualifiedname" priority="4">
+Unnecessary qualifier 'ClassInfo': 'filterClassInfo' is already in scope
+</violation>
+<violation beginline="1088" endline="1088" begincolumn="17" endcolumn="26" rule="UnnecessaryFullyQualifiedName" ruleset="Code Style" package="io.github.classgraph" class="ClassInfo" method="getAllRecords" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#unnecessaryfullyqualifiedname" priority="4">
+Unnecessary qualifier 'ClassInfo': 'filterClassInfo' is already in scope
+</violation>
+<violation beginline="1103" endline="1103" begincolumn="17" endcolumn="26" rule="UnnecessaryFullyQualifiedName" ruleset="Code Style" package="io.github.classgraph" class="ClassInfo" method="getAllStandardClasses" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#unnecessaryfullyqualifiedname" priority="4">
+Unnecessary qualifier 'ClassInfo': 'filterClassInfo' is already in scope
+</violation>
+<violation beginline="1118" endline="1118" begincolumn="34" endcolumn="43" rule="UnnecessaryFullyQualifiedName" ruleset="Code Style" package="io.github.classgraph" class="ClassInfo" method="getAllImplementedInterfaceClasses" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#unnecessaryfullyqualifiedname" priority="4">
+Unnecessary qualifier 'ClassInfo': 'filterClassInfo' is already in scope
+</violation>
+<violation beginline="1134" endline="1134" begincolumn="17" endcolumn="26" rule="UnnecessaryFullyQualifiedName" ruleset="Code Style" package="io.github.classgraph" class="ClassInfo" method="getAllAnnotationClasses" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#unnecessaryfullyqualifiedname" priority="4">
+Unnecessary qualifier 'ClassInfo': 'filterClassInfo' is already in scope
+</violation>
+<violation beginline="1150" endline="1150" begincolumn="34" endcolumn="43" rule="UnnecessaryFullyQualifiedName" ruleset="Code Style" package="io.github.classgraph" class="ClassInfo" method="getAllInterfacesOrAnnotationClasses" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#unnecessaryfullyqualifiedname" priority="4">
+Unnecessary qualifier 'ClassInfo': 'filterClassInfo' is already in scope
+</violation>
+<violation beginline="3461" endline="3463" begincolumn="11" endcolumn="10" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" class="ClassInfo" method="getTypeSignatureOrTypeDescriptor" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="3774" endline="3774" begincolumn="45" endcolumn="54" rule="UnnecessaryFullyQualifiedName" ruleset="Code Style" package="io.github.classgraph" class="ClassInfo" method="findReferencedClassInfo" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#unnecessaryfullyqualifiedname" priority="4">
+Unnecessary qualifier 'ClassInfo': 'getOrCreateClassInfo' is already in scope
+</violation>
+<violation beginline="3939" endline="3939" begincolumn="41" endcolumn="50" rule="UnnecessaryFullyQualifiedName" ruleset="Code Style" package="io.github.classgraph" class="ClassInfo" method="toString" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#unnecessaryfullyqualifiedname" priority="4">
+Unnecessary qualifier 'ClassInfo': 'getSimpleName' is already in scope
+</violation>
+<violation beginline="3945" endline="3947" begincolumn="11" endcolumn="10" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" class="ClassInfo" method="toString" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="3965" endline="3965" begincolumn="41" endcolumn="50" rule="UnnecessaryFullyQualifiedName" ruleset="Code Style" package="io.github.classgraph" class="ClassInfo" method="toString" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#unnecessaryfullyqualifiedname" priority="4">
+Unnecessary qualifier 'ClassInfo': 'getSimpleName' is already in scope
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/ClassTypeSignature.java">
+<violation beginline="114" endline="116" begincolumn="11" endcolumn="10" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" class="ClassTypeSignature" method="ClassTypeSignature" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="127" endline="129" begincolumn="19" endcolumn="18" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" class="ClassTypeSignature" method="ClassTypeSignature" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/Classfile.java">
+<violation beginline="371" endline="391" begincolumn="9" endcolumn="10" rule="EmptyControlStatement" ruleset="Code Style" package="io.github.classgraph" class="Classfile" method="extendScanningUpwardsFromAnnotationParameterValues" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#emptycontrolstatement" priority="3">
+Empty if statement
+</violation>
+<violation beginline="389" endline="391" begincolumn="16" endcolumn="10" rule="EmptyControlStatement" ruleset="Code Style" package="io.github.classgraph" class="Classfile" method="extendScanningUpwardsFromAnnotationParameterValues" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#emptycontrolstatement" priority="3">
+Empty else statement
+</violation>
+<violation beginline="1490" endline="1490" begincolumn="43" endcolumn="84" rule="UselessParentheses" ruleset="Code Style" package="io.github.classgraph" class="Classfile" method="readFields" variable="isPublicField" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#uselessparentheses" priority="4">
+Useless parentheses around `(fieldModifierFlags &amp; 0x0001) == 0x0001`.
+</violation>
+<violation beginline="1524" endline="1524" begincolumn="25" endcolumn="56" rule="UselessParentheses" ruleset="Code Style" package="io.github.classgraph" class="Classfile" method="readFields" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#uselessparentheses" priority="4">
+Useless parentheses around `getStaticFinalFieldConstValue`.
+</violation>
+<violation beginline="1615" endline="1615" begincolumn="44" endcolumn="86" rule="UselessParentheses" ruleset="Code Style" package="io.github.classgraph" class="Classfile" method="readMethods" variable="isPublicMethod" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#uselessparentheses" priority="4">
+Useless parentheses around `(methodModifierFlags &amp; 0x0001) == 0x0001`.
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/ClasspathElementDir.java">
+<violation beginline="136" endline="138" begincolumn="23" endcolumn="22" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" class="ClasspathElementDir" method="open" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="236" endline="238" begincolumn="11" endcolumn="10" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" class="ClasspathElementDir" method="findFirstClassfile" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="352" endline="354" begincolumn="19" endcolumn="18" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" method="getPosixFilePermissions" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="590" endline="592" begincolumn="27" endcolumn="26" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" class="ClasspathElementDir" method="scanPathRecursively" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="616" endline="618" begincolumn="27" endcolumn="26" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" class="ClasspathElementDir" method="scanPathRecursively" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="649" endline="651" begincolumn="11" endcolumn="10" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" class="ClasspathElementDir" method="scanPathRecursively" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/ClasspathElementModule.java">
+<violation beginline="124" endline="124" begincolumn="13" endcolumn="20" rule="UnnecessaryReturn" ruleset="Code Style" package="io.github.classgraph" class="ClasspathElementModule" method="open" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#unnecessaryreturn" priority="3">
+Unnecessary return statement
+</violation>
+<violation beginline="233" endline="235" begincolumn="31" endcolumn="30" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" method="close" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="513" endline="515" begincolumn="11" endcolumn="10" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" class="ClasspathElementModule" method="getFile" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/ClasspathElementZip.java">
+<violation beginline="117" endline="119" begincolumn="15" endcolumn="14" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" class="ClasspathElementZip" method="ClasspathElementZip" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="395" endline="395" begincolumn="43" endcolumn="47" rule="AvoidUsingOctalValues" ruleset="Error Prone" package="io.github.classgraph" method="getPosixFilePermissions" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#avoidusingoctalvalues" priority="3">
+Avoid integer literals that start with zero (interpreted as octal), remove the leading 0 to get a decimal literal (or use explicit 0x, 0b prefixes)
+</violation>
+<violation beginline="398" endline="398" begincolumn="43" endcolumn="47" rule="AvoidUsingOctalValues" ruleset="Error Prone" package="io.github.classgraph" method="getPosixFilePermissions" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#avoidusingoctalvalues" priority="3">
+Avoid integer literals that start with zero (interpreted as octal), remove the leading 0 to get a decimal literal (or use explicit 0x, 0b prefixes)
+</violation>
+<violation beginline="401" endline="401" begincolumn="43" endcolumn="47" rule="AvoidUsingOctalValues" ruleset="Error Prone" package="io.github.classgraph" method="getPosixFilePermissions" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#avoidusingoctalvalues" priority="3">
+Avoid integer literals that start with zero (interpreted as octal), remove the leading 0 to get a decimal literal (or use explicit 0x, 0b prefixes)
+</violation>
+<violation beginline="404" endline="404" begincolumn="43" endcolumn="47" rule="AvoidUsingOctalValues" ruleset="Error Prone" package="io.github.classgraph" method="getPosixFilePermissions" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#avoidusingoctalvalues" priority="3">
+Avoid integer literals that start with zero (interpreted as octal), remove the leading 0 to get a decimal literal (or use explicit 0x, 0b prefixes)
+</violation>
+<violation beginline="407" endline="407" begincolumn="43" endcolumn="47" rule="AvoidUsingOctalValues" ruleset="Error Prone" package="io.github.classgraph" method="getPosixFilePermissions" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#avoidusingoctalvalues" priority="3">
+Avoid integer literals that start with zero (interpreted as octal), remove the leading 0 to get a decimal literal (or use explicit 0x, 0b prefixes)
+</violation>
+<violation beginline="410" endline="410" begincolumn="43" endcolumn="47" rule="AvoidUsingOctalValues" ruleset="Error Prone" package="io.github.classgraph" method="getPosixFilePermissions" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#avoidusingoctalvalues" priority="3">
+Avoid integer literals that start with zero (interpreted as octal), remove the leading 0 to get a decimal literal (or use explicit 0x, 0b prefixes)
+</violation>
+<violation beginline="566" endline="568" begincolumn="19" endcolumn="18" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" class="ClasspathElementZip" method="getVerifiedPackageRootPrefixes" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="828" endline="830" begincolumn="19" endcolumn="18" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" class="ClasspathElementZip" method="getAllURIs" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/CloseableByteBuffer.java">
+<violation beginline="75" endline="77" begincolumn="15" endcolumn="14" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" class="CloseableByteBuffer" method="close" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/FieldInfo.java">
+<violation beginline="183" endline="186" begincolumn="19" endcolumn="18" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" class="FieldInfo" method="decorateType" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="243" endline="245" begincolumn="11" endcolumn="10" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" class="FieldInfo" method="getTypeSignatureOrTypeDescriptor" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/InfoList.java">
+<violation beginline="75" endline="75" begincolumn="20" endcolumn="26" rule="UselessOverridingMethod" ruleset="Design" package="io.github.classgraph" class="InfoList" method="equals" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_design.html#uselessoverridingmethod" priority="3">
+Overriding method merely calls super
+</violation>
+<violation beginline="81" endline="81" begincolumn="16" endcolumn="24" rule="UselessOverridingMethod" ruleset="Design" package="io.github.classgraph" class="InfoList" method="hashCode" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_design.html#uselessoverridingmethod" priority="3">
+Overriding method merely calls super
+</violation>
+<violation beginline="89" endline="89" begincolumn="20" endcolumn="23" rule="UselessOverridingMethod" ruleset="Design" package="io.github.classgraph" class="InfoList" method="add" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_design.html#uselessoverridingmethod" priority="3">
+Overriding method merely calls super
+</violation>
+<violation beginline="94" endline="94" begincolumn="17" endcolumn="20" rule="UselessOverridingMethod" ruleset="Design" package="io.github.classgraph" class="InfoList" method="add" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_design.html#uselessoverridingmethod" priority="3">
+Overriding method merely calls super
+</violation>
+<violation beginline="99" endline="99" begincolumn="14" endcolumn="20" rule="UselessOverridingMethod" ruleset="Design" package="io.github.classgraph" class="InfoList" method="remove" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_design.html#uselessoverridingmethod" priority="3">
+Overriding method merely calls super
+</violation>
+<violation beginline="104" endline="104" begincolumn="14" endcolumn="17" rule="UselessOverridingMethod" ruleset="Design" package="io.github.classgraph" class="InfoList" method="set" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_design.html#uselessoverridingmethod" priority="3">
+Overriding method merely calls super
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/MethodInfo.java">
+<violation beginline="295" endline="298" begincolumn="15" endcolumn="14" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" class="MethodInfo" method="decorateMethodType" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="360" endline="362" begincolumn="11" endcolumn="10" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" class="MethodInfo" method="getTypeSignatureOrTypeDescriptor" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="546" endline="550" begincolumn="19" endcolumn="18" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" class="MethodInfo" method="getParameterInfo" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/ModuleReaderProxy.java">
+<violation beginline="136" endline="138" begincolumn="11" endcolumn="10" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" class="ModuleReaderProxy" method="close" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/PotentiallyUnmodifiableList.java">
+<violation beginline="78" endline="78" begincolumn="20" endcolumn="26" rule="UselessOverridingMethod" ruleset="Design" package="io.github.classgraph" class="PotentiallyUnmodifiableList" method="equals" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_design.html#uselessoverridingmethod" priority="3">
+Overriding method merely calls super
+</violation>
+<violation beginline="84" endline="84" begincolumn="16" endcolumn="24" rule="UselessOverridingMethod" ruleset="Design" package="io.github.classgraph" class="PotentiallyUnmodifiableList" method="hashCode" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_design.html#uselessoverridingmethod" priority="3">
+Overriding method merely calls super
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/Resource.java">
+<violation beginline="437" endline="439" begincolumn="15" endcolumn="14" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" class="Resource" method="close" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/ResourceList.java">
+<violation beginline="99" endline="99" begincolumn="20" endcolumn="23" rule="UselessOverridingMethod" ruleset="Design" package="io.github.classgraph" class="ResourceList" method="add" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_design.html#uselessoverridingmethod" priority="3">
+Overriding method merely calls super
+</violation>
+<violation beginline="104" endline="104" begincolumn="17" endcolumn="20" rule="UselessOverridingMethod" ruleset="Design" package="io.github.classgraph" class="ResourceList" method="add" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_design.html#uselessoverridingmethod" priority="3">
+Overriding method merely calls super
+</violation>
+<violation beginline="109" endline="109" begincolumn="21" endcolumn="27" rule="UselessOverridingMethod" ruleset="Design" package="io.github.classgraph" class="ResourceList" method="remove" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_design.html#uselessoverridingmethod" priority="3">
+Overriding method merely calls super
+</violation>
+<violation beginline="114" endline="114" begincolumn="21" endcolumn="24" rule="UselessOverridingMethod" ruleset="Design" package="io.github.classgraph" class="ResourceList" method="set" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_design.html#uselessoverridingmethod" priority="3">
+Overriding method merely calls super
+</violation>
+<violation beginline="384" endline="384" begincolumn="18" endcolumn="59" rule="UnnecessaryModifier" ruleset="Code Style" package="io.github.classgraph" class="ResourceList" method="forEachByteArray" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#unnecessarymodifier" priority="3">
+Unnecessary modifier 'final' on resource specification 'resourceToClose': resource specifications are implicitly final
+</violation>
+<violation beginline="423" endline="425" begincolumn="15" endcolumn="14" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" class="ResourceList" method="forEachByteArrayIgnoringIOException" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="504" endline="504" begincolumn="18" endcolumn="59" rule="UnnecessaryModifier" ruleset="Code Style" package="io.github.classgraph" class="ResourceList" method="forEachInputStream" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#unnecessarymodifier" priority="3">
+Unnecessary modifier 'final' on resource specification 'resourceToClose': resource specifications are implicitly final
+</violation>
+<violation beginline="541" endline="541" begincolumn="18" endcolumn="59" rule="UnnecessaryModifier" ruleset="Code Style" package="io.github.classgraph" class="ResourceList" method="forEachInputStreamIgnoringIOException" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#unnecessarymodifier" priority="3">
+Unnecessary modifier 'final' on resource specification 'resourceToClose': resource specifications are implicitly final
+</violation>
+<violation beginline="543" endline="545" begincolumn="15" endcolumn="14" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" class="ResourceList" method="forEachInputStreamIgnoringIOException" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="563" endline="563" begincolumn="18" endcolumn="59" rule="UnnecessaryModifier" ruleset="Code Style" package="io.github.classgraph" class="ResourceList" method="forEachInputStreamThrowingIOException" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#unnecessarymodifier" priority="3">
+Unnecessary modifier 'final' on resource specification 'resourceToClose': resource specifications are implicitly final
+</violation>
+<violation beginline="623" endline="623" begincolumn="18" endcolumn="59" rule="UnnecessaryModifier" ruleset="Code Style" package="io.github.classgraph" class="ResourceList" method="forEachByteBuffer" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#unnecessarymodifier" priority="3">
+Unnecessary modifier 'final' on resource specification 'resourceToClose': resource specifications are implicitly final
+</violation>
+<violation beginline="660" endline="660" begincolumn="18" endcolumn="59" rule="UnnecessaryModifier" ruleset="Code Style" package="io.github.classgraph" class="ResourceList" method="forEachByteBufferIgnoringIOException" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#unnecessarymodifier" priority="3">
+Unnecessary modifier 'final' on resource specification 'resourceToClose': resource specifications are implicitly final
+</violation>
+<violation beginline="662" endline="664" begincolumn="15" endcolumn="14" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" class="ResourceList" method="forEachByteBufferIgnoringIOException" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="681" endline="681" begincolumn="18" endcolumn="59" rule="UnnecessaryModifier" ruleset="Code Style" package="io.github.classgraph" class="ResourceList" method="forEachByteBufferThrowingIOException" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#unnecessarymodifier" priority="3">
+Unnecessary modifier 'final' on resource specification 'resourceToClose': resource specifications are implicitly final
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/ScanResult.java">
+<violation beginline="475" endline="477" begincolumn="15" endcolumn="14" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" class="ScanResult" method="getClasspathURIs" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="497" endline="499" begincolumn="15" endcolumn="14" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" class="ScanResult" method="getClasspathURLs" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/ScanResultObject.java">
+<violation beginline="139" endline="141" begincolumn="11" endcolumn="10" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" class="ScanResultObject" method="getClassInfoNameOrClassName" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/Scanner.java">
+<violation beginline="481" endline="483" begincolumn="27" endcolumn="26" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" class="Scanner" method="normalizeClasspathEntry" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="483" endline="485" begincolumn="27" endcolumn="26" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" class="Scanner" method="normalizeClasspathEntry" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="508" endline="510" begincolumn="23" endcolumn="22" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" class="Scanner" method="normalizeClasspathEntry" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="510" endline="512" begincolumn="23" endcolumn="22" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" class="Scanner" method="normalizeClasspathEntry" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="540" endline="542" begincolumn="15" endcolumn="14" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" class="Scanner" method="normalizeClasspathEntry" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/TypeArgument.java">
+<violation beginline="311" endline="312" begincolumn="20" endcolumn="65" rule="UselessParentheses" ruleset="Code Style" package="io.github.classgraph" class="TypeArgument" method="equals" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#uselessparentheses" priority="4">
+Useless parentheses around `Objects.equals(this.typeSignature, other.typeSi...`.
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/io/github/classgraph/TypeVariableSignature.java">
+<violation beginline="160" endline="163" begincolumn="11" endcolumn="10" rule="EmptyCatchBlock" ruleset="Error Prone" package="io.github.classgraph" class="TypeVariableSignature" method="findClassTypeParameter" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="189" endline="189" begincolumn="34" endcolumn="47" rule="UnnecessaryFullyQualifiedName" ruleset="Code Style" package="io.github.classgraph" class="TypeVariableSignature" method="substitution" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#unnecessaryfullyqualifiedname" priority="4">
+Unnecessary qualifier 'TypeSignature': 'substitutionKey' is already in scope
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/classloaderhandler/CxfContainerClassLoaderHandler.java">
+<violation beginline="56" endline="58" begincolumn="11" endcolumn="10" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.classloaderhandler" class="CxfContainerClassLoaderHandler" method="findClassLoaderOrder" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/classloaderhandler/FallbackClassLoaderHandler.java">
+<violation beginline="255" endline="257" begincolumn="11" endcolumn="10" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.classloaderhandler" class="FallbackClassLoaderHandler" method="getResourceURLs" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/classloaderhandler/JBossClassLoaderHandler.java">
+<violation beginline="183" endline="185" begincolumn="15" endcolumn="14" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.classloaderhandler" class="JBossClassLoaderHandler" method="getJBossVFSAccess" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/classloaderhandler/PlexusClassWorldsClassRealmClassLoaderHandler.java">
+<violation beginline="122" endline="122" begincolumn="17" endcolumn="35" rule="UselessOverridingMethod" ruleset="Design" package="nonapi.io.github.classgraph.classloaderhandler" class="PlexusClassWorldsClassRealmClassLoaderHandler" method="findClasspathOrder" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_design.html#uselessoverridingmethod" priority="3">
+Overriding method merely calls super
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/classloaderhandler/TomcatWebappClassLoaderBaseHandler.java">
+<violation beginline="86" endline="88" begincolumn="15" endcolumn="14" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.classloaderhandler" class="TomcatWebappClassLoaderBaseHandler" method="findClassLoaderOrder" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/classloaderhandler/WebsphereLibertyClassLoaderHandler.java">
+<violation beginline="214" endline="214" begincolumn="53" endcolumn="82" rule="UselessParentheses" ruleset="Code Style" package="nonapi.io.github.classgraph.classloaderhandler" class="WebsphereLibertyClassLoaderHandler" method="callGetUrls" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#uselessparentheses" priority="4">
+Useless parentheses around `(Collection&lt;Object&gt;) result`.
+</violation>
+<violation beginline="225" endline="227" begincolumn="15" endcolumn="14" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.classloaderhandler" class="WebsphereLibertyClassLoaderHandler" method="callGetUrls" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/classpath/CallStackInfo.java">
+<violation beginline="306" endline="341" begincolumn="9" endcolumn="10" rule="EmptyControlStatement" ruleset="Code Style" package="nonapi.io.github.classgraph.classpath" class="CallStackInfo" method="read" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#emptycontrolstatement" priority="3">
+Empty if statement
+</violation>
+<violation beginline="338" endline="340" begincolumn="15" endcolumn="14" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.classpath" class="CallStackInfo" method="read" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="353" endline="355" begincolumn="15" endcolumn="14" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.classpath" class="CallStackInfo" method="read" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="363" endline="365" begincolumn="15" endcolumn="14" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.classpath" class="CallStackInfo" method="read" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/classpath/ClasspathFinder.java">
+<violation beginline="178" endline="186" begincolumn="21" endcolumn="22" rule="CollapsibleIfStatements" ruleset="Design" package="nonapi.io.github.classgraph.classpath" class="ClasspathFinder" method="ClasspathFinder" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_design.html#collapsibleifstatements" priority="3">
+This if statement could be combined with its parent
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/classpath/ClasspathOrder.java">
+<violation beginline="467" endline="469" begincolumn="15" endcolumn="14" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.classpath" class="ClasspathOrder" method="addStandardClasspathEntry" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/classpath/ModuleFinder.java">
+<violation beginline="266" endline="268" begincolumn="11" endcolumn="10" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.classpath" class="ModuleFinder" method="findModuleRefsFromCallstack" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/classpath/SystemJarFinder.java">
+<violation beginline="127" endline="129" begincolumn="27" endcolumn="26" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.classpath" class="SystemJarFinder" method="addJREPath" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/concurrency/AutoCloseableExecutorService.java">
+<violation beginline="114" endline="116" begincolumn="11" endcolumn="10" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.concurrency" class="AutoCloseableExecutorService" method="close" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/concurrency/SimpleThreadFactory.java">
+<violation beginline="84" endline="86" begincolumn="11" endcolumn="10" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.concurrency" class="SimpleThreadFactory" method="newThread" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="94" endline="94" begincolumn="27" endcolumn="66" rule="AvoidThreadGroup" ruleset="Multithreading" package="nonapi.io.github.classgraph.concurrency" class="SimpleThreadFactory" method="newThread" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_multithreading.html#avoidthreadgroup" priority="3">
+Avoid using java.lang.ThreadGroup; it is not thread safe
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/concurrency/SingletonMap.java">
+<violation beginline="193" endline="193" begincolumn="18" endcolumn="29" rule="UnnecessaryModifier" ruleset="Code Style" package="nonapi.io.github.classgraph.concurrency" class="NewInstanceFactory" method="newInstance" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#unnecessarymodifier" priority="3">
+Unnecessary modifier 'public' on method 'newInstance': the method is declared in an interface type
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/fastzipfilereader/LogicalZipFile.java">
+<violation beginline="417" endline="427" begincolumn="17" endcolumn="18" rule="JumbledIncrementer" ruleset="Error Prone" package="nonapi.io.github.classgraph.fastzipfilereader" class="LogicalZipFile" method="parseManifest" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#jumbledincrementer" priority="3">
+Avoid modifying an outer loop incrementer in an inner loop for update expression
+</violation>
+<violation beginline="491" endline="492" begincolumn="18" endcolumn="69" rule="UnnecessaryModifier" ruleset="Code Style" package="nonapi.io.github.classgraph.fastzipfilereader" class="LogicalZipFile" method="readCentralDirectory" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#unnecessarymodifier" priority="3">
+Unnecessary modifier 'final' on resource specification 'arraySlice': resource specifications are implicitly final
+</violation>
+<violation beginline="705" endline="705" begincolumn="39" endcolumn="79" rule="UselessParentheses" ruleset="Code Style" package="nonapi.io.github.classgraph.fastzipfilereader" class="LogicalZipFile" method="readCentralDirectory" variable="compressedSize" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#uselessparentheses" priority="4">
+Useless parentheses around `cenReader.readUnsignedInt(entOff + 20)`.
+</violation>
+<violation beginline="706" endline="706" begincolumn="41" endcolumn="81" rule="UselessParentheses" ruleset="Code Style" package="nonapi.io.github.classgraph.fastzipfilereader" class="LogicalZipFile" method="readCentralDirectory" variable="uncompressedSize" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#uselessparentheses" priority="4">
+Useless parentheses around `cenReader.readUnsignedInt(entOff + 24)`.
+</violation>
+<violation beginline="792" endline="825" begincolumn="32" endcolumn="26" rule="EmptyControlStatement" ruleset="Code Style" package="nonapi.io.github.classgraph.fastzipfilereader" class="LogicalZipFile" method="readCentralDirectory" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#emptycontrolstatement" priority="3">
+Empty if statement
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/fastzipfilereader/NestedJarHandler.java">
+<violation beginline="725" endline="727" begincolumn="15" endcolumn="14" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.fastzipfilereader" class="NestedJarHandler" method="downloadJarFromURL" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="730" endline="730" begincolumn="18" endcolumn="88" rule="UnnecessaryModifier" ruleset="Code Style" package="nonapi.io.github.classgraph.fastzipfilereader" class="NestedJarHandler" method="downloadJarFromURL" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#unnecessarymodifier" priority="3">
+Unnecessary modifier 'final' on resource specification 'urlConn': resource specifications are implicitly final
+</violation>
+<violation beginline="891" endline="893" begincolumn="19" endcolumn="18" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.fastzipfilereader" class="CloseableUrlConnection" method="close" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="1116" endline="1118" begincolumn="23" endcolumn="22" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.fastzipfilereader" method="close" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="1490" endline="1492" begincolumn="15" endcolumn="14" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.fastzipfilereader" class="NestedJarHandler" method="runFinalizationMethod" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/fileslice/ArraySlice.java">
+<violation beginline="144" endline="144" begincolumn="20" endcolumn="26" rule="UselessOverridingMethod" ruleset="Design" package="nonapi.io.github.classgraph.fileslice" class="ArraySlice" method="equals" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_design.html#uselessoverridingmethod" priority="3">
+Overriding method merely calls super
+</violation>
+<violation beginline="149" endline="149" begincolumn="16" endcolumn="24" rule="UselessOverridingMethod" ruleset="Design" package="nonapi.io.github.classgraph.fileslice" class="ArraySlice" method="hashCode" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_design.html#uselessoverridingmethod" priority="3">
+Overriding method merely calls super
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/fileslice/FileSlice.java">
+<violation beginline="526" endline="526" begincolumn="20" endcolumn="26" rule="UselessOverridingMethod" ruleset="Design" package="nonapi.io.github.classgraph.fileslice" class="FileSlice" method="equals" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_design.html#uselessoverridingmethod" priority="3">
+Overriding method merely calls super
+</violation>
+<violation beginline="531" endline="531" begincolumn="16" endcolumn="24" rule="UselessOverridingMethod" ruleset="Design" package="nonapi.io.github.classgraph.fileslice" class="FileSlice" method="hashCode" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_design.html#uselessoverridingmethod" priority="3">
+Overriding method merely calls super
+</violation>
+<violation beginline="590" endline="592" begincolumn="23" endcolumn="22" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.fileslice" class="FileSlice" method="close" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/fileslice/PathSlice.java">
+<violation beginline="257" endline="257" begincolumn="20" endcolumn="26" rule="UselessOverridingMethod" ruleset="Design" package="nonapi.io.github.classgraph.fileslice" class="PathSlice" method="equals" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_design.html#uselessoverridingmethod" priority="3">
+Overriding method merely calls super
+</violation>
+<violation beginline="262" endline="262" begincolumn="16" endcolumn="24" rule="UselessOverridingMethod" ruleset="Design" package="nonapi.io.github.classgraph.fileslice" class="PathSlice" method="hashCode" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_design.html#uselessoverridingmethod" priority="3">
+Overriding method merely calls super
+</violation>
+<violation beginline="275" endline="277" begincolumn="19" endcolumn="18" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.fileslice" class="PathSlice" method="close" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/fileslice/Slice.java">
+<violation beginline="274" endline="276" begincolumn="27" endcolumn="26" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.fileslice" method="close" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/fileslice/reader/ClassfileReader.java">
+<violation beginline="498" endline="500" begincolumn="11" endcolumn="10" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.fileslice.reader" class="ClassfileReader" method="close" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="507" endline="509" begincolumn="11" endcolumn="10" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.fileslice.reader" class="ClassfileReader" method="close" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/json/ClassFieldCache.java">
+<violation beginline="220" endline="222" begincolumn="15" endcolumn="14" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.json" class="ClassFieldCache" method="getDefaultConstructorForConcreteTypeOf" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="255" endline="257" begincolumn="19" endcolumn="18" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.json" class="ClassFieldCache" method="getConstructorWithSizeHintForConcreteTypeOf" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/json/JSONDeserializer.java">
+<violation beginline="512" endline="513" begincolumn="29" endcolumn="81" rule="UselessParentheses" ruleset="Code Style" package="nonapi.io.github.classgraph.json" class="JSONDeserializer" method="populateObjectFromJsonObject" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#uselessparentheses" priority="4">
+Useless parentheses around `resolvedItemValueType instanceof Class&lt;?&gt; &amp;&amp; ((...`.
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/json/JSONUtils.java">
+<violation beginline="59" endline="61" begincolumn="11" endcolumn="10" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.json" class="JSONUtils" method="&lt;clinit&gt;" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="64" endline="66" begincolumn="11" endcolumn="10" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.json" class="JSONUtils" method="&lt;clinit&gt;" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="69" endline="71" begincolumn="11" endcolumn="10" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.json" class="JSONUtils" method="&lt;clinit&gt;" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="88" endline="90" begincolumn="15" endcolumn="14" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.json" class="JSONUtils" method="isAccessible" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="108" endline="110" begincolumn="15" endcolumn="14" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.json" class="JSONUtils" method="tryMakeAccessible" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="117" endline="119" begincolumn="15" endcolumn="14" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.json" class="JSONUtils" method="tryMakeAccessible" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="238" endline="238" begincolumn="38" endcolumn="41" rule="UselessParentheses" ruleset="Code Style" package="nonapi.io.github.classgraph.json" class="JSONUtils" method="escapeJSONString" variable="nibble3" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#uselessparentheses" priority="4">
+Useless parentheses around `c`.
+</violation>
+<violation beginline="240" endline="240" begincolumn="38" endcolumn="41" rule="UselessParentheses" ruleset="Code Style" package="nonapi.io.github.classgraph.json" class="JSONUtils" method="escapeJSONString" variable="nibble2" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#uselessparentheses" priority="4">
+Useless parentheses around `c`.
+</violation>
+<violation beginline="242" endline="242" begincolumn="38" endcolumn="41" rule="UselessParentheses" ruleset="Code Style" package="nonapi.io.github.classgraph.json" class="JSONUtils" method="escapeJSONString" variable="nibble1" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#uselessparentheses" priority="4">
+Useless parentheses around `c`.
+</violation>
+<violation beginline="244" endline="244" begincolumn="37" endcolumn="48" rule="UselessParentheses" ruleset="Code Style" package="nonapi.io.github.classgraph.json" class="JSONUtils" method="escapeJSONString" variable="nibble0" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#uselessparentheses" priority="4">
+Useless parentheses around `c &amp; 0xf`.
+</violation>
+<violation beginline="244" endline="244" begincolumn="38" endcolumn="41" rule="UselessParentheses" ruleset="Code Style" package="nonapi.io.github.classgraph.json" class="JSONUtils" method="escapeJSONString" variable="nibble0" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#uselessparentheses" priority="4">
+Useless parentheses around `c`.
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/recycler/Recycler.java">
+<violation beginline="166" endline="168" begincolumn="15" endcolumn="14" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.recycler" class="Recycler" method="closeInstance" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/reflection/ReflectionDriver.java">
+<violation beginline="77" endline="79" begincolumn="11" endcolumn="10" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.reflection" class="ReflectionDriver" method="&lt;clinit&gt;" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="82" endline="84" begincolumn="11" endcolumn="10" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.reflection" class="ReflectionDriver" method="&lt;clinit&gt;" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="154" endline="156" begincolumn="15" endcolumn="14" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.reflection" class="ClassMemberCache" method="cacheMembers" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="161" endline="163" begincolumn="15" endcolumn="14" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.reflection" class="ClassMemberCache" method="cacheMembers" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="505" endline="507" begincolumn="15" endcolumn="14" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.reflection" class="ReflectionDriver" method="isAccessible" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="513" endline="515" begincolumn="15" endcolumn="14" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.reflection" class="ReflectionDriver" method="isAccessible" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/reflection/ReflectionUtils.java">
+<violation beginline="71" endline="73" begincolumn="11" endcolumn="10" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.reflection" class="ReflectionUtils" method="ReflectionUtils" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/reflection/StandardReflectionDriver.java">
+<violation beginline="70" endline="72" begincolumn="11" endcolumn="10" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.reflection" class="StandardReflectionDriver" method="&lt;clinit&gt;" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="75" endline="77" begincolumn="11" endcolumn="10" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.reflection" class="StandardReflectionDriver" method="&lt;clinit&gt;" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="82" endline="84" begincolumn="11" endcolumn="10" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.reflection" class="StandardReflectionDriver" method="&lt;clinit&gt;" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="156" endline="158" begincolumn="15" endcolumn="14" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.reflection" class="StandardReflectionDriver" method="tryMakeAccessible" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="165" endline="167" begincolumn="15" endcolumn="14" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.reflection" class="StandardReflectionDriver" method="tryMakeAccessible" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/scanspec/ScanSpec.java">
+<violation beginline="595" endline="597" begincolumn="19" endcolumn="18" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.scanspec" class="ScanSpec" method="log" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/utils/FileUtils.java">
+<violation beginline="122" endline="124" begincolumn="19" endcolumn="18" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.utils" class="FileUtils" method="currDirPath" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="131" endline="133" begincolumn="19" endcolumn="18" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.utils" class="FileUtils" method="currDirPath" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="251" endline="263" begincolumn="21" endcolumn="22" rule="EmptyControlStatement" ruleset="Code Style" package="nonapi.io.github.classgraph.utils" class="FileUtils" method="sanitizeEntryPath" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#emptycontrolstatement" priority="3">
+Empty if statement
+</violation>
+<violation beginline="666" endline="668" begincolumn="19" endcolumn="18" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.utils" class="FileUtils" method="canonicalize" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="1201" endline="1201" begincolumn="28" endcolumn="37" rule="UnnecessaryFullyQualifiedName" ruleset="Code Style" package="nonapi.io.github.classgraph.utils" method="isRegularFile" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#unnecessaryfullyqualifiedname" priority="4">
+Unnecessary qualifier 'FileUtils': 'isFile' is already in scope
+</violation>
+<violation beginline="1206" endline="1206" begincolumn="28" endcolumn="37" rule="UnnecessaryFullyQualifiedName" ruleset="Code Style" package="nonapi.io.github.classgraph.utils" method="isDirectory" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_codestyle.html#unnecessaryfullyqualifiedname" priority="4">
+Unnecessary qualifier 'FileUtils': 'isDir' is already in scope
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/utils/LogNode.java">
+<violation beginline="57" endline="60" begincolumn="11" endcolumn="10" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.utils" class="LogNode" method="&lt;clinit&gt;" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/utils/ProxyingInputStream.java">
+<violation beginline="69" endline="71" begincolumn="11" endcolumn="10" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.utils" class="ProxyingInputStream" method="&lt;clinit&gt;" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="74" endline="76" begincolumn="11" endcolumn="10" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.utils" class="ProxyingInputStream" method="&lt;clinit&gt;" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="79" endline="81" begincolumn="11" endcolumn="10" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.utils" class="ProxyingInputStream" method="&lt;clinit&gt;" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="84" endline="86" begincolumn="11" endcolumn="10" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.utils" class="ProxyingInputStream" method="&lt;clinit&gt;" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="89" endline="91" begincolumn="11" endcolumn="10" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.utils" class="ProxyingInputStream" method="&lt;clinit&gt;" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/utils/URLPathEncoder.java">
+<violation beginline="108" endline="110" begincolumn="27" endcolumn="26" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.utils" class="URLPathEncoder" method="unescapeChars" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="133" endline="135" begincolumn="19" endcolumn="18" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.utils" class="URLPathEncoder" method="unescapeChars" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+</file>
+<file name="/tmp/opencode/classgraph-after/src/main/java/nonapi/io/github/classgraph/utils/VersionFinder.java">
+<violation beginline="93" endline="95" begincolumn="19" endcolumn="18" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.utils" class="VersionFinder" method="&lt;clinit&gt;" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="250" endline="252" begincolumn="23" endcolumn="22" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.utils" class="VersionFinder" method="getVersion" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="255" endline="257" begincolumn="11" endcolumn="10" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.utils" class="VersionFinder" method="getVersion" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+<violation beginline="270" endline="272" begincolumn="11" endcolumn="10" rule="EmptyCatchBlock" ruleset="Error Prone" package="nonapi.io.github.classgraph.utils" class="VersionFinder" method="getVersion" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.17.0/pmd_rules_java_errorprone.html#emptycatchblock" priority="3">
+Avoid empty catch blocks
+</violation>
+</file>
+</pmd>

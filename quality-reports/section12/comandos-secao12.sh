@@ -156,6 +156,12 @@ if [ "$RUN_CLOC" = 1 ]; then
   echo "[5/8] cloc..."
   CLOC="$TOOLS/cloc"
   if [ ! -x "$CLOC" ]; then
+    mkdir -p "$TOOLS"
+    curl -fL -o "$CLOC" \
+      https://github.com/AlDanial/cloc/releases/download/v2.12/cloc-2.12.pl \
+      >> "$OUT/cloc/cloc.log" 2>&1 && chmod +x "$CLOC" || true
+  fi
+  if [ ! -x "$CLOC" ]; then
     CLOC="$(command -v cloc || true)"
   fi
   if [ -n "$CLOC" ]; then
@@ -183,7 +189,7 @@ if [ "$RUN_CHECKSTYLE" = 1 ]; then
     if [ -f "$OUT/checkstyle/checkstyle-result.xml" ]; then
       python3 "$SCRIPT_DIR/scripts/checkstyle/resumo.py" \
         --xml "$OUT/checkstyle/checkstyle-result.xml" \
-        --repo "$REPO" --out "$OUT/checkstyle" \
+        --repo "$REPO" --out "$OUT/checkstyle" --label "$LABEL" \
         >> "$OUT/checkstyle/checkstyle.log" 2>&1 || echo "AVISO: resumo do Checkstyle falhou" >> "$OUT/checkstyle/checkstyle.log"
     fi
     rm -rf "$OUT/checkstyle"/{css,fonts,images,img,js}
