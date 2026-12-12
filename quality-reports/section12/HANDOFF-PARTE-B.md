@@ -4,7 +4,7 @@
 
 Criado em 2026-12-06. Complementa `HANDOFF.md` (contexto geral da Seção 12).
 
-> **Status 2026-12-10:** baseline e medição “depois” concluídos. Parte A integrada em `feat/refactorings` @ `f1a656c1`; suíte `781/0/0/7`; relatório preenchido em [`relatorio-secao12.md`](relatorio-secao12.md). O Metrics produção-only continua pendente (Kayamori/IDE) e o destino do PR está em aberto. Ver [`antes/README.md`](antes/README.md), [`depois/README.md`](depois/README.md) e [`HANDOFF-PARTE-A.md`](HANDOFF-PARTE-A.md).
+> **Status 2026-12-10:** baseline e medição “depois” concluídos. Parte A integrada em `feat/refactorings` @ `f1a656c1`; suíte `781/0/0/7`; relatório preenchido em [`relatorio-secao12.md`](relatorio-secao12.md). O Metrics produção-only continua pendente (Kayamori/IDE); nenhum PR foi aberto e o destino/base do PR está em aberto. Ver [`antes/README.md`](antes/README.md), [`depois/README.md`](depois/README.md) e [`HANDOFF-PARTE-A.md`](HANDOFF-PARTE-A.md).
 
 ## 0. Modelo de branches (leia antes de editar)
 
@@ -209,7 +209,7 @@ Pendência restante: o rerun produção-only do Metrics (Kayamori). Checkstyle e
 | Confirmação do escopo do baseline | Garantir mesma configuração | CONFIRMADO: produção-only (`src/main/java`) |
 | Testes de caracterização | Decidir se serão adicionados | ADICIONADOS em `135e532e` (5 testes) |
 | Tratamento dos 3 `EmptyCatchBlock` | Decidir se entram ou ficam de fora | 2 removidos; 1 remanescente intencional (`addStandardClasspathEntry:467-469`) |
-| Destino do PR | Fork do curso ou upstream | PENDENTE |
+| Destino do PR | Fork do curso ou upstream | PENDENTE — nenhum PR aberto |
 
 Se algo não chegar: regenerar com as ferramentas disponíveis, registrar a limitação e seguir. Não bloquear a entrega por um item opcional.
 

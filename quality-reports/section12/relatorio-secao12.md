@@ -2,8 +2,9 @@
 
 > **Status em 2026-12-10:** Parte A integrada em `feat/refactorings` no commit
 > `f1a656c1`; medição “depois” concluída em `depois/`; relatório preenchido.
-> O Metrics produção-only continua **PENDENTE (Kayamori/IDE)** e o destino do PR
-> permanece em aberto. Baseline: `8f16afe2` (tag `classgraph-4.8.196`).
+> O Metrics produção-only continua **PENDENTE (Kayamori/IDE)**; nenhum PR foi
+> aberto e o destino/base do PR permanece em aberto. Baseline: `8f16afe2` (tag
+> `classgraph-4.8.196`).
 
 ## 1. Contexto e objetivo
 
@@ -345,7 +346,8 @@ risco.
   melhorou o método, mas não a coesão global da classe.
 - **Churn:** +31 LOC de produção e +84 LOC de código total; o delta padrão é
   +198/+274. A leitura está detalhada em §2.1.
-- **PR:** segue em aberto; nenhuma decisão de merge/upstream foi tomada.
+- **PR:** nenhum PR foi aberto; decisão de base/head e merge/upstream segue
+  pendente.
 
 ## 12.2 Análise das métricas pós-refatoração
 
@@ -497,7 +499,7 @@ bash quality-reports/section12/comandos-secao12.sh \
 - [x] Relatório com problema, solução e diff para cada modificação.
 - [x] Testes de caracterização adicionados (5).
 - [ ] Metrics produção-only do “antes” e do “depois” — PENDENTE (Kayamori/IDE).
-- [ ] PR — decisão em aberto; nenhum merge/upstream realizado.
+- [ ] PR — nenhum PR aberto; decisão de base/head e merge/upstream pendente.
 
 ## 5. Limitações e riscos
 
@@ -512,5 +514,5 @@ bash quality-reports/section12/comandos-secao12.sh \
   código é +31/+84, mas o padrão é +198/+274. Não comparar 672 com ~100 sem
   explicar o recorte.
 - **Ambiente:** o teste de `*` é sensível ao SO; os 7 skips são preexistentes.
-- **PR:** sem decisão de fork/upstream; não fazer push/merge de código sem
-  confirmação humana.
+- **PR:** nenhum PR criado; sem decisão de base/head e fork/upstream; não fazer
+  push/merge de código sem confirmação humana.
