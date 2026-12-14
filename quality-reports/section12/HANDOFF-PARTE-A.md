@@ -44,7 +44,7 @@ Baseline medido em **2026-12-07** no commit **`8f16afe2`** (tag
 | CK `ClasspathOrder` | WMC **134**, LOC **379**, LCOM* **0,7912**, aninhamento **6** |
 | CK `addClasspathEntry` | linha 378; WMC **72**, LOC **189**, 4 parâmetros, aninhamento **6** |
 | cloc | 141 arquivos; **27.402** linhas de código |
-| Metrics | auxiliar (escopo amplo); rerun produção-only pendente — **não usar** como “antes” final |
+| Metrics | produção-only (2026-12-13): `addClasspathEntry` VG **59**, NBD **7**, MLOC **211**; `ClasspathOrder` WMC **115** — ver [`antes/metrics/resumo.txt`](antes/metrics/resumo.txt) |
 
 Critério de comportamento: o “depois” deve manter **0 failures e 0 errors**.
 Qualquer falha nova é regressão. Os 7 skips da suíte completa são o baseline
@@ -229,5 +229,5 @@ oficial do “depois”.
 - SpotBugs do alvo: [`antes/spotbugs/resumo.txt`](antes/spotbugs/resumo.txt).
 - CK do alvo: [`antes/ck/resumo.txt`](antes/ck/resumo.txt).
 - Comportamento: [`antes/comportamento/resumo.txt`](antes/comportamento/resumo.txt).
-- Metrics (auxiliar e pendência): [`antes/metrics/LEIA-ME.md`](antes/metrics/LEIA-ME.md).
+- Metrics (produção-only e auxiliar): [`antes/metrics/LEIA-ME.md`](antes/metrics/LEIA-ME.md).
 - Fork do curso: `https://github.com/software-engineering-2026-2/classgraph`.

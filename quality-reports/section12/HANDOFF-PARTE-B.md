@@ -6,6 +6,8 @@ Criado em 2026-12-06. Complementa `HANDOFF.md` (contexto geral da Seção 12).
 
 > **Status 2026-12-10:** baseline e medição “depois” concluídos. Parte A integrada em `feat/refactorings` @ `f1a656c1`; suíte `781/0/0/7`; relatório preenchido em [`relatorio-secao12.md`](relatorio-secao12.md). O Metrics produção-only continua pendente (Kayamori/IDE); nenhum PR foi aberto e o destino/base do PR está em aberto. Ver [`antes/README.md`](antes/README.md), [`depois/README.md`](depois/README.md) e [`HANDOFF-PARTE-A.md`](HANDOFF-PARTE-A.md).
 
+> **Status 2026-12-13:** os dois XMLs do Metrics produção-only chegaram e foram validados: [`antes/metrics/`](antes/metrics/LEIA-ME.md) (`8f16afe2`) e [`depois/metrics/`](depois/metrics/LEIA-ME.md) (`f1a656c1`). As tabelas do relatório e do `HANDOFF.md` estão preenchidas. O Metrics não tem mais pendências; a única decisão aberta é o PR.
+
 ## 0. Modelo de branches (leia antes de editar)
 
 | Branch | Papel | Pode conter |
@@ -183,20 +185,27 @@ bash quality-reports/section12/comandos-secao12.sh \
 - `--repo` aponta para o código a medir: no “antes”, a própria `docs/quality-reports` (código em `8f16afe2`); no “depois”, o worktree `feat/refactorings` integrado.
 - `--out` aponta para `section12/antes` ou `section12/depois`; o script bloqueia sobrescrever `section12/antes`.
 - O script roda CK, cloc, Checkstyle, PMD/CPD, SpotBugs e os testes; salva logs em `<out>/{comportamento,ck,cloc,checkstyle,pmd,spotbugs}` e chama `scripts/resumo_ferramentas.py` para gerar `achados.csv`/`resumo.txt`.
-- O plugin Eclipse Metrics é externo (Kayamori); o script não o executa.
+- O plugin Eclipse Metrics é externo (Kayamori); o script não o executa. Configuração produção-only do projeto Eclipse (só `src/main/java`, sem nature m2e, libs `narcissus` e `jdt.annotation`): ver [`depois/metrics/LEIA-ME.md`](depois/metrics/LEIA-ME.md). Usar a mesma no “antes”.
 - Nunca inventar valores; ausências devem ser registradas como “não disponível”.
 
-Pendência restante: o rerun produção-only do Metrics (Kayamori). Checkstyle e demais ferramentas já foram reproduzidos no baseline e no “depois”.
+Todas as ferramentas, inclusive o Metrics produção-only, foram rodadas no baseline e no “depois”. Os dois XMLs do Metrics chegaram em 2026-12-13.
+
+Se for preciso rerodar o Metrics:
+
+1. Montar o projeto Eclipse como descrito em `depois/metrics/LEIA-ME.md` e exportar o XML.
+2. Salvar como `section12/<antes|depois>/metrics/metrics-4.8.196-<data>-producao.xml` e registrar o SHA-256 no `SHA256SUMS` da pasta.
+3. Validar: 141 fontes, `NOP=13`, `TLOC` igual ao cloc (27.402 antes; 27.433 depois) e nenhum pacote de teste.
+4. Comparar os valores do plugin nos dois XMLs, sem misturar com valores recalculados.
 
 ## 7. Tarefas da Parte B (checklist)
 
 - [x] **B0 — Contexto:** contexto lido; código base confirmado idêntico a `8f16afe2`; a `feat/refactorings` ainda será criada/confirmada pela Parte A.
 - [x] **B1 — Baseline de comportamento:** `compile` + suíte completa no `8f16afe2`; resultados em `section12/antes/comportamento/` (776/0/0/7; direcionados 15/0/0/3).
-- [ ] **B2 — Baseline de métricas:** CK, cloc, Checkstyle, PMD/CPD e SpotBugs concluídos em `section12/antes/`; falta o rerun produção-only do Metrics.
+- [x] **B2 — Baseline de métricas:** CK, cloc, Checkstyle, PMD/CPD e SpotBugs em `section12/antes/`; Metrics produção-only no `8f16afe2` recebido em 2026-12-13 (`antes/metrics/`).
 - [x] **B3 — Esqueleto do relatório:** estrutura 12.1/12.1.x/12.2 preparada e preenchida.
 - [x] **B4 — CP1:** churn/LOC/nº de refactorings medidos; alvo complementar não entrou (8 refactorings já atendem).
 - [x] **B5 — Alvo complementar (opcional):** não aplicável; decisão de manter apenas a Parte A.
-- [x] **B6 — Depois:** suíte completa e pipeline executados em `section12/depois/` no `f1a656c1`.
+- [x] **B6 — Depois:** suíte completa e pipeline executados em `section12/depois/` no `f1a656c1`; Metrics produção-only recebido em 2026-12-13 (`depois/metrics/`).
 - [x] **B7 — Tabela:** tabela e análise crítica preenchidas no relatório; 31/84 explicados.
 - [x] **B8 — Relatório e diffs:** 12.1.x, 12.2, diffs por commit e diff final documentados; critérios revisados.
 
@@ -205,7 +214,8 @@ Pendência restante: o rerun produção-only do Metrics (Kayamori). Checkstyle e
 | Item | Para quê | Status |
 |---|---|---|
 | Checkstyle bruto (XML/HTML/CSV) + configuração/versão da Seção 10.3 | Comparar o alvo e reproduzir os números | DISPONÍVEL em `section12/antes/checkstyle/` |
-| Baseline do Metrics plugin no 4.8.196 | Comparação antes/depois no mesmo escopo | AUXILIAR em `section12/antes/metrics/`; rerun produção-only PENDENTE |
+| Baseline do Metrics plugin no 4.8.196 | Comparação antes/depois no mesmo escopo | RECEBIDO e validado em `section12/antes/metrics/` (2026-12-13); o XML de escopo amplo fica como auxiliar |
+| Metrics plugin “depois” (`f1a656c1`) | Comparação antes/depois no mesmo escopo | RECEBIDO e validado em `section12/depois/metrics/` (2026-12-13) |
 | Confirmação do escopo do baseline | Garantir mesma configuração | CONFIRMADO: produção-only (`src/main/java`) |
 | Testes de caracterização | Decidir se serão adicionados | ADICIONADOS em `135e532e` (5 testes) |
 | Tratamento dos 3 `EmptyCatchBlock` | Decidir se entram ou ficam de fora | 2 removidos; 1 remanescente intencional (`addStandardClasspathEntry:467-469`) |
@@ -241,8 +251,8 @@ Regras:
 
 ## 11. Entregáveis e definição de pronto
 
-- `quality-reports/section12/antes/` com comportamento e métricas brutas do `8f16afe2` — **pronto** (exceto Metrics produção-only).
-- `quality-reports/section12/depois/` com as mesmas métricas no branch integrado.
+- `quality-reports/section12/antes/` com comportamento e métricas brutas do `8f16afe2` — **pronto**, inclusive Metrics produção-only.
+- `quality-reports/section12/depois/` com as mesmas métricas no branch integrado — **pronto**, inclusive Metrics produção-only.
 - Pipeline reproduzível: `quality-reports/section12/comandos-secao12.sh` + `scripts/resumo_ferramentas.py`.
 - Tabela §7 do `HANDOFF.md` preenchida, com análise crítica.
 - Relatório da Seção 12 com 12.1 (uma subseção por modificação, com diff) e 12.2 (ferramentas e relatórios).

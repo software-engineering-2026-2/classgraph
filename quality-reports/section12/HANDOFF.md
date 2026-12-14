@@ -5,6 +5,8 @@ Documento de passagem para quem for executar e escrever a Seção 12 da 3ª entr
 Criado em 2026-12-06.
 
 > **Status 2026-12-07:** baseline “antes” concluído em `section12/antes/` (exceto o rerun produção-only do Metrics). Ver [`HANDOFF-PARTE-A.md`](HANDOFF-PARTE-A.md) para a Parte A e [`antes/README.md`](antes/README.md) para o índice dos artefatos.
+>
+> **Status 2026-12-13:** os dois XMLs do Metrics produção-only chegaram e foram validados: “antes” (`8f16afe2`) em [`antes/metrics/`](antes/metrics/LEIA-ME.md) e “depois” (`f1a656c1`) em [`depois/metrics/`](depois/metrics/LEIA-ME.md). Os dois têm 141 fontes = `src/main/java` e `NOP=13`, com `TLOC` 27.402 → 27.433. As linhas do Metrics na §7 estão preenchidas. Nenhuma pendência de medição.
 
 ## 0. Modelo de branches e divisão da equipe
 
@@ -80,9 +82,9 @@ A Seção 10 não é o “antes” da Seção 12. Ela é a fonte dos sintomas, d
 | Relatório SpotBugs + `achados.csv` + XML | Motivar `NP_LOAD_OF_KNOWN_NULL_VALUE` | `quality-reports/spotbugs/` | disponível |
 | CK `class.csv`/`method.csv` + resumo | Baseline de WMC/LOC/aninhamento e comparação | `quality-reports/metrics/` | disponível |
 | Checkstyle bruto (XML/HTML/CSV) + configuração/versão | Motivar `CyclomaticComplexity`/`NPathComplexity`/`MethodLength` e comparar | `quality-reports/section12/antes/checkstyle/` | CONCLUÍDO — 418 warnings; alvo em `resumo.txt` |
-| Metrics plugin baseline 4.8.196 | Comparação antes/depois no mesmo escopo | `quality-reports/section12/antes/metrics/` | AUXILIAR — XML de escopo amplo; rerun produção-only pendente |
-| Metrics plugin depois, 4.8.196 | Comparação | a gerar após a refatoração | PENDENTE |
-| Definição do escopo (pacotes/classes) | Garantir mesma configuração | seção 6 deste handoff | CONFIRMADO — produção-only (`src/main/java`); Metrics produção-only pendente |
+| Metrics plugin baseline 4.8.196 | Comparação antes/depois no mesmo escopo | `quality-reports/section12/antes/metrics/` | CONCLUÍDO — `metrics-4.8.196-2026-12-13-producao.xml`, validado (2026-12-13); o XML de escopo amplo fica como auxiliar |
+| Metrics plugin depois, 4.8.196 | Comparação | `quality-reports/section12/depois/metrics/` | CONCLUÍDO — `metrics-4.8.196-2026-12-13-producao.xml`, validado (2026-12-13) |
+| Definição do escopo (pacotes/classes) | Garantir mesma configuração | seção 6 deste handoff | CONFIRMADO — produção-only (`src/main/java`); configuração do projeto Eclipse em `depois/metrics/LEIA-ME.md`, a mesma nos dois XMLs |
 | Versões e comandos de todas as ferramentas | Reprodutibilidade | `section12/comandos-secao12.sh`, `section12/scripts/`, `quality-reports/README.md` | disponível |
 | Testes/cobertura da Seção 11 | Preservação de comportamento | não estão neste checkout; há a suíte de 776 testes | PENDENTE, se aplicável |
 
@@ -110,19 +112,23 @@ A Seção 10 não é o “antes” da Seção 12. Ela é a fonte dos sintomas, d
 | Nível | Métrica | Antes (4.8.196) | Depois | Δ | Leitura |
 |---|---|---|---|---|---|
 | Projeto | TLOC / NCSS | 27.402 (cloc) / PENDENTE (NCSS) | | | |
-| Projeto | NOC / NOI / ciclos | PENDENTE (Metrics) | | | |
-| Pacote | CA / CE | PENDENTE (Metrics) | | | |
-| Pacote | RMI / RMA / RMD | PENDENTE (Metrics) | | | |
+| Projeto | NOC / NOI / ciclos | 217 / 28 / 1 ciclo de 12 pacotes (Metrics) | 217 / 28 / 1 ciclo de 12 pacotes | 0 | estável |
+| Pacote | CA / CE | 26 / 7 (`classpath`, Metrics) | 26 / 7 | 0 | estável; refatoração local |
+| Pacote | RMI / RMA / RMD | 0,212 / 0 / 0,788 (`classpath`, Metrics) | 0,212 / 0 / 0,788 | 0 | estável |
 | Classe | WMC / NOM / LCOM / NOF | 134 / 13 / 0,7912 / 7 (CK) | | | |
-| Classe | DIT / NSC | 1 / PENDENTE (NSC via Metrics) | | | |
-| Método | VG / NBD / PAR / MLOC | 72 (Checkstyle) / PENDENTE / 4 (CK) / 189 (CK) | | | |
+| Classe | DIT / NSC | 1 / 0 (Metrics) | 1 / 0 | 0 / 0 | estável |
+| Classe | WMC / NOM+NSM / LCOM (Metrics) | 115 / 12+1 / 0,817 | 125 / 19+8 / 0,822 | +10 / +14 / +0,005 | complexidade redistribuída |
+| Método | VG / NBD / PAR / MLOC (Metrics) | 59 / 7 / 4 / 211 | 11 / 2 / 4 / 41 | −48 / −5 / 0 / −170 | método virou orquestrador |
 | Alvo | WMC, LOC e aninhamento do `addClasspathEntry` (CK) | 72 / 189 / 6 | | | |
 | Alvo | Ciclomática / NPath / linhas (Checkstyle) | 72 / 817.240.320 / 229 | | | |
 | Alvo | PMD `EmptyCatchBlock` / `CollapsibleIfStatements` | 3 / 1 | | | |
 | Alvo | SpotBugs `NP_LOAD_OF_KNOWN_NULL_VALUE` | 1 | | | |
 
-> As linhas “PENDENTE (Metrics)” dependem do rerun produção-only do plugin
-> Metrics. Os demais valores já vêm do baseline em `section12/antes/`.
+> As linhas do Metrics vêm dos dois XMLs produção-only de 2026-12-13
+> (`antes/metrics/resumo.txt` traz a comparação). As linhas da classe e do
+> alvo marcadas como CK/Checkstyle/PMD/SpotBugs continuam como baseline aqui;
+> antes, depois e Δ de todas as linhas estão na tabela consolidada do
+> `relatorio-secao12.md` §12.2.1.
 
 ## 8. Como interpretar as métricas
 
@@ -185,8 +191,8 @@ A Seção 10 não é o “antes” da Seção 12. Ela é a fonte dos sintomas, d
 - CONCLUÍDO: baseline CK, PMD, SpotBugs e cloc em `section12/antes/`.
 - CONCLUÍDO: pipeline reproduzível em `section12/comandos-secao12.sh` + `section12/scripts/resumo_ferramentas.py`.
 - CONFIRMADO: escopo produção-only (`src/main/java`), sem testes/dependências.
-- PENDENTE: rerun produção-only do Metrics no 4.8.196 (Kayamori); o XML atual é auxiliar e inclui testes.
-- PENDENTE: Metrics depois da refatoração (a gerar, mesmo escopo do rerun).
+- CONCLUÍDO (2026-12-13): rerun produção-only do Metrics no 4.8.196, em `section12/antes/metrics/`; o XML de escopo amplo fica como auxiliar.
+- CONCLUÍDO (2026-12-13): Metrics depois da refatoração, produção-only, em `section12/depois/metrics/`.
 - PENDENTE: decisão sobre testes de caracterização, empty catches e PR.
 - CONCLUÍDO: JDK 17 disponível em `/tmp/opencode/jdk17`; Checkstyle usa JDK 21.
 

@@ -26,7 +26,8 @@ arquivos brutos; se precisar reprocessar, gere outro arquivo e registre a difere
 | SpotBugs 4.10.5 | `src/main/java` | **373 achados**; 5 no alvo |
 | CK 0.7.0 | `src/main/java` | classe `ClasspathOrder`: WMC 134, LOC 379, LCOM* 0,7912, aninhamento 6 |
 | cloc 2.12 | `src/main/java` | 141 arquivos; **27.402** linhas de código; 25.090 comentários; 4.067 em branco |
-| Metrics (Eclipse) | escopo amplo | **auxiliar**; 23 métricas, 21.589 valores, 158 pacotes nomeados (+1 default); inclui testes — rerun produção-only pendente |
+| Metrics (Eclipse) | `src/main/java` | **produção-only (2026-12-13)**: 23 métricas, 13 pacotes, 141 fontes, `TLOC=27.402`; `addClasspathEntry` VG 59 / MLOC 211; `ClasspathOrder` WMC 115 |
+| Metrics (Eclipse) | escopo amplo | **auxiliar**; 23 métricas, 21.589 valores, 158 pacotes nomeados (+1 default); inclui testes — não usar |
 
 ### 1.1 Alvo principal
 
@@ -84,8 +85,10 @@ antes/
 │   ├── resumo.txt                  totais, regras e alvo
 │   ├── pmd-xml.log / pmd-html.log / cpd.log
 └── metrics/
-    ├── metrics-4.8.196-2026-12-03-escopo-amplo.xml
-    └── LEIA-ME.md                  proveniência, limitações e rerun pendente
+    ├── metrics-4.8.196-2026-12-13-producao.xml   oficial (produção-only)
+    ├── metrics-4.8.196-2026-12-03-escopo-amplo.xml  auxiliar (inclui testes)
+    ├── resumo.txt                  valores e comparação antes → depois
+    └── LEIA-ME.md                  proveniência, validação e limitações
 ```
 
 ## 3. Reprodutibilidade
@@ -125,8 +128,9 @@ export PATH="$JAVA_HOME/bin:$PATH"
 
 ## 5. Pendências
 
-- **Metrics produção-only:** pedido ao Kayamori; o XML atual é auxiliar.
-  Não preencher a linha “Metrics” da tabela antes/depois com ele.
+- **Metrics produção-only:** CONCLUÍDO em 2026-12-13
+  (`metrics/metrics-4.8.196-2026-12-13-producao.xml`), com a mesma configuração
+  do “depois”. O XML de escopo amplo continua só como auxiliar.
 - **Pipeline reproduzível:** `quality-reports/section12/comandos-secao12.sh`
   roda CK, cloc, Checkstyle, PMD/CPD, SpotBugs e os testes, e chama
   `scripts/resumo_ferramentas.py` para gerar `achados.csv`/`resumo.txt`.

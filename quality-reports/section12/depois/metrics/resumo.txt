@@ -1,0 +1,46 @@
+Eclipse Metrics — DEPOIS (produção-only) — commit f1a656c1 (feat/refactorings)
+Arquivo: metrics-4.8.196-2026-12-13-producao.xml
+SHA-256: 1d19578bfaf63de3d01cd70222a537ee8273a9a95407a8c1db8e0ddc97d1c6ec
+Data no XML: 2026-12-13
+scope no XML: classgraph-metrics-depois-f1a656c1a (nome do projeto Eclipse; ver LEIA-ME.md)
+
+== Validação de escopo ==
+Métricas: 23 (VG PAR NBD CA CE RMI RMA RMD DIT WMC NSC NORM LCOM NOF NSF NOM NSM SIX NOC NOI NOP TLOC MLOC)
+Valores <Value>: 11.237
+Pacotes: 13 (NOP=13); nenhum .test.*, .issues.*, com.xyz.*, org.apache.*, org.jboss.*, io.quarkus.*
+Fontes no XML: 141 = 141 arquivos .java em src/main/java (nenhum a mais, nenhum a menos)
+Fontes com "Test" no nome: só ParentLastDelegationOrderTestClassLoaderHandler.java (fica em src/main/java)
+TLOC: 27.433 (= cloc produção do "depois")
+ClasspathOrder e addClasspathEntry: presentes
+
+== Projeto ==
+NOP 13 | TLOC 27.433 | NOC (total) 217 | NOI (total) 28
+Ciclos de pacotes: 1 ciclo, 12 nós, diâmetro 3 ("nonapi.io.github.classgraph.scanspec et al"; só recycler fica fora)
+
+== Pacote nonapi.io.github.classgraph.classpath ==
+CA 26 | CE 7 | RMI 0,212 | RMA 0 | RMD 0,788 | NOC 9 | NOI 0
+
+== Classe ClasspathOrder ==
+WMC 125 | NOM 19 | NSM 8 | NOF 6 | NSF 1 | LCOM 0,822 | DIT 1 | NSC 0 | NORM 0 | SIX 0
+Conferência com CK: NOM+NSM = 27 = CK NOM; NOF+NSF = 7 = CK NOF
+
+== Método alvo: public addClasspathEntry(Object, ClassLoader, ScanSpec, LogNode) ==
+VG 11 | NBD 2 | PAR 4 | MLOC 41
+Overload privado addClasspathEntry(Object, String, ClassLoader, ScanSpec): VG 15 | NBD 5 | PAR 4 | MLOC 61
+(O XML não distingue overloads pela assinatura. A atribuição foi feita contando os pontos de
+decisão no código: o público dá VG 11, igual ao WMC 11 do CK; o privado é o mais longo.)
+
+== Agregados do plugin (atributos avg/stddev/max/total) ==
+VG: avg 3,558; max 112 (LogicalZipFile.readCentralDirectory)
+WMC por tipo: avg 32,728; max 435; total 7.102
+NOM por tipo: avg 7,908; max 156; total 1.716
+MLOC: avg 12,644; max 384; total 25.237
+Atenção: avg/total do plugin NÃO são a média/soma simples dos <Value> listados (ex.: NOM soma
+1.831 nos 270 tipos, mas total=1716). Os max conferem. O plugin agrega sobre um subconjunto
+próprio de tipos, como já ocorria no XML do baseline. Comparar antes/depois sempre pelo mesmo
+critério (atributos do plugin OU recalculado dos <Value>), nunca misturando.
+
+== Antes ==
+Baseline produção-only do 8f16afe2 recebido em 2026-12-13: ../../antes/metrics/resumo.txt
+(lá está a comparação antes -> depois). O overload privado tem VG 15 / NBD 5 / MLOC 61 nos dois
+XMLs, o que confirma a atribuição dos overloads acima.

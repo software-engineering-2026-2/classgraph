@@ -8,7 +8,9 @@ consolidada em [`../relatorio-secao12.md`](../relatorio-secao12.md).
 - **Checkstyle:** JDK 21
 - **Maven:** 3.9.16 (wrapper)
 - **Escopo:** `src/main/java` (produção), sem testes nem dependências
-- **Metrics:** **PENDENTE (Kayamori/IDE)**; não usar o XML de escopo amplo
+- **Metrics:** XML produção-only **recebido e validado** (2026-12-13) em
+  [`metrics/`](metrics/LEIA-ME.md); par “antes” produção-only em
+  [`../antes/metrics/`](../antes/metrics/LEIA-ME.md)
 
 ## Resultado
 
@@ -24,6 +26,10 @@ consolidada em [`../relatorio-secao12.md`](../relatorio-secao12.md).
 | CK `addClasspathEntry` | WMC 72; LOC 189 | **WMC 11; LOC 30** |
 | cloc (produção) | 27.402 | **27.433** |
 | cloc (código total) | 27.466 | **27.550** |
+| Metrics `ClasspathOrder` | WMC 115; NOM 12 + NSM 1; LCOM 0,817 | **WMC 125; NOM 19 + NSM 8; LCOM 0,822** |
+| Metrics `addClasspathEntry` | VG 59; NBD 7; PAR 4; MLOC 211 | **VG 11; NBD 2; PAR 4; MLOC 41** |
+| Metrics pacote `classpath` | CA 26; CE 7; RMI 0,212; RMA 0; RMD 0,788 | **igual** |
+| Metrics projeto | NOP 13; TLOC 27.402; NOC 217; NOI 28; 1 ciclo (12 pacotes) | **igual, exceto TLOC 27.433** |
 
 Churn: 2 arquivos, `473+/199−` (672 linhas alteradas; 596 na produção).
 Delta líquido: **+198** na produção e **+274** no total (todas as linhas).
@@ -55,7 +61,8 @@ bash quality-reports/section12/comandos-secao12.sh \
 O script roda compilação/testes, CK, cloc, Checkstyle, PMD/CPD e SpotBugs, e
 gera os resumos. O Checkstyle detecta o intervalo real do método alvo; CK e
 cloc 2.12 são baixados para `/tmp/opencode` se necessário. O Metrics continua
-externo.
+externo (Eclipse IDE); a configuração do projeto produção-only está em
+[`metrics/LEIA-ME.md`](metrics/LEIA-ME.md).
 
 ## Checklist
 
@@ -72,8 +79,9 @@ externo.
 - [x] Checkstyle: XML/HTML/CSV e `checkstyle/resumo.txt` (JDK 21).
 - [x] PMD/CPD: XML/HTML, `pmd/achados.csv`, `pmd/resumo.txt`.
 - [x] SpotBugs: XML/HTML, `spotbugs/achados.csv`, `spotbugs/resumo.txt`.
-- [ ] Metrics produção-only: receber o XML do Kayamori (mesmo escopo do “antes”)
-      e salvar em `metrics/` com data e SHA-256.
+- [x] Metrics produção-only: XML do Kayamori recebido em 2026-12-13, validado e
+      salvo em `metrics/` com data e SHA-256; o par “antes” está em
+      `../antes/metrics/`.
 - [x] Preencher a tabela “depois” e a análise crítica no
       [`../relatorio-secao12.md`](../relatorio-secao12.md).
 - [x] Conectar os diffs de cada commit e o diff final no relatório.
@@ -91,7 +99,7 @@ depois/
 ├── checkstyle/      checkstyle-result.xml, checkstyle-warnings.csv, checkstyle.html, resumo.txt
 ├── pmd/             pmd.xml, pmd.html, cpd.xml, cpd.html, achados.csv, resumo.txt
 ├── spotbugs/        spotbugsXml.xml, spotbugs.html, achados.csv, resumo.txt
-└── metrics/         LEIA-ME.md; XML PENDENTE (Kayamori/IDE)
+└── metrics/         metrics-4.8.196-2026-12-13-producao.xml, resumo.txt, LEIA-ME.md
 ```
 
 ## Observações
@@ -106,6 +114,9 @@ depois/
   no arquivo (`FileLength`, `ConstantName`, uma `LineLength` e
   `CyclomaticComplexity` 20 no overload privado).
 - Não usar o XML de escopo amplo (`../antes/metrics/...-escopo-amplo.xml`) como
-  “depois”; ele inclui testes/dependências e não é comparável.
+  par do “depois”; ele inclui testes/dependências e não é comparável.
+- **Metrics:** os agregados `avg`/`total` do plugin não são a média/soma simples
+  dos valores listados (mesmo comportamento do baseline); ver
+  [`metrics/LEIA-ME.md`](metrics/LEIA-ME.md).
 - Métricas de pacote podem ficar estáveis; registrar e explicar em vez de
   forçar mudança.

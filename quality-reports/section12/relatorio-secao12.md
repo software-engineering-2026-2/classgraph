@@ -2,7 +2,8 @@
 
 > **Status em 2026-12-10:** Parte A integrada em `feat/refactorings` no commit
 > `f1a656c1`; medição “depois” concluída em `depois/`; relatório preenchido.
-> O Metrics produção-only continua **PENDENTE (Kayamori/IDE)**; nenhum PR foi
+> Em 2026-12-13 chegaram os dois XMLs do Metrics produção-only (`antes/metrics/`
+> e `depois/metrics/`), e as linhas do Metrics foram preenchidas; nenhum PR foi
 > aberto e o destino/base do PR permanece em aberto. Baseline: `8f16afe2` (tag
 > `classgraph-4.8.196`).
 
@@ -39,7 +40,7 @@ idênticos ao base. Artefatos brutos, summaries e checksums em
 | CK 0.7.0 | `ClasspathOrder` | WMC 134; LOC 379; NOM 13; LCOM* 0,7912; aninhamento 6 |
 | CK 0.7.0 | `addClasspathEntry` | WMC 72; LOC 189; 4 parâmetros; aninhamento 6 |
 | cloc 2.12 | `src/main/java` | 141 arquivos; **27.402** LOC; 25.090 comentários; 4.067 em branco |
-| Metrics | produção-only | **PENDENTE (Kayamori/IDE)**; XML de escopo amplo é auxiliar |
+| Metrics (Eclipse) | `src/main/java` | 13 pacotes; TLOC 27.402; `ClasspathOrder` WMC 115; `addClasspathEntry` VG 59, NBD 7, MLOC 211 |
 
 ### 2.1 Churn e a diferença entre **+31** e **+84**
 
@@ -93,7 +94,7 @@ Checkstyle, versões e opções do “antes”. Artefatos em [`depois/`](depois/
 | CK | `ClasspathOrder` | WMC 134; LOC 379 | **WMC 135; LOC 405** | +1/+26 | complexidade redistribuída |
 | CK | `addClasspathEntry` | WMC 72; LOC 189 | **WMC 11; LOC 30** | **−61/−159** | método virou orquestrador |
 | cloc | `src/main/java` | 27.402 | **27.433** | **+31** | código de produção |
-| Metrics | produção-only | PENDENTE | **PENDENTE (Kayamori/IDE)** | — | seção mantida aberta |
+| Metrics | `addClasspathEntry` | VG 59; MLOC 211 | **VG 11; MLOC 41** | **−48/−170** | mesmo sinal do CK; ver §3.5 |
 
 ### 3.1 Comportamento
 
@@ -188,11 +189,28 @@ teste; o delta padrão +198/+274 inclui comentários e linhas em branco.
 
 ### 3.5 Metrics
 
-A seção de Metrics permanece **aberta**:
+A seção de Metrics está **fechada**. Os dois XMLs são produção-only, foram
+exportados em 2026-12-13 com o mesmo projeto Eclipse (só `src/main/java`) e
+passaram pela mesma validação:
 
-> **PENDENTE (Kayamori/IDE).** Não preencher com o XML de escopo amplo de
-> `antes/metrics/`; ele inclui testes/dependências e não é comparável ao recorte
-> produção-only.
+| Critério | Antes (`8f16afe2`) | Depois (`f1a656c1`) |
+|---|---|---|
+| Métricas / pacotes (`NOP`) | 23 / 13 | 23 / 13 |
+| Fontes = `src/main/java` | 141 = 141 | 141 = 141 |
+| `TLOC` = cloc de produção | 27.402 = 27.402 | 27.433 = 27.433 |
+| Pacotes de teste/dependência | nenhum | nenhum |
+| `ClasspathOrder` × CK (NOM+NSM; NOF+NSF) | 13; 7 | 27; 7 |
+
+- Arquivos, SHA-256 e valores: [`antes/metrics/`](antes/metrics/LEIA-ME.md) e
+  [`depois/metrics/`](depois/metrics/LEIA-ME.md); a comparação completa está em
+  [`antes/metrics/resumo.txt`](antes/metrics/resumo.txt).
+- O XML de escopo amplo de 2026-12-03 continua só como auxiliar.
+- A comparação usa os valores do plugin nos dois XMLs. Os agregados
+  `avg`/`total` do plugin não são a média/soma simples dos valores listados,
+  então nunca são misturados com valores recalculados.
+- O XML não distingue os dois overloads de `addClasspathEntry`. O privado não
+  mudou e tem VG 15 / NBD 5 / MLOC 61 nos dois XMLs, o que identifica o público
+  (VG 59 → 11).
 
 ## 12.1 Refatorações realizadas
 
@@ -334,7 +352,9 @@ risco.
 
 ### 12.1.6 Limitações e smells não resolvidos
 
-- **Metrics produção-only:** PENDENTE (Kayamori/IDE). A seção fica aberta.
+- **Metrics:** confirma o ganho local (VG 59 → 11, MLOC 211 → 41) e a
+  redistribuição na classe (WMC 115 → 125, NOM 12 → 19, NSM 1 → 8). Métricas
+  de pacote e de projeto não mudaram.
 - **`EmptyCatchBlock`:** resta 1 no alvo, em `addStandardClasspathEntry:467-469`.
 - **SpotBugs:** `NP` e `REC_CATCH` do alvo foram removidos, mas
   `RV_RETURN_VALUE_IGNORED_INFERRED` subiu de 1 para 6 no alvo (54 → 59 no
@@ -356,9 +376,11 @@ risco.
 | Nível | Métrica | Antes | Depois | Δ / leitura |
 |---|---|---|---:|---|
 | Projeto | TLOC (cloc) | 27.402 | **27.433** | +31 LOC de produção |
-| Projeto | NOC/NOI/ciclos | PENDENTE (Metrics) | **PENDENTE (Metrics)** | seção aberta |
-| Pacote | CA/CE | PENDENTE (Metrics) | **PENDENTE (Metrics)** | seção aberta |
-| Pacote | RMI/RMA/RMD | PENDENTE (Metrics) | **PENDENTE (Metrics)** | seção aberta |
+| Projeto | TLOC (Metrics) | 27.402 | **27.433** | +31; igual ao cloc |
+| Projeto | NOP/NOC/NOI/ciclos (Metrics) | 13 / 217 / 28 / 1 (12 pacotes) | **13 / 217 / 28 / 1 (12 pacotes)** | estável |
+| Projeto | métodos / VG médio (Metrics) | 2.097 / 3,578 | **2.111 / 3,558** | +14 métodos; média cai um pouco |
+| Pacote | CA/CE (`classpath`, Metrics) | 26 / 7 | **26 / 7** | estável |
+| Pacote | RMI/RMA/RMD (`classpath`, Metrics) | 0,212 / 0 / 0,788 | **0,212 / 0 / 0,788** | estável |
 | Classe | WMC | 134 | **135** | +1; redistribuição |
 | Classe | NOM | 13 | **27** | +14 métodos |
 | Classe | LCOM* | 0,7912 | **0,8730** | coesão piorou um pouco |
@@ -367,7 +389,14 @@ risco.
 | Classe | LOC | 379 | **405** | +26 |
 | Classe | aninhamento | 6 | **4** | −2 |
 | Classe | DIT | 1 | **1** | estável |
-| Classe | NSC | PENDENTE (Metrics) | **PENDENTE (Metrics)** | seção aberta |
+| Classe | NSC (Metrics) | 0 | **0** | estável |
+| Classe | WMC (Metrics) | 115 | **125** | +10; redistribuição (escala diferente do CK) |
+| Classe | NOM / NSM (Metrics) | 12 / 1 | **19 / 8** | +7 / +7; soma = NOM do CK |
+| Classe | LCOM (Metrics) | 0,817 | **0,822** | +0,005; coesão praticamente igual |
+| Classe | NOF / NSF (Metrics) | 6 / 1 | **6 / 1** | estável |
+| Método | VG (Metrics) | 59 | **11** | **−48** |
+| Método | NBD (Metrics) | 7 | **2** | **−5** |
+| Método | MLOC (Metrics) | 211 | **41** | **−170** |
 | Método | WMC | 72 | **11** | −61 |
 | Método | LOC | 189 | **30** | −159 |
 | Método | PAR | 4 | **4** | estável |
@@ -419,8 +448,12 @@ risco.
 - O delta padrão é **+198** na produção e **+274** no total, acima de 100. A
   diferença em relação a +31/+84 é comentário/Javadoc e teste, como detalhado em
   §2.1.
-- O Metrics de projeto/pacote permanece aberto; não há conclusão sobre CA/CE,
-  RMI/RMA/RMD, NOC/NOI ou ciclos.
+- O Metrics confirma o CK de outro jeito: no método, VG 59 → 11, NBD 7 → 2 e
+  MLOC 211 → 41. Na classe, o WMC sobe 115 → 125 e NOM+NSM vai de 13 para 27
+  (a complexidade foi redistribuída, não eliminada). LCOM quase não muda
+  (0,817 → 0,822). Pacote e projeto ficam estáveis: CA/CE 26/7, RMI/RMA/RMD,
+  NOC/NOI e o único ciclo de 12 pacotes não mudam. É o esperado de uma
+  refatoração local, que não mexe em dependências entre pacotes.
 
 **Conclusão:** a refatoração atinge bem o objetivo local de reduzir Long Method,
 complexidade e aninhamento, com testes verdes e menos avisos de Checkstyle/PMD.
@@ -479,7 +512,9 @@ bash quality-reports/section12/comandos-secao12.sh \
 - CK do alvo: [`depois/ck/resumo.txt`](depois/ck/resumo.txt).
 - Comportamento: [`depois/comportamento/resumo.txt`](depois/comportamento/resumo.txt).
 - cloc: [`depois/cloc/resumo.txt`](depois/cloc/resumo.txt).
-- Metrics: **PENDENTE (Kayamori/IDE)**; ver [`antes/metrics/LEIA-ME.md`](antes/metrics/LEIA-ME.md).
+- Metrics: [`antes/metrics/resumo.txt`](antes/metrics/resumo.txt) (com a
+  comparação), [`depois/metrics/resumo.txt`](depois/metrics/resumo.txt) e os
+  LEIA-ME de cada pasta.
 - Diffs por commit: `git show <commit>` (lista em §12.1.0).
 - Diff final: `git diff 8f16afe2..HEAD`.
 - Churn: `git diff --stat 8f16afe2..HEAD` (2 arquivos; 473+/199−; 672 linhas
@@ -494,17 +529,20 @@ bash quality-reports/section12/comandos-secao12.sh \
   total, +198/+274 de delta padrão e 672 de churn bruto. O +31 não atinge ~100;
   o +84 fica próximo; o delta padrão supera.
 - [x] Motivação explícita por smell/ferramenta.
-- [x] Métricas antes/depois no mesmo escopo, exceto Metrics pendente.
+- [x] Métricas antes/depois no mesmo escopo, inclusive Metrics.
 - [x] Suíte passando: 781/0/0/7 (baseline 776/0/0/7).
 - [x] Relatório com problema, solução e diff para cada modificação.
 - [x] Testes de caracterização adicionados (5).
-- [ ] Metrics produção-only do “antes” e do “depois” — PENDENTE (Kayamori/IDE).
+- [x] Metrics produção-only do “antes” e do “depois” — recebidos e validados
+  (2026-12-13).
 - [ ] PR — nenhum PR aberto; decisão de base/head e merge/upstream pendente.
 
 ## 5. Limitações e riscos
 
-- **Metrics:** seção aberta; o XML de escopo amplo inclui testes/dependências e
-  não serve como “depois” produção-only. Não inventar valores.
+- **Metrics:** antes e depois produção-only recebidos. O XML de escopo amplo
+  inclui testes/dependências e não serve como par. Os agregados
+  `avg`/`total` do plugin não são a média/soma simples dos valores listados;
+  comparar pelo mesmo critério nos dois XMLs. Não inventar valores.
 - **SpotBugs:** o total piorou (+3) e o alvo piorou (5 → 8) por `RV_RETURN`;
   registrar como custo, não como ganho.
 - **`EmptyCatchBlock`:** resta 1 no alvo; é fallback intencional.

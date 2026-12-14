@@ -1,0 +1,48 @@
+Eclipse Metrics — ANTES (produção-only) — commit 8f16afe2 (classgraph-4.8.196)
+Arquivo: metrics-4.8.196-2026-12-13-producao.xml
+SHA-256: f030be862f17de3cd3acc576481edbc7dcd40cdeb33b5d0e062d877ea865c4f2
+Data no XML: 2026-12-13
+scope no XML: classgraph-metrics-antes-8f16afe2a (nome do projeto Eclipse; ver LEIA-ME.md)
+Exportado como "BeforeRefact" e renomeado. Mesma configuração de projeto do "depois".
+
+== Validação de escopo ==
+Métricas: 23 | Valores <Value>: 11.181
+Pacotes: 13 (NOP=13); nenhum .test.*, .issues.*, com.xyz.*, org.apache.*, org.jboss.*, io.quarkus.*
+Fontes no XML: 141 = 141 arquivos .java em src/main/java do 8f16afe2
+TLOC: 27.402 (= cloc produção do "antes")
+Identidade do commit: ClasspathOrder não tem nenhum dos métodos extraídos na Parte A
+(toClasspathElementURL, passesFilters, addUrlOrFileClasspathEntry, addWildcardedDirEntries,
+addStandardClasspathEntry, ...), e o addClasspathEntry público tem VG 59 / MLOC 211.
+
+== Projeto ==
+NOP 13 | TLOC 27.402 | NOC (total) 217 | NOI (total) 28
+Ciclos de pacotes: 1 ciclo, 12 nós, diâmetro 3 ("nonapi.io.github.classgraph.scanspec et al")
+
+== Pacote nonapi.io.github.classgraph.classpath ==
+CA 26 | CE 7 | RMI 0,212 | RMA 0 | RMD 0,788 | NOC 9 | NOI 0
+
+== Classe ClasspathOrder ==
+WMC 115 | NOM 12 | NSM 1 | NOF 6 | NSF 1 | LCOM 0,817 | DIT 1 | NSC 0 | NORM 0 | SIX 0
+Conferência com CK: NOM+NSM = 13 = CK NOM; NOF+NSF = 7 = CK NOF
+
+== Método alvo: public addClasspathEntry(Object, ClassLoader, ScanSpec, LogNode) ==
+VG 59 | NBD 7 | PAR 4 | MLOC 211
+Overload privado addClasspathEntry(Object, String, ClassLoader, ScanSpec): VG 15 | NBD 5 | PAR 4 | MLOC 61
+(O overload privado não foi alterado pela Parte A e tem os mesmos valores no "depois",
+o que confirma a atribuição dos dois overloads nos dois XMLs.)
+
+== Agregados do plugin ==
+VG: avg 3,578; max 112 | WMC por tipo: avg 32,682; total 7.092
+NOM por tipo: avg 7,876; total 1.709 | NSM total 273 | MLOC: avg 12,713; total 25.198
+Métodos listados: 2.097
+Mesma ressalva do "depois": avg/total do plugin não são a média/soma simples dos <Value>.
+
+== Antes -> Depois (mesmo critério: valores do plugin nos dois XMLs) ==
+Método addClasspathEntry público: VG 59 -> 11 (-48) | NBD 7 -> 2 (-5) | PAR 4 -> 4 | MLOC 211 -> 41 (-170)
+Classe ClasspathOrder: WMC 115 -> 125 (+10) | NOM 12 -> 19 (+7) | NSM 1 -> 8 (+7) | LCOM 0,817 -> 0,822 (+0,005)
+                       NOF 6 -> 6 | NSF 1 -> 1 | DIT 1 -> 1 | NSC 0 -> 0
+Pacote classpath: CA 26 | CE 7 | RMI 0,212 | RMA 0 | RMD 0,788 | NOC 9 | NOI 0 — todos estáveis
+Projeto: TLOC 27.402 -> 27.433 (+31) | NOP 13 | NOC 217 | NOI 28 | ciclos 1 (12 pacotes) — estáveis
+Agregados: métodos 2.097 -> 2.111 (+14) | VG avg 3,578 -> 3,558 | VG max 112 -> 112
+           WMC total 7.092 -> 7.102 (+10) | NOM total 1.709 -> 1.716 | NSM total 273 -> 280
+           MLOC total 25.198 -> 25.237 (+39)
